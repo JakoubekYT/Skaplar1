@@ -1,11 +1,11 @@
 /**
- * SHITBOOK — HYPERGAMIE MACBOOKŮ (SKAPLAR.COM)
+ * SHITBOOK × MICHAL MAZGAL — HYPERGAMIE MACBOOKŮ (SKAPLAR.COM)
  * Interactive Engine:
- * - Apple Bento Simulators (8GB Swap Stress Test & 105° Cafe Protractor)
+ * - Apple Bento Simulators (8GB Teplárna Stress Test & 105° Cafe Protractor)
  * - Pixel-Perfect Bezier Hypergamy Diagram with Interactive Hover Inspector
- * - TikTok FYP 2026 Soundboard & Web Audio API Synth
+ * - TikTok FYP 2026 & Michal Mazgal Soundboard
  * - E-Shop Configurator, Cart (+/- qty, Promo Codes) & Confetti Canvas
- * - Secret Michal Mazgal ("One More Thing...") Easter Egg & Protocol
+ * - Michal Mazgal ("One More Thing...") Modal & Protocol
  */
 
 (() => {
@@ -16,7 +16,11 @@
      ========================================================================== */
   class SoundFX {
     constructor() {
-      this.enabled = localStorage.getItem('shitbook_sound') !== 'false';
+      try {
+        this.enabled = localStorage.getItem('shitbook_sound') !== 'false';
+      } catch (e) {
+        this.enabled = true;
+      }
       this.ctx = null;
     }
 
@@ -77,13 +81,13 @@
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(freq, now + i * 0.09);
-          gain.gain.setValueAtTime(0.05, now + i * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.45);
+          osc.frequency.setValueAtTime(freq, now + i * 0.085);
+          gain.gain.setValueAtTime(0.05, now + i * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.42);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
-          osc.start(now + i * 0.09);
-          osc.stop(now + i * 0.09 + 0.46);
+          osc.start(now + i * 0.085);
+          osc.stop(now + i * 0.085 + 0.44);
         });
       } catch (e) {}
     }
@@ -151,27 +155,11 @@
       } catch (e) {}
     }
 
-    playFlatline() {
-      if (!this.enabled) return;
-      try {
-        this.initCtx();
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, this.ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.85);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + 0.85);
-      } catch (e) {}
-    }
-
     toggle() {
       this.enabled = !this.enabled;
-      localStorage.setItem('shitbook_sound', this.enabled ? 'true' : 'false');
+      try {
+        localStorage.setItem('shitbook_sound', this.enabled ? 'true' : 'false');
+      } catch (e) {}
       return this.enabled;
     }
   }
@@ -220,19 +208,30 @@
         ctx.restore();
       });
       frame++;
-      if (frame < 160) {
-        requestAnimationFrame(tick);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
+      if (frame < 160) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
     requestAnimationFrame(tick);
   }
 
   /* ==========================================================================
-     CATALOG DATA (100% COHESIVE APPLE STUDIO RENDERS)
+     CATALOG DATA (APPLE STUDIO RENDERS + MICHAL MAZGAL EDITION)
      ========================================================================== */
   const PRODUCTS = [
+    {
+      id: 'mazgal-samotbook-pro',
+      name: 'MazgalBook Pro 16″ Šamot Edition',
+      badge: 'GOD TIER · LIBEREC',
+      badgeClass: 'badge-gold',
+      category: 'mazgal',
+      basePrice: 39990,
+      baseSmv: 11.0,
+      subtitle: '40 kg šamotové drti · Keramzit · Cihly z bouračky · Trombeho stěna',
+      desc: 'Vlajková loď podle originálního konceptu Michala Mazgala z Liberce. Odpadní teplo z GPU se v létě ukládá do šamotu a v zimě vytápí celý byt zadarmo.',
+      specs: ['40 kg Šamotová drť', 'Trombeho stěna ready', 'Výpočetní engine AI', 'Aura: +999 999 999'],
+      image: 'img/shitbook_samot.jpg',
+      color: 'spaceblack'
+    },
     {
       id: 'sb-pro-16-max',
       name: 'ShitBook Pro 16″ Hypergamy Max',
@@ -245,6 +244,20 @@
       desc: 'Pohlcovač pohledů v kavárně. Space Black lak pohlcuje 99,8 % světla a 100 % pochybností o tvém kontu. V EMA Espresso Baru získáš stůl s předstihem.',
       specs: ['M4 Max 16-core CPU', 'Zero Swap Memory', '120Hz ProMotion flex', 'Aura Karlín: +1 000 000'],
       image: 'img/shitbook_pro_spaceblack.jpg',
+      color: 'spaceblack'
+    },
+    {
+      id: 'mazgal-cihla-akumulator',
+      name: 'Šamotový Akumulátor & Cihla z Bouračky™',
+      badge: 'MAZGAL BYPASS',
+      badgeClass: 'badge-gold',
+      category: 'mazgal',
+      basePrice: 1490,
+      baseSmv: 10.5,
+      subtitle: 'Pasivní podložka pod přehřátý MacBook · Akumulace tepla až do dubna',
+      desc: 'Přilož pod svůj horký M1 Air nebo Intel Core i9. Cihla z liberecké bouračky nasaje 104 °C swapového tepla a promění notebook v samonabíjecí teplárnu.',
+      specs: ['Pálená cihla Grade A', 'Pytlík keramzitu zdarma', 'Nulové ztráty tepla', 'Certifikováno na Médium.cz'],
+      image: 'img/mazgal.jpg',
       color: 'spaceblack'
     },
     {
@@ -264,14 +277,14 @@
     {
       id: 'sb-air-13-incel',
       name: 'ShitBook Air 13″ Incel Copium',
-      badge: 'SUB-5 ENTRY LEVEL',
+      badge: 'TEPLÁRNA 104 °C',
       badgeClass: 'badge-hot',
       category: 'air',
       basePrice: 24990,
       baseSmv: 2.1,
       subtitle: 'Čip M1 · 8 GB RAM · 256 GB Throttled SSD · Rose Gold',
-      desc: 'Legendární konfigurace, na které otevřeš tři taby v Safari a systém nahlásí nedostatek paměti. Perfektní, pokud chceš v kavárně sedět zcela sám.',
-      specs: ['Pasivní smažení 104°C', '8GB = 16GB copium', 'Baterka na 74 %', 'Aura: -500 000'],
+      desc: 'Legendární konfigurace, na které otevřeš tři taby a systém vyhoří do swapu. Bez Mazgalovy šamotové podložky hrozí sociální karanténa v okruhu 30 metrů.',
+      specs: ['Pasivní smažení 104 °C', '8GB = 16GB copium', 'Vhodné pro teplárnu', 'Aura: -500 000'],
       image: 'img/shitbook_air_incel.jpg',
       color: 'rosegold'
     },
@@ -292,14 +305,14 @@
     {
       id: 'sb-touchbar-chernobyl',
       name: 'ShitBook Chernobyl Vintage 15″',
-      badge: 'THERMAL DISASTER',
+      badge: 'ZÁKLAD PRO TEPLÁRNU',
       badgeClass: 'badge-warn',
       category: 'vintage',
       basePrice: 14990,
       baseSmv: 0.9,
-      subtitle: 'Intel Core i9 · Touch Bar · Butterfly Klávesnice · Silver',
-      desc: 'Zahřeje celou kancelář. Dva větráky řvou na 7 200 RPM už při otevření kalkulačky. Jedno zrnko prachu pod mezerníkem znamená opravu za 14 000 Kč.',
-      specs: ['Intel Core i9 (98°C)', 'Hluk 84 dB Boeing', 'Touch Bar zamrzá', 'Baterie: 22 minut'],
+      subtitle: 'Intel Core i9 · Touch Bar · Schváleno Michalem Mazgalem pro vytápění',
+      desc: 'Dva větráky řvou na 7 200 RPM už při otevření kalkulačky. V Praze ostuda, ale v Liberci na cihlách spolehlivě vytopí chatu 3+1.',
+      specs: ['Intel Core i9 (98 °C)', 'Hluk 84 dB Boeing', 'Výhřevnost 450 W', 'Doporučeno pro šamot'],
       image: 'img/shitbook_chernobyl.jpg',
       color: 'silver'
     },
@@ -352,18 +365,18 @@
     name: 'Požehnání Michala Mazgala (Apex Edition)',
     badge: 'CLASSIFIED ∞ SMV',
     badgeClass: 'badge-gold',
-    category: 'pro',
+    category: 'mazgal',
     basePrice: 0,
     baseSmv: 11.0,
     subtitle: 'Tajný kernel · Pasivní chlazení bez trička · Integer Overflow Aura',
-    desc: 'Nejvyšší relikvie v dějinách Karlína. Majitelé M4 Max dobrovolně vstávají od zásuvky, když toto uvidíš v košíku.',
+    desc: 'Nejvyšší relikvie v dějinách Liberce i Karlína. Majitelé M4 Max dobrovolně vstávají od zásuvky.',
     specs: ['RAM: Nepotřebuje', 'Aura: +999 999 999', 'SMV: 11.0 / 10', 'Cena: K nezaplacení'],
     image: 'img/mazgal.jpg',
     color: 'spaceblack'
   };
 
   /* ==========================================================================
-     SHOPPING CART MANAGER (S +/- MNOŽSTVÍM & PROMO KÓDY)
+     SHOPPING CART MANAGER
      ========================================================================== */
   class CartManager {
     constructor() {
@@ -427,9 +440,7 @@
       const item = this.items.find(i => i.key === key);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) {
-        this.items = this.items.filter(i => i.key !== key);
-      }
+      if (item.qty <= 0) this.items = this.items.filter(i => i.key !== key);
       this.save();
       this.render();
       sfx.playClick();
@@ -462,12 +473,16 @@
       if (clean === 'MAZGAL' || clean === 'MICHAL') {
         openMazgalSecret('promo');
         this.promoDiscount = 0.5;
-        this.appliedCode = 'MAZGAL (-50% Apex Sleva)';
+        this.appliedCode = 'MAZGAL (-50 % Liberec Apex Sleva)';
         this.render();
         return;
       }
 
-      if (clean === 'COPIUM') {
+      if (clean === 'SAMOT' || clean === 'TEPLARNA') {
+        this.promoDiscount = 0.25;
+        this.appliedCode = 'SAMOT (-25 % Dotace na cihly z bouračky)';
+        showToast('🧱 Kód SAMOT uplatněn: 25 % sleva na stavbu teplárny!');
+      } else if (clean === 'COPIUM') {
         this.promoDiscount = 0.15;
         this.appliedCode = 'COPIUM (-15 % za psychickou újmu)';
         showToast('✅ Promo kód COPIUM: 15 % sleva na odškodnění!');
@@ -484,7 +499,7 @@
         this.appliedCode = 'TIMCOOK (-1 % z milosti)';
         showToast('🍏 Tim Cook ti poděkoval za nákup s 1% slevou.');
       } else {
-        showToast('❌ Neznámý kód. Zkus COPIUM, KARLIN, 8GB nebo tajný kód...');
+        showToast('❌ Neznámý kód. Zkus MAZGAL, SAMOT, COPIUM, KARLIN nebo 8GB.');
       }
 
       this.render();
@@ -642,10 +657,9 @@
   }
 
   /* ==========================================================================
-     APPLE BENTO SIMULATORS (SWAP STRESS TEST & 105° PROTRACTOR)
+     APPLE BENTO SIMULATORS (SWAP TEPLÁRNA STRESS TEST & 105° PROTRACTOR)
      ========================================================================== */
   function initBentoSimulators() {
-    // 1. 8GB vs 128GB Swap Stress Simulator
     let ramLoad = 2.2;
     const appsMap = { chrome: 3.0, figma: 4.5, slack: 2.8, docker: 6.0 };
 
@@ -672,14 +686,14 @@
 
       if (statAir && auraAir) {
         if (airSwap > 6) {
-          statAir.textContent = 'KERNEL PANIC 🔥';
-          statAir.style.color = '#ff375f';
-          auraAir.textContent = '-950 000 (Odcházíš z kavárny)';
-          auraAir.style.color = '#ff375f';
+          statAir.textContent = 'TEPLÁRNA (MAZGAL APPROVED 🔥)';
+          statAir.style.color = '#ffd60a';
+          auraAir.textContent = 'Vytápí celý Liberec (+šamot)';
+          auraAir.style.color = '#ffd60a';
         } else if (airSwap > 0.5) {
           statAir.textContent = 'DUHOVÁ KULIČKA';
           statAir.style.color = '#ff9f0a';
-          auraAir.textContent = '-250 000 (Disk hoří)';
+          auraAir.textContent = '-250 000 (Přilož cihlu z bouračky)';
           auraAir.style.color = '#ff9f0a';
         } else {
           statAir.textContent = 'OK';
@@ -689,7 +703,6 @@
         }
       }
 
-      // 128 GB Pro stays icy cool
       const proLoad = ramLoad + 5.6;
       const proPct = Math.min(100, (proLoad / 128) * 100);
       const barPro = document.getElementById('simProBar');
@@ -707,22 +720,18 @@
         updateMeters();
         if (ramLoad > 12) {
           sfx.playAuraLoss();
-          showToast('🔥 8GB Air právě začal smažit SSD! M4 Max zůstává na 38 °C.', '⚠️');
+          showToast('🧱 8GB Air dosáhl 104 °C! Podle Michala Mazgala teď můžeš zasypat laptop šamotem.', '🔥');
         }
       });
     });
 
-    const resetBtn = document.getElementById('simResetBtn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        sfx.playClick();
-        ramLoad = 2.2;
-        updateMeters();
-      });
-    }
+    document.getElementById('simResetBtn')?.addEventListener('click', () => {
+      sfx.playClick();
+      ramLoad = 2.2;
+      updateMeters();
+    });
     updateMeters();
 
-    // 2. 105° Cafe Protractor Slider
     const slider = document.getElementById('angleSlider');
     const degDisplay = document.getElementById('angleDegDisplay');
     const verdict = document.getElementById('angleVerdict');
@@ -732,22 +741,21 @@
       const updateAngle = () => {
         const deg = parseInt(slider.value, 10);
         degDisplay.textContent = `${deg}°`;
-        // At 90 deg, lid is vertical (0 deg SVG rotation). At 105 deg, tilt back -15 deg.
         const svgRot = 90 - deg;
         lidGroup.setAttribute('transform', `rotate(${svgRot} 65 92)`);
 
         if (deg >= 102 && deg <= 110) {
-          verdict.textContent = `👑 Optimální ${deg}°: Logo míří přesně na slečnu s ovesným flat whitem.`;
+          verdict.textContent = `👑 Optimální ${deg}°: Logo míří přesně na slečnu s matchou (nebo na Trombeho stěnu).`;
           verdict.style.background = 'rgba(41, 151, 255, 0.14)';
           verdict.style.color = '#2997ff';
         } else if (deg < 92) {
-          verdict.textContent = `📉 ${deg}° Úředník na finančáku: Schováváš displej, působíš nejistě (-50k Aura).`;
+          verdict.textContent = `📉 ${deg}° Úředník na finančáku: Schováváš displej (-50k Aura).`;
           verdict.style.background = 'rgba(255, 55, 95, 0.14)';
           verdict.style.color = '#ff375f';
         } else if (deg > 122) {
-          verdict.textContent = `🤡 ${deg}° Placka bez páteře: Všichni vidí, že máš otevřený jen Tinder.`;
-          verdict.style.background = 'rgba(255, 159, 10, 0.14)';
-          verdict.style.color = '#ff9f0a';
+          verdict.textContent = `🧱 ${deg}° Úhel solární akumulace: Ideální pro nabíjení šamotové teplárny z okna!`;
+          verdict.style.background = 'rgba(255, 214, 10, 0.14)';
+          verdict.style.color = '#ffd60a';
         } else {
           verdict.textContent = `💼 ${deg}° Normie sklon: Přijatelný úhel, ale zkus 105° pro maximální flex.`;
           verdict.style.background = 'rgba(48, 209, 88, 0.12)';
@@ -760,7 +768,7 @@
   }
 
   /* ==========================================================================
-     PIXEL-PERFECT INTERACTIVE HYPERGAMY DIAGRAM (DYNAMIC SVG BEZIER)
+     PIXEL-PERFECT INTERACTIVE HYPERGAMY DIAGRAM (MAZGAL ON TOP)
      ========================================================================== */
   function initHypergamyDiagram() {
     const stageLeft = document.getElementById('diagramStageLeft');
@@ -779,9 +787,9 @@
 
     const rightPairs = [];
     for (let f = 0; f < 10; f++) {
-      rightPairs.push([0, f]); // Every single female -> M4 Max 128GB
-      rightPairs.push([1, f]); // Every single female -> M4 Pro 24GB
-      if (f < 8) rightPairs.push([2, f]); // Most -> M3 Max
+      rightPairs.push([0, f]); // 100 % -> Michal Mazgal ŠamotBook
+      rightPairs.push([1, f]); // 100 % -> M4 Max 128GB
+      if (f < 7) rightPairs.push([2, f]); // 70 % -> M4 Pro 24GB
     }
 
     function drawConnections(stage, svg, leftSel, rightSel, pairs, color, isRightSide) {
@@ -809,35 +817,37 @@
         const dx = (x2 - x1) * 0.5;
 
         const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
-        pathsHtml += `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.5" stroke-opacity="0.55" data-l="${lIdx}" data-r="${rIdx}"/>`;
+        const strokeCol = (isRightSide && lIdx === 0) ? '#ffd60a' : color;
+        pathsHtml += `<path d="${d}" fill="none" stroke="${strokeCol}" stroke-width="1.5" stroke-opacity="0.58" data-l="${lIdx}" data-r="${rIdx}"/>`;
       });
 
       svg.innerHTML = pathsHtml;
 
-      // Interactive hover highlighting
       const allPaths = svg.querySelectorAll('path');
       const highlight = (type, idx, label) => {
         allPaths.forEach(p => {
           const match = (type === 'l' && Number(p.dataset.l) === idx) || (type === 'r' && Number(p.dataset.r) === idx);
           p.setAttribute('stroke-opacity', match ? '1' : '0.08');
-          p.setAttribute('stroke-width', match ? '2.6' : '1');
+          p.setAttribute('stroke-width', match ? '2.7' : '1');
         });
         if (inspector) {
           if (!isRightSide) {
-            inspector.innerHTML = `🔴 <strong>Racionální potřeba:</strong> ${label} — v normálním světě má každý své adekvátní zařízení.`;
+            inspector.innerHTML = `🔴 <strong>Racionální potřeba:</strong> ${label} — v normálním světě každý využívá adekvátní zařízení.`;
+          } else if (type === 'l' && idx === 0) {
+            inspector.innerHTML = `🧱 <strong>GOD TIER (Michal Mazgal):</strong> ${label} přitahuje <strong>100 % modrých i zlatých šipek</strong> — kombinace šamotové drti a alternativní fyziky je nepřekonatelná!`;
           } else if (type === 'l' && idx <= 2) {
-            inspector.innerHTML = `👑 <strong>Top 10 % Hypergamie:</strong> ${label} stahuje <strong>100 % poptávky</strong> celé kavárny a TikToku!`;
+            inspector.innerHTML = `👑 <strong>Top 10 % Hypergamie:</strong> ${label} stahuje maximum poptávky kavárenského trhu.`;
           } else if (type === 'l' && idx > 2) {
-            inspector.innerHTML = `💀 <strong>Nulová poptávka (0 šipek):</strong> ${label} znamená v roce 2026 společenskou neviditelnost ('Sub-5 settling').`;
+            inspector.innerHTML = `💀 <strong>Nulová poptávka (0 šipek):</strong> ${label} znamená v roce 2026 společenskou neviditelnost (pokud ho nezasypeš šamotem).`;
           } else {
-            inspector.innerHTML = `☕ <strong>Kavárenský trh:</strong> ${label} akceptuje výhradně horní 3 Space Black modely.`;
+            inspector.innerHTML = `☕ <strong>Kavárenský &amp; TikTok trh:</strong> ${label} kouká výhradně na Mazgala v Liberci a horní Space Black modely.`;
           }
         }
       };
 
       const reset = () => {
         allPaths.forEach(p => {
-          p.setAttribute('stroke-opacity', '0.55');
+          p.setAttribute('stroke-opacity', '0.58');
           p.setAttribute('stroke-width', '1.5');
         });
       };
@@ -863,13 +873,17 @@
   }
 
   /* ==========================================================================
-     TIKTOK FYP 2026 SOUNDBOARD
+     SOUNDBOARD (VČETNĚ MAZGAL ŠAMOT BASS)
      ========================================================================== */
   function initSoundboard() {
     document.querySelectorAll('[data-sound-type]').forEach(btn => {
       btn.addEventListener('click', () => {
         const type = btn.dataset.soundType;
-        if (type === 'aura-loss') {
+        if (type === 'mazgal-samot') {
+          sfx.playMazgalFanfare();
+          launchConfetti(true);
+          showToast('🧱 Šamotová drť a cihly z bouračky dosáhly 104 °C! V zimě topíš zadarmo.', '🧱');
+        } else if (type === 'aura-loss') {
           sfx.playAuraLoss();
           showToast('📉 -850 000 AURA: Vytáhl jsi 8GB Air v Karlíně a disk swapuje!', '📉');
         } else if (type === 'phonk-bass') {
@@ -877,10 +891,7 @@
           showToast('🗿 GIGACHAD MOGGING: Space Black víko otevřeno na 105°!', '🗿');
         } else if (type === 'jet-engine') {
           sfx.playJetEngine();
-          showToast('✈️ INTEL F-16 BOEING: Dva fukary řvou na 7 200 RPM v tiché kavárně!', '✈️');
-        } else if (type === 'flatline') {
-          sfx.playFlatline();
-          showToast('💀 IT\'S SO OVER: Systém zamrzl při 4. tabu ve Figmě!', '💀');
+          showToast('✈️ INTEL TEPLÁRNA FAN: Dva fukary jedou na 7 200 RPM — Trombeho stěna se nabíjí!', '✈️');
         }
       });
     });
@@ -902,16 +913,12 @@
       this.overlay.addEventListener('click', (e) => {
         if (e.target === this.overlay) this.close();
       });
-      const closeBtn = document.getElementById('configCloseBtn');
-      if (closeBtn) closeBtn.addEventListener('click', () => this.close());
-      const addBtn = document.getElementById('configAddToCartBtn');
-      if (addBtn) {
-        addBtn.addEventListener('click', () => {
-          if (!this.currentProduct) return;
-          cart.addItem(this.currentProduct, { ...this.state });
-          this.close();
-        });
-      }
+      document.getElementById('configCloseBtn')?.addEventListener('click', () => this.close());
+      document.getElementById('configAddToCartBtn')?.addEventListener('click', () => {
+        if (!this.currentProduct) return;
+        cart.addItem(this.currentProduct, { ...this.state });
+        this.close();
+      });
     }
 
     open(productId) {
@@ -919,7 +926,13 @@
       if (!prod) return;
       this.currentProduct = prod;
 
-      if (prod.category === 'pro') {
+      if (prod.category === 'mazgal') {
+        this.state = {
+          ram: 'samot', ramPrice: 0, ramSmv: 0, ramLabel: '40 kg Šamotové drti + Keramzit',
+          ssd: 'cihly', ssdPrice: 0, ssdLabel: '20× Cihla z bouračky',
+          color: 'spaceblack', colorLabel: 'Trombeho černá', cloth: false, barista: true
+        };
+      } else if (prod.category === 'pro') {
         this.state = {
           ram: '36gb', ramPrice: 0, ramSmv: 0.8, ramLabel: '36 GB Pro Memory',
           ssd: '1tb', ssdPrice: 0, ssdLabel: '1 TB High-Speed SSD',
@@ -950,40 +963,37 @@
       const prod = this.currentProduct;
       if (!prod) return;
 
-      const titleEl = document.getElementById('configTitle');
-      const subEl = document.getElementById('configSub');
-      const imgEl = document.getElementById('configPreviewImg');
+      document.getElementById('configTitle').textContent = prod.name;
+      document.getElementById('configSub').textContent = 'Vylaď parametry pro maximální dominanci a tepelnou akumulaci';
+      document.getElementById('configPreviewImg').src = prod.image;
       const bodyEl = document.getElementById('configBody');
-
-      if (titleEl) titleEl.textContent = prod.name;
-      if (subEl) subEl.textContent = 'Vylaď parametry pro maximální dominanci a nulový swap';
-      if (imgEl) imgEl.src = prod.image;
       if (!bodyEl) return;
 
       const ramOptions = [
-        { id: '8gb', name: '8 GB Unified Memory', extra: 'Copium mode · swapuje i kalkulačka', price: 0, smv: -2.5 },
+        { id: '8gb', name: '8 GB Unified Memory', extra: 'Copium mode · hřeje jako kamna', price: 0, smv: -2.5 },
         { id: '16gb', name: '16 GB Unified Memory', extra: 'Normie standard (+6 000 Kč)', price: 6000, smv: 0 },
         { id: '36gb', name: '36 GB Unified Memory', extra: 'Redpill flex (+18 000 Kč)', price: 18000, smv: 1.2 },
-        { id: '128gb', name: '128 GB Gigachad Memory', extra: 'Zero swap navždy (+48 000 Kč)', price: 48000, smv: 2.8 }
+        { id: '128gb', name: '128 GB Gigachad Memory', extra: 'Zero swap navždy (+48 000 Kč)', price: 48000, smv: 2.8 },
+        { id: 'samot', name: '40 kg Šamotové drti (Mazgal)', extra: 'Akumuluje teplo do jara (+0 Kč)', price: 0, smv: 3.5 }
       ];
 
       const ssdOptions = [
         { id: '256gb', name: '256 GB SSD (1 čip)', extra: 'Čtení throttlováno na polovinu', price: 0 },
         { id: '512gb', name: '512 GB SSD (2 čipy)', extra: 'Normální rychlost (+6 000 Kč)', price: 6000 },
         { id: '2tb', name: '2 TB SSD Flex', extra: 'Vejde se i 4K video (+24 000 Kč)', price: 24000 },
-        { id: '8tb', name: '8 TB Infinite Wealth', extra: 'Prodat auto (+68 000 Kč)', price: 68000 }
+        { id: 'cihly', name: '20× Cihla z bouračky + Keramzit', extra: 'Liberecké úložiště tepla (+500 Kč)', price: 500 }
       ];
 
       const colors = [
         { id: 'spaceblack', name: 'Space Black', extra: 'Aura +1 000 000 v Karlíně' },
         { id: 'silver', name: 'Silver Vintage', extra: 'Pro účetní a rodiče' },
         { id: 'rosegold', name: 'Rose Gold Incel', extra: 'Nikdo si k tobě nesedne' },
-        { id: 'starlight', name: 'Starlight Champagne', extra: 'Střední třída s iluzemi' }
+        { id: 'starlight', name: 'Trombeho čerň (Liberec)', extra: 'Pohlcuje sluneční energii' }
       ];
 
       bodyEl.innerHTML = `
         <div class="config-group">
-          <div class="config-group-title"><span>1. Unified Memory (RAM)</span><span style="color:var(--accent-cyan);">Vliv na SMV</span></div>
+          <div class="config-group-title"><span>1. Paměť / Tepelná výplň</span><span style="color:var(--accent-cyan);">Vliv na SMV</span></div>
           <div class="config-pills">
             ${ramOptions.map(opt => `
               <div class="config-pill ${this.state.ram === opt.id ? 'active' : ''}" data-config-type="ram" data-val="${opt.id}" data-price="${opt.price}" data-smv="${opt.smv}" data-label="${opt.name}">
@@ -994,7 +1004,7 @@
           </div>
         </div>
         <div class="config-group">
-          <div class="config-group-title"><span>2. Úložiště (SSD)</span></div>
+          <div class="config-group-title"><span>2. Úložiště / Akumulace</span></div>
           <div class="config-pills">
             ${ssdOptions.map(opt => `
               <div class="config-pill ${this.state.ssd === opt.id ? 'active' : ''}" data-config-type="ssd" data-val="${opt.id}" data-price="${opt.price}" data-label="${opt.name}">
@@ -1023,8 +1033,8 @@
               <div class="pill-extra">Leštění loga před baristkou</div>
             </div>
             <div class="config-pill ${this.state.barista ? 'active' : ''}" data-config-toggle="barista">
-              <div class="pill-name">VIP Barista Aura (+499 Kč)</div>
-              <div class="pill-extra">Jméno na kelímku bez překlepu</div>
+              <div class="pill-name">Podpis Michala Mazgala (+499 Kč)</div>
+              <div class="pill-extra">Osobně posvěceno na Médium.cz</div>
             </div>
           </div>
         </div>
@@ -1059,19 +1069,17 @@
       let totalPrice = prod.basePrice + this.state.ramPrice + this.state.ssdPrice;
       if (this.state.cloth) totalPrice += 890;
       if (this.state.barista) totalPrice += 499;
-      const calcSmv = Math.min(10, Math.max(0.5, prod.baseSmv + this.state.ramSmv));
+      const calcSmv = Math.min(11, Math.max(0.5, prod.baseSmv + this.state.ramSmv));
 
-      const priceEl = document.getElementById('configTotalPrice');
-      const smvEl = document.getElementById('configSmvScore');
-      if (priceEl) priceEl.textContent = `${totalPrice.toLocaleString('cs-CZ')} Kč`;
-      if (smvEl) smvEl.textContent = `Odhadovaný SMV: ${calcSmv.toFixed(1)} / 10`;
+      document.getElementById('configTotalPrice').textContent = `${totalPrice.toLocaleString('cs-CZ')} Kč`;
+      document.getElementById('configSmvScore').textContent = `Odhadovaný SMV: ${calcSmv.toFixed(1)} / 10`;
     }
   }
 
   const configurator = new Configurator();
 
   /* ==========================================================================
-     SMV CALCULATOR
+     SMV CALCULATOR (S MAZGAL TIEREM)
      ========================================================================== */
   class SmvCalculator {
     constructor() {
@@ -1082,11 +1090,11 @@
           id: 'model',
           title: 'Krok 1: Jaký hardware v současnosti otevíráš na veřejnosti?',
           options: [
+            { id: 'mazgal', title: 'MazgalBook Šamot Pro (Liberec + 40 kg cihel)', desc: 'Vlastní výpočetní architektura, bezplatné teplo na celou zimu.', pts: 55 },
             { id: 'm4max', title: 'ShitBook Pro 16″ M4 Max (Space Black)', desc: '128GB RAM, žádný kompromis, koupeno za hotové.', pts: 35 },
             { id: 'm3pro', title: 'ShitBook Pro 14″ M3 Pro (18GB)', desc: 'Snažíš se vypadat úspěšně, ale máš leasing na 3 roky.', pts: 22 },
-            { id: 'm2air', title: 'ShitBook Air 15″ M2/M3 (16GB)', desc: 'Slušný normie laptop, ale bez MagSafe flexu to bolí.', pts: 14 },
             { id: 'm1air8', title: 'ShitBook Air 13″ M1 (8GB RAM)', desc: 'Student humanitních studií, swap 18GB, Rose Gold.', pts: -15 },
-            { id: 'intel', title: 'Intel MacBook Pro 2017–2019 (Touch Bar)', desc: 'Zvuk letadla, topí na 100°C, lepí se mezerník.', pts: -30 },
+            { id: 'intel', title: 'Intel MacBook Pro 2017–2019 (Touch Bar)', desc: 'Zvuk letadla, topí na 100°C (bez šamotu ostuda).', pts: -30 },
             { id: 'pc', title: 'Černý plastový notebook s Windows', desc: 'RGB světýlka, váha 3.8 kg, naprostý celibát.', pts: -50 }
           ]
         },
@@ -1094,18 +1102,18 @@
           id: 'venue',
           title: 'Krok 2: Kde nejčastěji rozkládáš své digitální ležení?',
           options: [
+            { id: 'liberec', title: 'Samonabíjecí teplárna v Liberci za Trombeho stěnou', desc: 'Kolem tebe leží cihly z bouračky a keramzit.', pts: 35 },
             { id: 'karlin', title: 'EMA Espresso Bar / Karlín hipster kavárna', desc: 'Ovesná matcha za 120 Kč, stůl obsazený 4 hodiny.', pts: 25 },
             { id: 'starbucks', title: 'Starbucks Václavák / Palladium', desc: 'Mainstreamový flex pro lidi z Instagramu.', pts: 15 },
-            { id: 'library', title: 'Národní technická knihovna (NTK)', desc: 'Akademický pot a porovnávání úhlopříček.', pts: 5 },
             { id: 'bed', title: 'Doma v posteli se zataženými závěsy', desc: 'Activity Monitor tiše pláče.', pts: -15 }
           ]
         },
         {
           id: 'dongles',
-          title: 'Krok 3: Kolik adaptérů a redukcí nosíš v batohu?',
+          title: 'Krok 3: Co nosíš v batohu k MacBooku?',
           options: [
-            { id: 'zero', title: 'Žádný (Čistý MagSafe & Cloud purista)', desc: 'Vše přes AirDrop a iCloud, dominance.', pts: 20 },
-            { id: 'one', title: 'Jeden malý bílý USB-C adaptér', desc: 'Pro případ nouze.', pts: 8 },
+            { id: 'cihly', title: 'Dvacet cihel z bouračky a pytel šamotové drti', desc: 'Nikdy nevíš, kdy bude potřeba akumulovat teplo.', pts: 25 },
+            { id: 'zero', title: 'Nic (Čistý MagSafe & Cloud purista)', desc: 'Vše přes AirDrop a iCloud, dominance.', pts: 20 },
             { id: 'octopus', title: 'Chobotnice 14v1 s kabelem jako had', desc: 'Přívěsek hanby visící z boku hliníku.', pts: -15 },
             { id: 'bag', title: 'Igelitka redukcí na VGA a ethernet', desc: 'Pracuješ ve státní správě nebo na fakultě.', pts: -30 }
           ]
@@ -1117,17 +1125,17 @@
             { id: 'ihadrik', title: 'Originální iHadřík za 890 Kč', desc: 'Leštíš logo před celou kavárnou.', pts: 20 },
             { id: 'micro', title: 'Obyčejné mikrovlákno z drogerie', desc: 'Praktické, ale flex klesá.', pts: 5 },
             { id: 'sleeve', title: 'Rukáv mikiny nebo tričko', desc: 'Šmouhy zůstávají, tobě je to fuk.', pts: -10 },
-            { id: 'never', title: 'Neotírám. Klávesnice je obtisknutá ve skle.', desc: 'Mapa mastnoty z chipsů a slz.', pts: -25 }
+            { id: 'never', title: 'Neotírám. Displej je čistý silou vůle.', desc: 'Alternativní fyzika.', pts: -15 }
           ]
         },
         {
           id: 'copium',
           title: 'Krok 5: Kterou větu jsi v životě vyslovil nejčastěji?',
           options: [
+            { id: 'quote0', title: '„AI se ode mě učí efektivitě a topím cihlami z bouračky.“', desc: 'Plné osvícení Michalem Mazgalem.', pts: 30 },
             { id: 'quote1', title: '„M4 Max nepotřebuju kvůli výkonu, ale pro auru.“', desc: 'Přijal jsi realitu roku 2026.', pts: 20 },
             { id: 'quote2', title: '„Mně těch 8 GB na Macu bohatě stačí.“', desc: 'Extrémní stadium kognitivní disonance.', pts: -25 },
-            { id: 'quote3', title: '„Touch Bar byl nepochopený génius.“', desc: 'Lidé se ti vyhýbají na ulici.', pts: -20 },
-            { id: 'quote4', title: '„Dělám ve Figmě a mám 60 tabů.“', desc: 'Racionální omluva pro nákup za 100 tisíc.', pts: 10 }
+            { id: 'quote3', title: '„Touch Bar byl nepochopený génius.“', desc: 'Lidé se ti vyhýbají na ulici.', pts: -20 }
           ]
         }
       ];
@@ -1162,8 +1170,8 @@
 
       optionsEl.innerHTML = q.options.map(opt => `
         <div class="calc-option-btn ${selectedId === opt.id ? 'selected' : ''}" data-opt-id="${opt.id}">
-          <span class="calc-opt-badge" style="background:${opt.pts >= 20 ? 'rgba(41,151,255,0.2)' : opt.pts < 0 ? 'rgba(255,55,95,0.2)' : 'rgba(255,255,255,0.1)'}; color:${opt.pts >= 20 ? '#2997ff' : opt.pts < 0 ? '#ff375f' : '#cbd5e1'};">
-            ${opt.pts >= 20 ? 'CHAD' : opt.pts < 0 ? 'COPIUM' : 'NORMIE'}
+          <span class="calc-opt-badge" style="background:${opt.pts >= 25 ? 'rgba(255,214,10,0.2)' : opt.pts >= 20 ? 'rgba(41,151,255,0.2)' : opt.pts < 0 ? 'rgba(255,55,95,0.2)' : 'rgba(255,255,255,0.1)'}; color:${opt.pts >= 25 ? '#ffd60a' : opt.pts >= 20 ? '#2997ff' : opt.pts < 0 ? '#ff375f' : '#cbd5e1'};">
+            ${opt.pts >= 25 ? 'MAZGAL' : opt.pts >= 20 ? 'CHAD' : opt.pts < 0 ? 'COPIUM' : 'NORMIE'}
           </span>
           <div class="calc-opt-title">${opt.title}</div>
           <div class="calc-opt-desc">${opt.desc}</div>
@@ -1209,7 +1217,6 @@
     }
 
     showResult() {
-      sfx.playSuccess();
       document.getElementById('calcQuizPanel').style.display = 'none';
       document.getElementById('calcResultPanel').classList.add('active');
 
@@ -1218,27 +1225,39 @@
         const opt = q.options.find(o => o.id === this.answers[q.id]);
         if (opt) totalPts += opt.pts;
       });
-      const smvScore = Math.min(100, Math.max(1, Math.round((totalPts / 120) * 100)));
+      const smvScore = Math.min(110, Math.max(1, Math.round((totalPts / 145) * 100)));
 
       let tierTitle, tierClass, diagnosis, cafeAttraction, swapLevel, baristaContact;
-      if (smvScore >= 80) {
+      if (smvScore >= 92) {
+        sfx.playMazgalFanfare();
+        launchConfetti(true);
+        tierTitle = '🧱 Liberecký Šamotový Apex (Michal Mazgal Tier)';
+        tierClass = 'tier-chad';
+        diagnosis = 'Dosáhl jsi konečného osvícení! Nepotřebuješ swapovat paměť, protože jsi postavil samonabíjecí teplárnu z cihel z bouračky a AI se od tebe učí efektivitě.';
+        cafeAttraction = 'Celý Liberec & Karlín';
+        swapLevel = '104 °C (Užitočně uloženo do šamotu)';
+        baristaContact = '100 % (Stěhuje se s tebou na chatu)';
+      } else if (smvScore >= 75) {
+        sfx.playSuccess();
         tierTitle = '👑 Karlínský Space Black Gigachad';
         tierClass = 'tier-chad';
         diagnosis = 'Tvá aura v kavárně je tak silná, že barista automaticky nosí flat white zdarma. Žádný swap v historii vesmíru.';
         cafeAttraction = '45 metrů (celý blok)';
         swapLevel = '0.0 kB (Zero Swap God)';
         baristaContact = '99.8 %';
-      } else if (smvScore >= 55) {
+      } else if (smvScore >= 50) {
+        sfx.playClick();
         tierTitle = '💼 Mid-Tier Redpill Brad';
         tierClass = 'tier-normie';
-        diagnosis = 'Jsi na dobré cestě, ale tvůj hardware vykazuje známky kompromisu. Kup si iHadřík na leštění.';
+        diagnosis = 'Jsi na dobré cestě, ale tvůj hardware vykazuje známky kompromisu. Kup si iHadřík nebo aspoň dvě cihly pod laptop.';
         cafeAttraction = '12 metrů';
         swapLevel = '2.4 GB (střední riziko)';
         baristaContact = '42.0 %';
       } else {
+        sfx.playAuraLoss();
         tierTitle = '⚠️ Sub-Five Incel Swap Coper';
         tierClass = 'tier-incel';
-        diagnosis = 'Tvůj notebook právě swapuje i otevřený textový soubor. Okamžitě upgraduj na ShitBook Pro!';
+        diagnosis = 'Tvůj notebook právě swapuje i otevřený textový soubor. Okamžitě upgraduj na ShitBook Pro nebo ho aspoň zasyp šamotem!';
         cafeAttraction = '0 metrů (karanténa)';
         swapLevel = '19.8 GB (kóma)';
         baristaContact = '0.001 %';
@@ -1258,7 +1277,7 @@
       sfx.playClick();
       const score = document.getElementById('calcFinalScore')?.textContent || '50';
       const tier = document.getElementById('calcFinalTier')?.textContent || 'SMV';
-      const text = `Můj MacBook SMV je ${score}/100 (${tier}) podle Skaplar ShitBook! https://skaplar.com`;
+      const text = `Můj MacBook SMV je ${score}/100 (${tier}) podle Skaplar ShitBook × Michal Mazgal! https://skaplar.com`;
       if (navigator.clipboard) {
         navigator.clipboard.writeText(text).then(() => showToast('📋 Výsledek zkopírován do schránky!'));
       }
@@ -1266,7 +1285,7 @@
   }
 
   /* ==========================================================================
-     SECRET MICHAL MAZGAL ("ONE MORE THING...") EASTER EGG
+     MICHAL MAZGAL ("ONE MORE THING...") MODAL & PROTOCOL
      ========================================================================== */
   function openMazgalSecret(source = 'secret') {
     const modal = document.getElementById('mazgalSecretModal');
@@ -1275,7 +1294,7 @@
     launchConfetti(true);
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
-    showToast(`🔓 Tajný profil Michala Mazgala odemčen (${source})!`, '👑');
+    showToast(`🧱 Spis Michala Mazgala otevřen (${source})!`, '👑');
   }
 
   function initMazgalSecret() {
@@ -1284,42 +1303,41 @@
     const activateBtn = document.getElementById('activateMazgalProtocolBtn');
     const logoTrigger = document.getElementById('secretLogoTrigger');
     const buildTrigger = document.getElementById('secretBuildTrigger');
+    const bentoBtn = document.getElementById('openMazgalFromBento');
+    const floatBtn = document.getElementById('floatingMazgalChip');
 
-    if (closeBtn && modal) {
-      closeBtn.addEventListener('click', () => {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-        sfx.playClick();
-      });
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.classList.remove('active');
-          document.body.style.overflow = '';
-        }
-      });
-    }
+    const closeModal = () => {
+      modal?.classList.remove('active');
+      document.body.style.overflow = '';
+      sfx.playClick();
+    };
 
-    if (activateBtn) {
-      activateBtn.addEventListener('click', () => {
-        document.body.classList.toggle('mazgal-mode');
-        const active = document.body.classList.contains('mazgal-mode');
-        const badge = document.getElementById('heroBadge');
-        if (badge) {
-          badge.innerHTML = active
-            ? '<span class="pulse-dot"></span><span>👑 MAZGAL PROTOCOL ACTIVE · SMV ∞ / 10</span>'
-            : '<span class="pulse-dot"></span><span>Apple Keynote Parody · ShitBook Hypergamy Edition 2026</span>';
-        }
-        if (active) {
-          cart.addItem(MAZGAL_RELIC, { colorLabel: 'God-Tier Gold' });
-          launchConfetti(true);
-        }
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-        showToast(active ? '👑 Mazgal Protocol aktivován! Relikvie přidána do košíku.' : 'Mazgal Protocol vypnut.', '👑');
-      });
-    }
+    closeBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
 
-    // Trigger 1: 5 clicks on brand logo
+    bentoBtn?.addEventListener('click', () => openMazgalSecret('Bento Showcase'));
+    floatBtn?.addEventListener('click', () => openMazgalSecret('Plovoucí Šamot Čip'));
+    buildTrigger?.addEventListener('click', () => openMazgalSecret('Kernel Build'));
+
+    activateBtn?.addEventListener('click', () => {
+      document.body.classList.toggle('mazgal-mode');
+      const active = document.body.classList.contains('mazgal-mode');
+      const badge = document.getElementById('heroBadge');
+      if (badge) {
+        badge.innerHTML = active
+          ? '<span class="pulse-dot"></span><span>🧱 MAZGAL TEPLÁRNA PROTOCOL ACTIVE · SMV ∞ / 10</span>'
+          : '<span class="pulse-dot"></span><span>👑 Certified by Michal Mazgal · Liberec Thermal &amp; Hypergamy Lab</span>';
+      }
+      if (active) {
+        cart.addItem(MAZGAL_RELIC, { colorLabel: 'Šamot Gold' });
+        launchConfetti(true);
+      }
+      closeModal();
+      showToast(active ? '👑 Mazgal Protocol aktivován! Relikvie přidána do košíku.' : 'Mazgal Protocol vypnut.', '🧱');
+    });
+
     if (logoTrigger) {
       let clicks = 0;
       let timer = null;
@@ -1327,20 +1345,10 @@
         clicks++;
         clearTimeout(timer);
         timer = setTimeout(() => { clicks = 0; }, 1800);
-        if (clicks === 3) showToast('🔍 Diagnostika jádra: ještě 2 kliknutí...', '🔐');
-        if (clicks >= 5) {
-          clicks = 0;
-          openMazgalSecret('5× logo');
-        }
+        if (clicks >= 2) openMazgalSecret('Logo');
       });
     }
 
-    // Trigger 2: Footer build trigger
-    if (buildTrigger) {
-      buildTrigger.addEventListener('click', () => openMazgalSecret('Kernel Build'));
-    }
-
-    // Trigger 3: Typing "mazgal" or Konami code anywhere on keyboard
     let typedBuffer = '';
     const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
     let konamiIdx = 0;
@@ -1352,7 +1360,7 @@
         typedBuffer = (typedBuffer + e.key.toLowerCase()).slice(-6);
         if (typedBuffer === 'mazgal') {
           typedBuffer = '';
-          openMazgalSecret('Tajný kód');
+          openMazgalSecret('Klávesnice');
         }
       }
 
@@ -1369,18 +1377,18 @@
   }
 
   /* ==========================================================================
-     SOCIAL PROOF TICKER TOAST
+     SOCIAL PROOF TICKER TOAST (S MAZGALEM)
      ========================================================================== */
   const SOCIAL_NOTIFICATIONS = [
-    { text: 'Vojta z Karlína právě koupil ShitBook Pro 16″ M4 Max (+1 000 000 Aura).', icon: '💎' },
-    { text: 'TikToker v EMA Espresso Baru desk-mognul borce s M1 Air. Poražený odešel.', icon: '🗿' },
-    { text: 'Petr z Brna právě objednal ShitCloth™ iHadřík za 890 Kč na leštění loga.', icon: '✨' },
-    { text: 'Honza z Letné připojil 14 donglů naráz. Ztráta 2 000 000 aura bodů.', icon: '🐙' },
-    { text: 'Tip: Zkus v košíku nebo na klávesnici tajný kód „MAZGAL“...', icon: '🔐' }
+    { text: 'Michal Mazgal z Liberce právě nabil Trombeho stěnu 8GB MacBookem běžícím na 104 °C.', icon: '🧱' },
+    { text: 'Vojta z Karlína koupil ShitBook Pro 16″ M4 Max (+1 000 000 Aura).', icon: '💎' },
+    { text: 'Na Médium.cz vyšel nový článek: „Jak se AI učí efektivitě od šamotové drti.“', icon: '🧠' },
+    { text: 'TikToker v EMA Espresso Baru desk-mognul borce s M1 Air pomocí 2 cihel z bouračky.', icon: '🗿' },
+    { text: 'Vyzkoušej v košíku promo kódy „MAZGAL“ nebo „SAMOT“!', icon: '🔐' }
   ];
 
   let toastTimeout = null;
-  function showToast(message, icon = '🍏') {
+  function showToast(message, icon = '🧱') {
     const toast = document.getElementById('liveToast');
     if (!toast) return;
     toast.querySelector('.toast-icon').textContent = icon;
@@ -1396,14 +1404,13 @@
       const item = SOCIAL_NOTIFICATIONS[idx];
       showToast(item.text, item.icon);
       idx = (idx + 1) % SOCIAL_NOTIFICATIONS.length;
-    }, 20000);
+    }, 18000);
   }
 
   /* ==========================================================================
-     UI INITIALIZATION, SPOTLIGHT HOVER & SCROLL REVEAL
+     UI INITIALIZATION
      ========================================================================== */
   function initUI() {
-    // Spotlight radial gradient tracking on Bento cards
     document.querySelectorAll('.bento-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -1412,7 +1419,6 @@
       });
     });
 
-    // Scroll reveal IntersectionObserver
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1423,9 +1429,10 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Hero View Mode Switcher
+    // Hero View Mode Switcher (including Mazgal Keynote!)
     const viewMap = {
       studio: document.getElementById('heroViewStudio'),
+      mazgal: document.getElementById('heroViewMazgal'),
       terminal: document.getElementById('heroViewTerminal'),
       cafe: document.getElementById('heroViewCafe')
     };
@@ -1439,7 +1446,6 @@
       });
     });
 
-    // Chapternav quick filter & scroll
     document.querySelectorAll('[data-jump-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         sfx.playClick();
@@ -1452,17 +1458,15 @@
       });
     });
 
-    // Theme toggle
     document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') || 'dark';
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('shitbook_theme', next);
+      try { localStorage.setItem('shitbook_theme', next); } catch (e) {}
       sfx.playClick();
       showToast(next === 'dark' ? '🌌 Režim Space Black aktivován' : '☀️ Režim Silver Normie aktivován');
     });
 
-    // Sound toggle
     const soundBtn = document.getElementById('soundToggleBtn');
     if (soundBtn) {
       soundBtn.style.opacity = sfx.enabled ? '1' : '0.45';
@@ -1474,7 +1478,6 @@
       });
     }
 
-    // Cart Drawer
     const cartDrawer = document.getElementById('cartDrawer');
     const cartOverlay = document.getElementById('cartDrawerOverlay');
     const closeDrawer = () => {
@@ -1492,7 +1495,6 @@
     document.getElementById('cartDrawerClose')?.addEventListener('click', closeDrawer);
     cartOverlay?.addEventListener('click', closeDrawer);
 
-    // Promo codes
     const promoInput = document.getElementById('promoInput');
     const applyPromoHandler = () => {
       if (!promoInput) return;
@@ -1505,7 +1507,6 @@
       if (e.key === 'Enter') applyPromoHandler();
     });
 
-    // Store filter buttons
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         sfx.playClick();
@@ -1515,12 +1516,11 @@
       });
     });
 
-    // Checkout flow with Confetti
     const checkoutModal = document.getElementById('checkoutSuccessModal');
     document.getElementById('cartCheckoutBtn')?.addEventListener('click', () => {
       if (cart.items.length === 0) return;
       sfx.playSuccess();
-      launchConfetti(false);
+      launchConfetti(true);
       closeDrawer();
       checkoutModal?.classList.add('active');
       cart.clear();
@@ -1530,7 +1530,6 @@
       sfx.playClick();
     });
 
-    // Delegated clicks for catalog & cart
     document.addEventListener('click', (e) => {
       const configBtn = e.target.closest('[data-open-config]');
       if (configBtn) return configurator.open(configBtn.dataset.openConfig);
@@ -1552,7 +1551,6 @@
       if (remBtn) return cart.removeItem(remBtn.dataset.removeKey);
     });
 
-    // Mobile menu
     const mobBtn = document.getElementById('mobileMenuToggle');
     const navLinks = document.querySelector('.nav-links');
     if (mobBtn && navLinks) {
@@ -1577,8 +1575,10 @@
      BOOT
      ========================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
-    const savedTheme = localStorage.getItem('shitbook_theme');
-    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    try {
+      const savedTheme = localStorage.getItem('shitbook_theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
 
     renderProducts('all');
     cart.render();

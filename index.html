@@ -4,78 +4,73 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skaplar ShitBook — Hypergamie a Blackpill MacBooků (2026)</title>
-  <meta name="description" content="Oficiální e-shop a manifest hypergamie MacBooků. Zjisti svůj Sexual Market Value (SMV) v kavárně, přestaň copovat s 8GB RAM a pořiď si ShitBook Pro Space Black.">
+  <meta name="description" content="Oficiální e-shop a manifest hypergamie MacBooků. Zjisti svůj Sexual Market Value (SMV) v kavárně, otestuj 8GB swap simulátor a pořiď si ShitBook Pro Space Black.">
   <meta name="theme-color" content="#000000">
-  
+
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  
+
   <link rel="stylesheet" href="css/shitbook.css">
   <script src="js/shitbook.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <!-- Top Notice Bar -->
+  <!-- Top Notice Ribbon -->
   <div class="top-notice-bar">
-    <span class="notice-pill">SKAPLAR LABS</span>
-    <span>Oficiální premiéra: <strong>ShitBook 2026 Hypergamy Edition</strong></span>
+    <span class="notice-pill">SKAPLAR KEYNOTE</span>
+    <span>ShitBook Pro M4 Max s nulovým swapem je tu. Doprava zdarma na elektrické koloběžce po celém Karlíně.</span>
     <span>·</span>
-    <span>Hledáte původní projekt chytrého náramku? <a href="original.html">Přejít do archivu náramku Skaplar &rarr;</a></span>
+    <a href="original.html">Archiv původního náramku Skaplar &rarr;</a>
   </div>
 
-  <!-- Sticky Navbar (Apple Style) -->
+  <!-- Apple-Style Sticky Navbar -->
   <header class="site-nav">
     <div class="container nav-inner">
-      <a class="brand-group" href="#" aria-label="Skaplar ShitBook Domů">
+      <div class="brand-group" id="secretLogoTrigger" role="button" tabindex="0" aria-label="Skaplar ShitBook Domů">
         <div class="brand-logo-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z" fill="url(#brandGrad)" stroke="#2997ff"/>
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15.1 8.2L22 9.2L17 14L18.2 21L12 17.7L5.8 21L7 14L2 9.2L8.9 8.2L12 2Z" fill="url(#brandGrad)" stroke="#2997ff" stroke-width="1.5"/>
             <defs>
               <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#2997ff"/>
-                <stop offset="100%" stop-color="#c084fc"/>
+                <stop offset="100%" stop-color="#bf5af2"/>
               </linearGradient>
             </defs>
           </svg>
         </div>
-        <div class="brand-text">
-          <div class="brand-title">SKAPLAR <span>SHITBOOK</span></div>
-          <div class="brand-sub">Hypergamy Hardware 2026</div>
-        </div>
-      </a>
+        <div class="brand-title">SKAPLAR <span>SHITBOOK</span></div>
+      </div>
 
       <nav class="nav-links" aria-label="Hlavní navigace">
-        <a class="nav-link active" href="#modely">Modely</a>
-        <a class="nav-link" href="#diagram">Diagram Hypergamie</a>
-        <a class="nav-link" href="#aura">Aura & FYP 2026</a>
+        <a class="nav-link active" href="#bento">Přehled</a>
+        <a class="nav-link" href="#diagram">Diagram</a>
+        <a class="nav-link" href="#aura">FYP 2026 &amp; Aura</a>
         <a class="nav-link" href="#kalkulacka">SMV Test</a>
+        <a class="nav-link" href="#modely">Obchod</a>
         <a class="nav-link" href="#tier-list">Tier List</a>
-        <a class="nav-link" href="#recenze">Recenze z Karlína</a>
+        <a class="nav-link" href="#recenze">Recenze</a>
       </nav>
 
       <div class="nav-actions">
-        <!-- Sound FX Button -->
-        <button class="sound-btn" id="soundToggleBtn" type="button" aria-label="Přepnout zvukové efekty" title="Zvukové efekty">
+        <button class="icon-btn" id="soundToggleBtn" type="button" aria-label="Přepnout zvukové efekty" title="Zvukové efekty">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           </svg>
         </button>
 
-        <!-- Theme Toggle Button -->
-        <button class="theme-btn" id="themeToggleBtn" type="button" aria-label="Přepnout barevný režim" title="Space Black / Silver">
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Přepnout barevný režim" title="Space Black / Silver">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <!-- Cart Button -->
         <button class="cart-toggle-btn" id="cartToggleBtn" type="button" aria-label="Otevřít nákupní košík">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
@@ -95,52 +90,187 @@
     </div>
   </header>
 
+  <!-- Apple Chapternav Product Family Strip -->
+  <nav class="chapternav" aria-label="Produktová řada ShitBook">
+    <div class="chapternav-items">
+      <button class="chapternav-item" data-jump-filter="pro" type="button">
+        <div class="chapternav-icon">
+          <svg width="36" height="24" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="4" y="2" width="28" height="17" rx="2"/><path d="M1 21h34"/>
+          </svg>
+        </div>
+        <span class="chapternav-label">ShitBook Pro 16″</span>
+        <span class="chapternav-new">Novinka</span>
+      </button>
+
+      <button class="chapternav-item" data-jump-filter="pro" type="button">
+        <div class="chapternav-icon">
+          <svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="4" y="2" width="22" height="15" rx="2"/><path d="M1 19h28"/>
+          </svg>
+        </div>
+        <span class="chapternav-label">ShitBook Pro 14″</span>
+        <span class="chapternav-new">M3 Pro</span>
+      </button>
+
+      <button class="chapternav-item" data-jump-filter="air" type="button">
+        <div class="chapternav-icon">
+          <svg width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="4" y="2" width="24" height="14" rx="1.8"/><path d="M1 18h30"/>
+          </svg>
+        </div>
+        <span class="chapternav-label">ShitBook Air 15″</span>
+        <span class="chapternav-new" style="color:var(--text-dim);">Normie</span>
+      </button>
+
+      <button class="chapternav-item" data-jump-filter="air" type="button">
+        <div class="chapternav-icon">
+          <svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="3" y="2" width="20" height="12" rx="1.5"/><path d="M1 16h24"/>
+          </svg>
+        </div>
+        <span class="chapternav-label">Air 13″ 8GB</span>
+        <span class="chapternav-new" style="color:var(--accent-rose);">Copium</span>
+      </button>
+
+      <button class="chapternav-item" data-jump-filter="vintage" type="button">
+        <div class="chapternav-icon">
+          <svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="4" y="2" width="22" height="15" rx="2"/><path d="M15 5v5M12 10h6M1 19h28"/>
+          </svg>
+        </div>
+        <span class="chapternav-label">Chernobyl i9</span>
+        <span class="chapternav-new" style="color:var(--accent-amber);">100°C</span>
+      </button>
+
+      <button class="chapternav-item" data-jump-filter="acc" type="button">
+        <div class="chapternav-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="16" height="16" rx="3"/><circle cx="11" cy="11" r="3"/>
+          </svg>
+        </div>
+        <span class="chapternav-label">iHadřík &amp; Dongly</span>
+        <span class="chapternav-new">99% Marže</span>
+      </button>
+
+      <a class="chapternav-item" href="#kalkulacka">
+        <div class="chapternav-icon">
+          <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="11" r="8"/><path d="M12 7v4l3 2"/>
+          </svg>
+        </div>
+        <span class="chapternav-label">SMV Test</span>
+        <span class="chapternav-new" style="color:var(--accent-cyan);">Diagnostika</span>
+      </a>
+    </div>
+  </nav>
+
   <main id="obsah">
 
-    <!-- HERO SECTION (APPLE KEYNOTE REVEAL) -->
+    <!-- APPLE KEYNOTE HERO -->
     <section class="hero-section">
       <div class="container">
-        <div class="hero-badge">
+        <div class="hero-badge" id="heroBadge">
           <span class="pulse-dot"></span>
-          <span>Apple Keynote Parody · Oficiální představení ShitBook Pro 2026</span>
+          <span>Apple Keynote Parody · ShitBook Hypergamy Edition 2026</span>
         </div>
 
+        <p class="hero-eyebrow">ShitBook Pro s čipem M4 Max</p>
         <h1 class="hero-title">
-          <span class="gradient-text">ShitBook Pro.</span><br>
-          <span class="hyper-gradient">Nulový swap. Nekonečná aura v Karlíně.</span>
+          <span class="gradient-text">Síla bez swapu.</span><br>
+          <span class="apple-intelligence-text">Stvořen pro hypergamii.</span>
         </h1>
 
         <p class="hero-subtitle">
-          Přestaň holkám v kavárně vysvětlovat, že 8&nbsp;GB unified memory se chová jako 16&nbsp;GB na PC. Pořiď si hardware, který zvedne tvůj Sexual Market Value (SMV) dřív, než barista stihne dopěnit ovesné mléko.
+          Přestaň slečnám v EMA Espresso Baru vysvětlovat, že 8&nbsp;GB unified memory se chová jako 16&nbsp;GB na Windows. Pořiď si Space Black monolit, který zvedne tvůj Sexual Market Value dřív, než barista dopění ovesné mléko.
+        </p>
+
+        <p class="hero-price-note">
+          Od <strong>189 990 Kč</strong> nebo <strong>3 958 Kč/měs.</strong> na 48 splátek ledvinou*
         </p>
 
         <div class="hero-actions">
           <a class="btn-primary" href="#modely">
-            <span>Objednat flex na splátky</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>Koupit ShitBook</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a class="btn-secondary" href="#diagram">
-            <span>Prozkoumat Diagram Hypergamie</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <a class="btn-secondary" href="#bento">
+            <span>Prozkoumat simulátory</span>
           </a>
         </div>
 
-        <!-- HERO STUDIO PRODUCT SHOWCASE -->
-        <div class="hero-studio-card">
-          <img src="img/shitbook_pro_spaceblack.jpg" alt="ShitBook Pro 16″ Space Black studiová fotografie" fetchpriority="high">
-          <div class="hero-studio-overlay">
-            <div class="hero-studio-text">
-              <h3>ShitBook Pro 16″ Space Black</h3>
-              <p>M4 Max 16-Core · 128 GB Unified Memory · 0.00 KB Swap Shame · Nekonečná aura</p>
+        <!-- HERO INTERACTIVE SHOWCASE -->
+        <div class="hero-showcase-wrap">
+          <div class="hero-mode-tabs" role="tablist" aria-label="Režimy náhledu ShitBooku">
+            <button class="hero-mode-btn active" data-hero-view="studio" type="button">Studiový pohled</button>
+            <button class="hero-mode-btn" data-hero-view="terminal" type="button">Activity Monitor Live</button>
+            <button class="hero-mode-btn" data-hero-view="cafe" type="button">Karlín Lifestyle</button>
+          </div>
+
+          <div class="hero-studio-card">
+            <!-- View 1: Studio Render -->
+            <div class="hero-view-pane active" id="heroViewStudio">
+              <img src="img/shitbook_pro_spaceblack.jpg" alt="ShitBook Pro 16 Space Black studiový render" fetchpriority="high">
+              <div class="hero-studio-overlay">
+                <div class="hero-studio-text">
+                  <h3>ShitBook Pro 16″ Space Black</h3>
+                  <p>M4 Max 16-Core · 128 GB Unified Memory · 0.00 KB Swap Shame</p>
+                </div>
+                <div class="hero-studio-badge">SMV 9.9 / 10 · GIGACHAD</div>
+              </div>
             </div>
-            <div class="hero-studio-badge">
-              SMV 9.9 / 10 · GIGACHAD
+
+            <!-- View 2: Live Activity Monitor -->
+            <div class="hero-view-pane hero-terminal-pane" id="heroViewTerminal">
+              <div class="term-topbar">
+                <div class="term-dots">
+                  <span style="background:#ff5f57;"></span>
+                  <span style="background:#febc2e;"></span>
+                  <span style="background:#28c840;"></span>
+                </div>
+                <span>Activity Monitor — ShitBookOS 16.4 (Karlin_5GHz)</span>
+                <span>0.00 KB SWAP</span>
+              </div>
+              <div class="term-grid">
+                <div class="term-lines">
+                  <div style="font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:0.4rem;">DIAGNOSTIKA DOMINANCE</div>
+                  <div>&gt; chip: <span class="term-val-cyan">Apple M4 Max 16-Core Neural Beast</span></div>
+                  <div>&gt; memory_used: 24.4 GB / 128.0 GB [<span class="term-val-green">GREEN</span>]</div>
+                  <div>&gt; swap_used: <span class="term-val-gold">0.00 KB (Nulová ostuda)</span></div>
+                  <div>&gt; fan_rpm: <span class="term-val-green">0 RPM (Mrazivé ticho)</span></div>
+                  <div>&gt; cafe_aura_radius: <span class="term-val-gold">45 metrů v Karlíně</span></div>
+                  <div>&gt; dongle_status: <span class="term-val-green">PORT PURITY (Bez chobotnice)</span></div>
+                </div>
+                <div class="term-pressure-box">
+                  <div style="font-size:0.74rem;color:#94a3b8;margin-bottom:0.5rem;">MEMORY PRESSURE (LIVE)</div>
+                  <div style="height:12px;background:#1e293b;border-radius:6px;overflow:hidden;margin-bottom:0.9rem;">
+                    <div style="width:19%;height:100%;background:linear-gradient(90deg,#30d158,#2997ff);"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.75rem;">
+                    <span style="color:#94a3b8;">8GB Air soused vedle:</span>
+                    <span style="color:#ff375f;font-weight:700;">SWAP 19.4 GB 🔥</span>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:0.72rem;color:#64748b;">Tip: Otevři 60 tabů ve Figmě a sleduj, jak 8GB konkurent u vedlejšího stolu balí batoh.</div>
+            </div>
+
+            <!-- View 3: Karlín Cafe -->
+            <div class="hero-view-pane" id="heroViewCafe">
+              <img src="img/karlin_cafe_lifestyle.jpg" alt="Karlín kavárna se ShitBook Pro a Matcha Latte">
+              <div class="hero-studio-overlay">
+                <div class="hero-studio-text">
+                  <h3>EMA Espresso Bar Standard</h3>
+                  <p>Iced Matcha Latte + Space Black eloxovaný hliník = okamžitý respekt obsluhy</p>
+                </div>
+                <div class="hero-studio-badge">+1 000 000 AURA</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- STATS BAR -->
-        <div class="stats-bar">
+        <!-- STATS STRIP -->
+        <div class="stats-bar reveal">
           <div class="stat-box">
             <div class="stat-val accent">0 kB</div>
             <div class="stat-label">Swap paměti na M4 Max Space Black</div>
@@ -150,210 +280,306 @@
             <div class="stat-label">Aura bodů za otevření víka jedním prstem</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val">104°C</div>
-            <div class="stat-label">Teplota M1 Air při otevření 4 tabů ve Figmě</div>
+            <div class="stat-val">104 °C</div>
+            <div class="stat-label">Teplota 8GB Airu při 4 tabech ve Figmě</div>
           </div>
           <div class="stat-box">
             <div class="stat-val">890 Kč</div>
             <div class="stat-label">Oficiální mikrovláknový iHadřík na leštění ega</div>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- ==========================================================================
-         THE HYPERGAMY DIAGRAM SECTION (RECREATION OF MEME GRAPHIC)
+         APPLE BENTO GRID ("POZNEJ SHITBOOK PRO" & INTERACTIVE SIMULATORS)
          ========================================================================== -->
-    <section class="hypergamy-section" id="diagram">
+    <section class="section" id="bento">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Exaktní Analýza Trhu</div>
-          <h2 class="section-title">Diagram Hypergamie MacBooků (2026)</h2>
+        <div class="section-header reveal">
+          <div class="section-kicker">Inženýrství Statusu</div>
+          <h2 class="section-title">Poznej ShitBook Pro.</h2>
           <p class="section-desc">
-            Sociologický graf mapující rozdíl mezi racionální potřebou hardwaru a nemilosrdným očekáváním kavárenského trhu na TikToku.
+            Vyzkoušej si naživo, proč fyzika paměti a úhel displeje rozhodují o tvém společenském postavení dřív, než si objednáš espresso.
           </p>
         </div>
 
-        <div class="hypergamy-box">
-          <div style="text-align:center;font-size:1.4rem;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.5rem;" class="gradient-text">
+        <div class="bento-grid">
+          <!-- BENTO 1: 8GB vs 128GB Swap Stress Simulator -->
+          <article class="bento-card bento-span-7 reveal">
+            <div class="bento-kicker">Interaktivní Stress Test</div>
+            <h3 class="bento-title">Simulátor Copiu: 8 GB vs. 128 GB RAM</h3>
+            <p class="bento-desc">
+              Klikej na aplikace a sleduj v reálném čase, co se děje v kavárně se základním M1 Airem (8 GB) oproti ShitBooku Pro Max.
+            </p>
+
+            <div class="swap-sim-controls">
+              <button class="sim-app-btn" data-sim-app="chrome" type="button">+ 15 Chrome tabů (3 GB)</button>
+              <button class="sim-app-btn" data-sim-app="figma" type="button">+ Figma Design System (4.5 GB)</button>
+              <button class="sim-app-btn" data-sim-app="slack" type="button">+ Slack + Teams (2.8 GB)</button>
+              <button class="sim-app-btn" data-sim-app="docker" type="button">+ Docker Kontejner (6 GB)</button>
+              <button class="sim-app-btn sim-reset-btn" id="simResetBtn" type="button">↺ Resetovat paměť</button>
+            </div>
+
+            <div class="sim-meters-grid">
+              <div class="sim-device-box">
+                <div class="sim-device-head">
+                  <span>ShitBook Air (8 GB Copium)</span>
+                  <span id="simAirStatus" style="color:var(--accent-emerald);">OK</span>
+                </div>
+                <div class="sim-bar-track">
+                  <div class="sim-bar-fill" id="simAirBar" style="width:28%;background:#30d158;"></div>
+                </div>
+                <div class="sim-metrics">
+                  <div>Použitá RAM: <strong id="simAirRam">2.2 / 8.0 GB</strong></div>
+                  <div>SSD Swap: <strong id="simAirSwap" style="color:#ff375f;">0.0 GB</strong></div>
+                  <div>Teplota CPU: <strong id="simAirTemp">44 °C</strong></div>
+                  <div>Aura efekt: <strong id="simAirAura">Neutrální</strong></div>
+                </div>
+              </div>
+
+              <div class="sim-device-box">
+                <div class="sim-device-head">
+                  <span>ShitBook Pro (128 GB Chad)</span>
+                  <span id="simProStatus" style="color:var(--accent-cyan);">MRAZIVÉ TICHO</span>
+                </div>
+                <div class="sim-bar-track">
+                  <div class="sim-bar-fill" id="simProBar" style="width:6%;background:#2997ff;"></div>
+                </div>
+                <div class="sim-metrics">
+                  <div>Použitá RAM: <strong id="simProRam">7.8 / 128.0 GB</strong></div>
+                  <div>SSD Swap: <strong style="color:#30d158;">0.00 KB</strong></div>
+                  <div>Teplota CPU: <strong id="simProTemp">36 °C</strong></div>
+                  <div>Aura efekt: <strong style="color:#ffd60a;">+1 000 000</strong></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BENTO 2: 105° Cafe Protractor -->
+          <article class="bento-card bento-span-5 reveal">
+            <div class="bento-kicker">Geometrie Přitažlivosti</div>
+            <h3 class="bento-title">Úhloměr Kavárenské Dominance</h3>
+            <p class="bento-desc">
+              Nastav úhel otevření displeje a otestuj odlesk loga směrem k protějšímu stolu.
+            </p>
+
+            <div class="angle-stage">
+              <svg viewBox="0 0 220 110" width="210" height="105" style="overflow:visible;">
+                <!-- Table -->
+                <line x1="15" y1="95" x2="205" y2="95" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                <!-- Laptop Base -->
+                <rect x="65" y="90" width="82" height="5" rx="2" fill="#86868b"/>
+                <!-- Laptop Lid rotating around (65, 92) -->
+                <g id="angleLidGroup" transform="rotate(-15 65 92)">
+                  <rect x="62" y="20" width="5" height="72" rx="2" fill="#2997ff"/>
+                  <line x1="62" y1="45" x2="10" y2="30" stroke="#ffd60a" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                </g>
+              </svg>
+              <div style="font-family:var(--font-mono);font-size:1.35rem;font-weight:800;margin-top:0.25rem;" id="angleDegDisplay">105°</div>
+              <input class="angle-slider" id="angleSlider" type="range" min="70" max="140" value="105" aria-label="Úhel displeje ve stupních">
+              <div class="angle-verdict" id="angleVerdict">👑 Optimální 105°: Logo míří přesně na slečnu s ovesným flat whitem.</div>
+            </div>
+          </article>
+
+          <!-- BENTO 3: Space Black Absorption -->
+          <article class="bento-card bento-span-5 reveal">
+            <div class="bento-kicker">Chromatický Elox</div>
+            <h3 class="bento-title">Space Black pohlcuje 99,8 % pochybností.</h3>
+            <p class="bento-desc">
+              Stříbrná je pro účetní. Rose Gold je rozsudek celibátu. Space Black eloxovaný hliník dává najevo, že neřešíš cenu kávy ani výši nájmu.
+            </p>
+            <div style="margin-top:1.5rem;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-subtle);height:165px;">
+              <img src="img/shitcloth_luxury.jpg" alt="ShitCloth iHadřík na leštění Space Black laku" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+          </article>
+
+          <!-- BENTO 4: Karlín Specialty Ecosystem -->
+          <article class="bento-card bento-span-7 reveal">
+            <div class="bento-kicker">Karlín &amp; Letná Protocol</div>
+            <h3 class="bento-title">Optimalizováno pro ovesné Matcha Latte.</h3>
+            <p class="bento-desc">
+              Každý ShitBook Pro obsahuje nativní detektor výběrové kávy a funkci automatického snížení jasu tak, aby okolní studenti s plastovým ASUSem okamžitě pochopili svůj biologický tier.
+            </p>
+            <div style="margin-top:1.5rem;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-subtle);height:165px;">
+              <img src="img/karlin_cafe_lifestyle.jpg" alt="Karlín kavárna a Iced Matcha Latte" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PIXEL-PERFECT INTERACTIVE HYPERGAMY DIAGRAM
+         ========================================================================== -->
+    <section class="section" id="diagram">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Exaktní Analýza Trhu</div>
+          <h2 class="section-title">Diagram Hypergamie MacBooků.</h2>
+          <p class="section-desc">
+            Najeď myší nebo klikni na libovolného uživatele či notebook v grafu níže a sleduj tvrdou disproporci poptávky v roce 2026.
+          </p>
+        </div>
+
+        <div class="hypergamy-box reveal">
+          <div style="text-align:center;font-size:1.35rem;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.25rem;" class="gradient-text">
             HYPERGAMY
           </div>
 
           <div class="hypergamy-diagram-grid">
-            
-            <!-- LEFT COLUMN: REALITY OF NEEDS -->
+            <!-- LEFT COLUMN -->
             <div class="diagram-column">
               <div class="diagram-col-head">
-                <div class="diagram-col-title" style="color:#f43f5e;">S ČÍM BY SPOKOJENĚ VYSTAČIL BĚŽNÝ ČLOVĚK</div>
-                <div class="diagram-col-subtitle">(Racionální svět potřeb · Každý si najde svůj stroj)</div>
+                <div class="diagram-col-title" style="color:var(--accent-rose);">S ČÍM BY SPOKOJENĚ VYSTAČIL BĚŽNÝ ČLOVĚK</div>
+                <div class="diagram-col-subtitle">(Racionální svět potřeb · Rovnoměrná distribuce)</div>
               </div>
 
-              <div class="diagram-interactive-stage">
+              <div class="diagram-interactive-stage" id="diagramStageLeft">
                 <svg class="diagram-svg-canvas" id="diagramCanvasLeft"></svg>
 
-                <!-- Left Personas (Red icons) -->
-                <div class="diagram-node-col left">
-                  <div class="diagram-node node-male">👨‍💻 Senior Backend Dev</div>
-                  <div class="diagram-node node-male">🎨 UI/UX Designer</div>
-                  <div class="diagram-node node-male">🎓 Student VŠ</div>
-                  <div class="diagram-node node-male">✍️ Copywriter</div>
-                  <div class="diagram-node node-male">👵 Babička na recepty</div>
-                  <div class="diagram-node node-male">📊 Datový analytik</div>
-                  <div class="diagram-node node-male">💼 Project Manager</div>
-                  <div class="diagram-node node-male">🎵 Hudební producent</div>
-                  <div class="diagram-node node-male">📹 YouTuber (1080p)</div>
-                  <div class="diagram-node node-male">📑 Účetní v Excelu</div>
+                <div class="diagram-node-col" id="leftUsersList">
+                  <div class="diagram-node node-male" data-idx="0">👨‍💻 Senior Backend Dev</div>
+                  <div class="diagram-node node-male" data-idx="1">🎨 UI/UX Designer</div>
+                  <div class="diagram-node node-male" data-idx="2">🎓 Student VŠ</div>
+                  <div class="diagram-node node-male" data-idx="3">✍️ Copywriter</div>
+                  <div class="diagram-node node-male" data-idx="4">👵 Babička na recepty</div>
+                  <div class="diagram-node node-male" data-idx="5">📊 Datový analytik</div>
+                  <div class="diagram-node node-male" data-idx="6">💼 Project Manager</div>
+                  <div class="diagram-node node-male" data-idx="7">🎵 Hudební producent</div>
+                  <div class="diagram-node node-male" data-idx="8">📹 YouTuber (1080p)</div>
+                  <div class="diagram-node node-male" data-idx="9">📑 Účetní v Excelu</div>
                 </div>
 
-                <!-- Right Laptops (Available hardware) -->
-                <div class="diagram-node-col right">
-                  <div class="diagram-node node-laptop">💻 M4 Max 128GB</div>
-                  <div class="diagram-node node-laptop">💻 M4 Pro 24GB</div>
-                  <div class="diagram-node node-laptop">💻 M3 Pro 18GB</div>
-                  <div class="diagram-node node-laptop">💻 M3 Air 16GB</div>
-                  <div class="diagram-node node-laptop">💻 M2 Air 16GB</div>
-                  <div class="diagram-node node-laptop">💻 M1 Air 16GB</div>
-                  <div class="diagram-node node-laptop">💻 M1 Air 8GB</div>
-                  <div class="diagram-node node-laptop">💻 Intel i7 2019</div>
-                  <div class="diagram-node node-laptop">📱 iPad s klávesnicí</div>
-                  <div class="diagram-node node-laptop">💻 ThinkPad T480</div>
+                <div class="diagram-node-col" id="leftLaptopsList">
+                  <div class="diagram-node node-laptop" data-idx="0">💻 M4 Max 128GB</div>
+                  <div class="diagram-node node-laptop" data-idx="1">💻 M4 Pro 24GB</div>
+                  <div class="diagram-node node-laptop" data-idx="2">💻 M3 Pro 18GB</div>
+                  <div class="diagram-node node-laptop" data-idx="3">💻 M3 Air 16GB</div>
+                  <div class="diagram-node node-laptop" data-idx="4">💻 M2 Air 16GB</div>
+                  <div class="diagram-node node-laptop" data-idx="5">💻 M1 Air 16GB</div>
+                  <div class="diagram-node node-laptop" data-idx="6">💻 M1 Air 8GB</div>
+                  <div class="diagram-node node-laptop" data-idx="7">💻 Intel i7 2019</div>
+                  <div class="diagram-node node-laptop" data-idx="8">📱 iPad s klávesnicí</div>
+                  <div class="diagram-node node-laptop" data-idx="9">💻 ThinkPad T480</div>
                 </div>
               </div>
             </div>
 
-            <!-- RIGHT COLUMN: CAFE & TIKTOK HYPERGAMY -->
+            <!-- RIGHT COLUMN -->
             <div class="diagram-column">
               <div class="diagram-col-head">
-                <div class="diagram-col-title" style="color:#38bdf8;">S ČÍM SPOKOJENĚ PARTNERÍ KAVÁRNA & TIKTOK</div>
-                <div class="diagram-col-subtitle">(Nemilosrdná realita Karlína · Top 10% bere vše)</div>
+                <div class="diagram-col-title" style="color:var(--accent-cyan);">S ČÍM SPOKOJENĚ PARTNERÍ KAVÁRNA &amp; TIKTOK</div>
+                <div class="diagram-col-subtitle">(Realita v Karlíně · Top 3 modely berou 100 % pozornosti)</div>
               </div>
 
-              <div class="diagram-interactive-stage">
+              <div class="diagram-interactive-stage" id="diagramStageRight">
                 <svg class="diagram-svg-canvas" id="diagramCanvasRight"></svg>
 
-                <!-- Left Laptops (Targets) -->
-                <div class="diagram-node-col left" id="rightLaptopsList">
-                  <div class="diagram-node node-laptop node-chad-target">👑 M4 Max 128GB Black</div>
-                  <div class="diagram-node node-laptop node-chad-target">⚡ M4 Pro 24GB Black</div>
-                  <div class="diagram-node node-laptop node-chad-target">✨ M3 Max Space Black</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ M3 Pro 18GB (0 šipek)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ M2 Air 16GB (0 šipek)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ M1 Air 16GB (0 šipek)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ M1 Air 8GB (Incel)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ Intel 2019 (Boeing)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ iPad Pro (Hračka)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ ThinkPad (Celibát)</div>
+                <div class="diagram-node-col" id="rightLaptopsList">
+                  <div class="diagram-node node-laptop node-chad-target" data-idx="0">👑 M4 Max 128GB Black</div>
+                  <div class="diagram-node node-laptop node-chad-target" data-idx="1">⚡ M4 Pro 24GB Black</div>
+                  <div class="diagram-node node-laptop node-chad-target" data-idx="2">✨ M3 Max Space Black</div>
+                  <div class="diagram-node node-laptop node-zero-arrows" data-idx="3">❌ M3 Pro 18GB (0 šipek)</div>
+                  <div class="diagram-node node-laptop node-zero-arrows" data-idx="4">❌ M2 Air 16GB (0 šipek)</div>
+                  <div class="diagram-node node-laptop node-zero-arrows" data-idx="5">❌ M1 Air 16GB (0 šipek)</div>
+                  <div class="diagram-node node-laptop node-zero-arrows" data-idx="6">❌ M1 Air 8GB (Incel)</div>
+                  <div class="diagram-node node-laptop node-zero-arrows" data-idx="7">❌ Intel 2019 (Boeing)</div>
+                  <div class="diagram-node node-laptop node-zero-arrows" data-idx="8">❌ iPad Pro (Hračka)</div>
+                  <div class="diagram-node node-laptop node-zero-arrows" data-idx="9">❌ ThinkPad (Celibát)</div>
                 </div>
 
-                <!-- Right Cafe/TikTok Personas (Blue icons) -->
-                <div class="diagram-node-col right">
-                  <div class="diagram-node node-female">👩‍🦰 Slečna z Karlína</div>
-                  <div class="diagram-node node-female">☕ Baristka z EMA</div>
-                  <div class="diagram-node node-female">📱 TikTok Influencerka</div>
-                  <div class="diagram-node node-female">🌿 Letná Aesthetic Girl</div>
-                  <div class="diagram-node node-female">💎 Crypto Bro Girlfriend</div>
-                  <div class="diagram-node node-female">🎨 Vnitroblock Designer</div>
-                  <div class="diagram-node node-female">🏛️ Studentka Architektury</div>
-                  <div class="diagram-node node-female">🚀 SaaS Founderka</div>
-                  <div class="diagram-node node-female">📈 B2B Markeťačka</div>
-                  <div class="diagram-node node-female">🎬 Gen Z Dating Reviewer</div>
+                <div class="diagram-node-col" id="rightFemalesList">
+                  <div class="diagram-node node-female" data-idx="0">👩‍🦰 Slečna z Karlína</div>
+                  <div class="diagram-node node-female" data-idx="1">☕ Baristka z EMA</div>
+                  <div class="diagram-node node-female" data-idx="2">📱 TikTok Influencerka</div>
+                  <div class="diagram-node node-female" data-idx="3">🌿 Letná Aesthetic Girl</div>
+                  <div class="diagram-node node-female" data-idx="4">💎 Crypto Bro Girlfriend</div>
+                  <div class="diagram-node node-female" data-idx="5">🎨 Vnitroblock Designer</div>
+                  <div class="diagram-node node-female" data-idx="6">🏛️ Studentka Architektury</div>
+                  <div class="diagram-node node-female" data-idx="7">🚀 SaaS Founderka</div>
+                  <div class="diagram-node node-female" data-idx="8">📈 B2B Markeťačka</div>
+                  <div class="diagram-node node-female" data-idx="9">🎬 Gen Z Dating Reviewer</div>
                 </div>
               </div>
             </div>
-
           </div>
 
-          <p class="hypergamy-caption">
-            „Cokoliv pod ShitBook Pro M4 Max v barvě Space Black je na TikToku a v Karlíně považováno za kompromis ('settling'). 8&nbsp;GB RAM je oficiální rozsudek celibátu.“
-          </p>
+          <div class="diagram-inspector" id="diagramInspector">
+            👆 Najeď na jakoukoliv položku v diagramu pro analýzu jejích vazeb a SMV dopadu.
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         TIKTOK FYP 2026 BRAINROT, AURA TRACKER & MOGGING HUB
+         TIKTOK FYP 2026 & AURA TRACKER
          ========================================================================== -->
-    <section class="fyp-section" id="aura">
+    <section class="section" id="aura">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-kicker">TikTok FYP · Aktuální Lore 2026</div>
-          <h2 class="section-title">Kalkulátor Aury & Desk Mogging Guide</h2>
+          <h2 class="section-title">Aura Ekonomika &amp; Desk Mogging.</h2>
           <p class="section-desc">
-            Všechny aktuální trendy z tvého For You Page aplikované na hardwarovou dominanci. Zjisti, kolik aury ztrácíš každým otevřením Activity Monitoru.
+            Kompletní průvodce FYP trendy 2026. Každý detail od tloušťky rámečku po zvuk ventilátoru mění tvou společenskou auru.
           </p>
         </div>
 
-        <div class="aura-grid">
-          <!-- Aura Gain/Loss Card -->
+        <div class="aura-grid reveal">
           <div class="aura-card">
-            <h3 style="font-size:1.3rem;font-weight:800;display:flex;align-items:center;gap:0.5rem;">
-              <span>📈</span> Tabulka Aura Bodů (2026)
-            </h3>
-            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.3rem;">
-              Jakákoliv interakce s tvým MacBookem v kavárně okamžitě upravuje tvůj sociální rating:
+            <h3 style="font-size:1.3rem;font-weight:700;">📈 Tabulka Aura Bodů (2026)</h3>
+            <p style="color:var(--text-muted);font-size:0.84rem;margin-top:0.25rem;">
+              Živá bilance sociálního kapitálu v pražských kavárnách:
             </p>
-
             <ul class="aura-list">
               <li class="aura-item">
-                <span>Space Black finiš pohlcující světlo na stole</span>
+                <span>Space Black finiš pohlcující světlo na dubovém stole</span>
                 <span class="aura-plus">+1 000 000 AURA</span>
               </li>
               <li class="aura-item">
-                <span>Otevření víka jedním prstem (základna se nepohne)</span>
+                <span>Otevření víka jedním prstem (základna se ani nehne)</span>
                 <span class="aura-plus">+50 000 AURA</span>
               </li>
               <li class="aura-item">
-                <span>Otevřený Activity Monitor s 0.0 KB Swap</span>
+                <span>Activity Monitor hlásící 0.00 KB Swap při 40 tabech</span>
                 <span class="aura-plus">+250 000 AURA</span>
               </li>
               <li class="aura-item">
-                <span>Otření loga originálním iHadříkem před baristkou</span>
+                <span>Metodické leštění loga iHadříkem za 890 Kč</span>
                 <span class="aura-plus">+100 000 AURA</span>
               </li>
               <li class="aura-item">
-                <span>Pád Safari při otevření 4 tabů ve Figmě (8 GB)</span>
+                <span>Duhová kulička při otevření 4. tabu na 8GB RAM</span>
                 <span class="aura-minus">-850 000 AURA</span>
               </li>
               <li class="aura-item">
-                <span>Vytažení chobotnice redukcí z batohu</span>
+                <span>Vytažení 14v1 čínské USB-C chobotnice z batohu</span>
                 <span class="aura-minus">-2 000 000 AURA</span>
               </li>
               <li class="aura-item">
-                <span>Intel fukary řvoucí na 7 200 RPM při Zoomu</span>
+                <span>Intel Touch Bar fukary na 7 200 RPM během ticha</span>
                 <span class="aura-minus">INFINITE AURA LOSS</span>
               </li>
             </ul>
           </div>
 
-          <!-- Desk Mogging Card -->
           <div class="aura-card">
-            <h3 style="font-size:1.3rem;font-weight:800;display:flex;align-items:center;gap:0.5rem;">
-              <span>🗿</span> Desk Mogging Guide
-            </h3>
-            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.3rem;">
-              Jak v EMA Espresso Baru položit ShitBook Pro 16″ tak, aby byl borec s 13″ Airem donucen odejít:
+            <h3 style="font-size:1.3rem;font-weight:700;">🗿 Desk Mogging &amp; Soundboard</h3>
+            <p style="color:var(--text-muted);font-size:0.84rem;margin-top:0.25rem;">
+              Jak psychologicky dominovat stůl v EMA Espresso Baru a pustit si autentické audio:
             </p>
-
-            <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:1rem;font-size:0.88rem;color:var(--text-muted);">
+            <div style="margin:1.25rem 0;display:flex;flex-direction:column;gap:0.85rem;font-size:0.86rem;color:var(--text-muted);">
               <div>
-                <strong style="color:var(--text-main);">Krok 1: Úhel dominance 105°</strong><br>
-                Displej nakloň přesně tak, aby ProMotion Liquid Retina házela odlesk do očí protisedící slečny se sójovým flat whitem.
+                <strong style="color:var(--text-main);">1. Performative Matcha Pozice:</strong> Postav sklenici ledové matchy přesně 4 cm vpravo od MagSafe konektoru. Signál maximální produktivity.
               </div>
               <div>
-                <strong style="color:var(--text-main);">Krok 2: Pozice Iced Matcha Latte</strong><br>
-                Sklenici s matchou postav 4 centimetry vpravo od MagSafe konektoru. Vytvoříš dokonalou kompozici aspirativního digital nomada.
+                <strong style="color:var(--text-main);">2. Hardware Looksmaxxing:</strong> Žádné ošoupané samolepky z konferencí z roku 2021. Pouze čistý matný titan a hliník.
               </div>
               <div>
-                <strong style="color:var(--text-main);">Krok 3: Oční kontakt s obsluhou</strong><br>
-                Když barista ponese účet, neotevírej peněženku. Jen jemně poklepej na Touch ID tlačítko. Apple Pay na M4 Max platí samo svou aurou.
+                <strong style="color:var(--text-main);">3. Zero-Click Aura Pay:</strong> Když barista nese účet, jen jemně polož prst na Touch ID.
               </div>
             </div>
 
-            <!-- Soundboard -->
-            <h4 style="font-size:0.9rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;margin-top:1.75rem;color:var(--text-main);">
-              🔊 FYP 2026 Soundboard
-            </h4>
             <div class="soundboard-grid">
               <button class="sound-clip-btn" data-sound-type="aura-loss" type="button">
                 <span class="sound-clip-icon">📉</span>
@@ -375,34 +601,46 @@
           </div>
         </div>
 
-        <!-- Mogging Photo Banner -->
-        <div class="mogging-banner">
-          <div class="mogging-photo">
-            <img src="img/karlin_cafe_lifestyle.jpg" alt="Karlín specialty cafe lifestyle s ShitBook Pro a Iced Matcha Latte">
+        <!-- 2026 TikTok Meme Lore Cards -->
+        <div class="lore-chips reveal">
+          <div class="lore-chip">
+            <div class="lore-tag">#8GBCopium</div>
+            <div class="lore-title">„8 GB na Macu = 16 GB na PC“</div>
+            <div class="lore-desc">Největší digitální lež dekády. V realitě tvé SSD tiše hoří ve swapu, zatímco se usmíváš na baristu.</div>
           </div>
-          <div>
-            <h4 style="font-size:1.25rem;font-weight:800;margin-bottom:0.4rem;">Karlín Specialty Coffee Lifestyle (2026)</h4>
-            <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;">
-              Tohle je reálná scéna z Karlína: Iced Matcha Latte s ovesným mlékem, světlo z velkých oken a matný Space Black ShitBook Pro položený na dubovém stole. V okruhu tří stolů je konkurence s 8GB Airem eliminována bez jediného slova.
-            </p>
+          <div class="lore-chip">
+            <div class="lore-tag">#DeskMogging</div>
+            <div class="lore-title">Tichá válka úhlopříček</div>
+            <div class="lore-desc">Když si vedle tebe někdo sedne s 16″ Space Blackem, tvůj 13″ Rose Gold Air ztratí 40 % hodnoty na místě.</div>
+          </div>
+          <div class="lore-chip">
+            <div class="lore-tag">#PerformativeMatcha</div>
+            <div class="lore-title">Estetika digitálního nomáda</div>
+            <div class="lore-desc">Otevřený terminál s <code style="color:var(--accent-cyan);">htop</code> jen proto, aby kolemjdoucí věřili, že stavíš AI jednorožce za miliardu.</div>
+          </div>
+          <div class="lore-chip">
+            <div class="lore-tag">#ItsSoOver</div>
+            <div class="lore-title">We're So Back / It's So Over</div>
+            <div class="lore-desc">Když najdeš volnou zásuvku u okna (We're so back) vs. když máš s sebou jen redukci na VGA (It's so over).</div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- SMV TEST (INTERACTIVE QUIZ) -->
+    <!-- ==========================================================================
+         SMV CALCULATOR
+         ========================================================================== -->
     <section class="section" id="kalkulacka">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-kicker">Diagnostika Důstojnosti</div>
-          <h2 class="section-title">Kalkulačka MacBook Hypergamie (SMV)</h2>
+          <h2 class="section-title">Kalkulačka MacBook Hypergamie.</h2>
           <p class="section-desc">
-            Odpověz upřímně na 5 otázek o svém laptopu a chování v kavárnách. Zjisti svůj přesný Sexual Market Value index na škále od Sub-5 Incela po Karlínského Gigachada.
+            5 upřímných otázek o tvém stroji a návycích. Zjisti svůj přesný Sexual Market Value index od Sub-5 Incela po Karlínského Gigachada.
           </p>
         </div>
 
-        <div class="calculator-wrap">
+        <div class="calculator-wrap reveal">
           <div id="calcQuizPanel">
             <div class="calc-step-header">
               <div class="calc-step-title" id="calcQuestionTitle">Načítání otázky...</div>
@@ -423,7 +661,7 @@
           </div>
 
           <div class="calc-result-panel" id="calcResultPanel">
-            <div style="font-size:0.85rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;">Výsledek analýzy tvého SMV</div>
+            <div style="font-size:0.8rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;">Výsledek analýzy tvého SMV</div>
             <div class="result-gauge-wrap">
               <div class="gauge-score" id="calcFinalScore">88</div>
               <div class="gauge-max">ze 100 bodů</div>
@@ -441,42 +679,39 @@
                 <div class="breakdown-val" id="calcResSwap">—</div>
               </div>
               <div class="breakdown-item">
-                <div class="breakdown-label">Šance na oční kontakt s baristou</div>
+                <div class="breakdown-label">Oční kontakt s baristou</div>
                 <div class="breakdown-val" id="calcResBarista">—</div>
               </div>
             </div>
 
-            <p class="result-diagnosis" id="calcFinalDiagnosis">Načítání diagnózy...</p>
+            <p class="result-diagnosis" id="calcFinalDiagnosis"></p>
 
             <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
-              <button class="btn-primary" id="calcShareBtn" type="button">
-                <span>Zkopírovat certifikát SMV</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              </button>
-              <button class="btn-secondary" id="calcRestartBtn" type="button">
-                <span>Spustit test znovu</span>
-              </button>
+              <button class="btn-primary" id="calcShareBtn" type="button">Zkopírovat certifikát SMV</button>
+              <button class="btn-secondary" id="calcRestartBtn" type="button">Spustit test znovu</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- E-SHOP: SHITBOOK STORE -->
+    <!-- ==========================================================================
+         E-SHOP: OFICIÁLNÍ SHITBOOK STORE
+         ========================================================================== -->
     <section class="section" id="modely">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Katalog & Konfigurátor</div>
-          <h2 class="section-title">Oficiální ShitBook Store</h2>
+        <div class="section-header reveal">
+          <div class="section-kicker">Apple Store Parody</div>
+          <h2 class="section-title">Vyber si svůj ShitBook.</h2>
           <p class="section-desc">
-            Vyber si model podle své finanční nezodpovědnosti. Každý ShitBook je certifikován pro maximální status a okamžité zvýšení sebevědomí.
+            Všechny modely ve studiové kvalitě. Konfiguruj paměť, úložiště a okamžitý přírůstek společenské aury.
           </p>
         </div>
 
-        <div class="products-filter-bar">
+        <div class="products-filter-bar reveal">
           <button class="filter-btn active" data-filter="all">Všechny modely</button>
           <button class="filter-btn" data-filter="pro">ShitBook Pro (Chad)</button>
-          <button class="filter-btn" data-filter="air">ShitBook Air (Normie & Incel)</button>
+          <button class="filter-btn" data-filter="air">ShitBook Air (Normie &amp; Incel)</button>
           <button class="filter-btn" data-filter="vintage">Vintage Chernobyl</button>
           <button class="filter-btn" data-filter="acc">Příslušenství</button>
         </div>
@@ -485,18 +720,20 @@
       </div>
     </section>
 
-    <!-- HYPERGAMY TIER LIST MATRIX -->
+    <!-- ==========================================================================
+         HYPERGAMY TIER LIST MATRIX
+         ========================================================================== -->
     <section class="section" id="tier-list">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-kicker">Objektivní Hierarchie</div>
-          <h2 class="section-title">MacBook Hypergamy Tier List</h2>
+          <h2 class="section-title">MacBook Hypergamy Tier List.</h2>
           <p class="section-desc">
-            Neúprosná pravda o tom, jak tě vidí okolí podle toho, jaké logo a jaký finiš leží na tvém stolku.
+            Neúprosná pravda o tom, jak tě hodnotí okolí podle hliníku na tvém stole.
           </p>
         </div>
 
-        <div class="tier-table-wrap">
+        <div class="tier-table-wrap reveal">
           <table class="tier-table">
             <thead>
               <tr>
@@ -511,21 +748,15 @@
             <tbody>
               <tr>
                 <td class="tier-badge-cell rank-s">S</td>
-                <td>
-                  <strong>ShitBook Pro 16″ M4 Max</strong><br>
-                  <span style="font-size:0.78rem;color:var(--text-dim);">128GB RAM · 8TB SSD · Space Black</span>
-                </td>
-                <td><strong style="color:#fbbf24;">9.9 / 10</strong></td>
+                <td><strong>ShitBook Pro 16″ M4 Max</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">128GB RAM · 8TB SSD · Space Black</span></td>
+                <td><strong style="color:#ffd60a;">9.9 / 10</strong></td>
                 <td>0 dB (Mrazivé ticho dominance)</td>
                 <td>Barista automaticky přináší flat white zdarma</td>
                 <td>„Potřebuju to na renderování (otevřený Twitter).“</td>
               </tr>
               <tr>
                 <td class="tier-badge-cell rank-a">A</td>
-                <td>
-                  <strong>ShitBook Pro 14″ M3 Pro</strong><br>
-                  <span style="font-size:0.78rem;color:var(--text-dim);">18GB RAM · 1TB SSD · Space Black</span>
-                </td>
+                <td><strong>ShitBook Pro 14″ M3 Pro</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">18GB RAM · 1TB SSD · Space Black</span></td>
                 <td><strong style="color:#2997ff;">7.8 / 10</strong></td>
                 <td>Tiché šustění ventilátoru</td>
                 <td>Přikývnutí od markeťačky na protějším křesle</td>
@@ -533,21 +764,15 @@
               </tr>
               <tr>
                 <td class="tier-badge-cell rank-b">B</td>
-                <td>
-                  <strong>ShitBook Air 15″ M2/M3</strong><br>
-                  <span style="font-size:0.78rem;color:var(--text-dim);">16GB RAM · 512GB SSD · Midnight</span>
-                </td>
+                <td><strong>ShitBook Air 15″ M2/M3</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">16GB RAM · 512GB SSD · Midnight</span></td>
                 <td><strong style="color:#30d158;">6.2 / 10</strong></td>
-                <td>Pasivní ticho (ale hřeje do stehen)</td>
+                <td>Pasivní ticho (hřeje do stehen)</td>
                 <td>Neutrální pohled, považují tě za studenta</td>
                 <td>„Je lehký a má velký displej, mně to stačí.“</td>
               </tr>
               <tr>
                 <td class="tier-badge-cell rank-c">C</td>
-                <td>
-                  <strong>ShitBook Air 13″ M1 Base</strong><br>
-                  <span style="font-size:0.78rem;color:var(--text-dim);">8GB RAM · 256GB SSD · Rose Gold</span>
-                </td>
+                <td><strong>ShitBook Air 13″ M1 Base</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">8GB RAM · 256GB SSD · Rose Gold</span></td>
                 <td><strong style="color:#ff9f0a;">2.1 / 10</strong></td>
                 <td>Ticho, ale disk pláče ve swapu</td>
                 <td>Slečna si raději sedne k pánovi s novinami</td>
@@ -555,12 +780,9 @@
               </tr>
               <tr>
                 <td class="tier-badge-cell rank-f">F</td>
-                <td>
-                  <strong>Intel MacBook Pro 2018 Touch Bar</strong><br>
-                  <span style="font-size:0.78rem;color:var(--text-dim);">Core i9 · Butterfly klávesnice · Silver</span>
-                </td>
+                <td><strong>Intel MacBook Pro 2018 Touch Bar</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">Core i9 · Butterfly klávesnice · Silver</span></td>
                 <td><strong style="color:#ff375f;">0.5 / 10</strong></td>
-                <td>86 dB (Turbína letadla před vzletem)</td>
+                <td>86 dB (Turbína před vzletem)</td>
                 <td>Barista tě prosí o opuštění prostor kvůli hluku</td>
                 <td>„Touch Bar byl geniální, jen to lidi nepochopili.“</td>
               </tr>
@@ -570,26 +792,28 @@
       </div>
     </section>
 
-    <!-- RECENZE Z KARLÍNA A STARBUCKS -->
+    <!-- ==========================================================================
+         RECENZE Z KARLÍNA
+         ========================================================================== -->
     <section class="section" id="recenze">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-kicker">Reálné Zkušenosti</div>
-          <h2 class="section-title">Ohlasy z Kavárenského Frontlinu</h2>
+          <h2 class="section-title">Ohlasy z Kavárenské Fronty.</h2>
           <p class="section-desc">
-            Příběhy lidí, kteří pochopili zákony hypergamie a vyměnili 8GB copium za hardware skutečných vítězů.
+            Příběhy lidí, kteří vyměnili 8GB copium za hardware vítězů.
           </p>
         </div>
 
-        <div class="reviews-grid">
+        <div class="reviews-grid reveal">
           <article class="review-card">
             <div class="review-stars">★★★★★</div>
             <p class="review-text">
-              „Včera jsem poprvé otevřel ShitBook Pro 16 v EMA Espresso Baru. Matný Space Black lak pohltil veškeré světlo v místnosti. Během pěti minut se mě dvě slečny zeptaly, jestli jim neudělám audit jejich B2B SaaS startupu. V životě jsem nenapsal řádek kódu. 10/10.“
+              „Včera jsem poprvé otevřel ShitBook Pro 16 v EMA Espresso Baru. Matný Space Black lak pohltil světlo v místnosti. Během pěti minut se mě dvě slečny zeptaly, jestli jim neudělám audit jejich B2B SaaS startupu. V životě jsem nenapsal řádek kódu. 10/10.“
             </p>
             <div class="review-author-wrap">
               <div class="review-avatar">VK</div>
-              <div class="review-meta">
+              <div>
                 <span class="review-author">Vojtěch K.</span>
                 <span class="review-location">Karlín, Praha 8</span>
               </div>
@@ -603,7 +827,7 @@
             </p>
             <div class="review-author-wrap">
               <div class="review-avatar">ML</div>
-              <div class="review-meta">
+              <div>
                 <span class="review-author">Matěj L.</span>
                 <span class="review-location">Letná, Praha 7</span>
               </div>
@@ -613,11 +837,11 @@
           <article class="review-card">
             <div class="review-stars">★★★★★</div>
             <p class="review-text">
-              „Koupila jsem příteli k narozeninám ShitCloth™ iHadřík Ultra za 890 Kč. Notebook už vůbec nezapíná. Jenom sedí tři hodiny ve Vnitroblocku a kruhovými pohyby leští nakousnuté logo. Nikdy nebyl šťastnější a konečně má respekt rodiny.“
+              „Koupila jsem příteli ShitCloth™ iHadřík Ultra za 890 Kč. Notebook už vůbec nezapíná. Jenom sedí tři hodiny ve Vnitroblocku a kruhovými pohyby leští logo. Nikdy nebyl šťastnější a konečně má respekt celé rodiny.“
             </p>
             <div class="review-author-wrap">
               <div class="review-avatar">KN</div>
-              <div class="review-meta">
+              <div>
                 <span class="review-author">Kristýna N.</span>
                 <span class="review-location">Holešovice, Praha 7</span>
               </div>
@@ -634,14 +858,14 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <div class="brand-title" style="font-size:1.2rem;">SKAPLAR <span>SHITBOOK</span></div>
+          <div class="brand-title" style="font-size:1.15rem;">SKAPLAR <span>SHITBOOK</span></div>
           <p>
             První satirický manifest a e-shop mapující krutou realitu hypergamie laptopů a sociální dynamiky v kavárnách. Navrženo v Cupertinu cyniky, financováno z tvého spotřebitelského úvěru.
           </p>
         </div>
 
         <div>
-          <h4 class="footer-col-title">Modely</h4>
+          <h4 class="footer-col-title">Obchod</h4>
           <ul class="footer-links">
             <li><a href="#modely">ShitBook Pro 16″ Max</a></li>
             <li><a href="#modely">ShitBook Pro 14″ Redpill</a></li>
@@ -651,40 +875,44 @@
         </div>
 
         <div>
-          <h4 class="footer-col-title">Filozofie</h4>
+          <h4 class="footer-col-title">Manifest</h4>
           <ul class="footer-links">
+            <li><a href="#bento">8GB Swap Simulátor</a></li>
             <li><a href="#diagram">Diagram Hypergamie</a></li>
-            <li><a href="#aura">Kalkulátor Aury & FYP 2026</a></li>
-            <li><a href="#kalkulacka">SMV Test & Kalkulačka</a></li>
-            <li><a href="#tier-list">Hierarchický Tier List</a></li>
+            <li><a href="#aura">Aura &amp; FYP 2026</a></li>
+            <li><a href="#kalkulacka">SMV Test</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-col-title">Původní projekt</h4>
+          <h4 class="footer-col-title">Archiv</h4>
           <ul class="footer-links">
             <li>
               <a class="footer-original-link" href="original.html">
-                <span>🔁 Skaplar Náramek (Archiv)</span>
+                <span>🔁 Skaplar Náramek (Původní web)</span>
               </a>
             </li>
             <li style="margin-top:0.6rem;font-size:0.78rem;color:var(--text-dim);">
-              Původní web modulárního náramku je plně zálohován a funkční.
+              Původní web modulárního náramku je zálohován a plně funkční.
             </li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>© 2026 Skaplar.com & ShitBook Labs. Satirický projekt o tech kultuře.</div>
-        <div style="font-family:var(--font-mono);font-size:0.75rem;">
-          Žádná 8GB RAM zařízení nebyla při tvorbě tohoto webu ušetřena.
-        </div>
+        <div>© 2026 Skaplar.com &amp; ShitBook Labs. Satirický projekt o tech kultuře.</div>
+        <button class="secret-build-trigger" id="secretBuildTrigger" type="button" title="System Kernel Diagnostics">
+          ShitBookOS 26.4 · Build 26M-MAZGAL (Diagnostic Lock)
+        </button>
       </div>
     </div>
   </footer>
 
-  <!-- MODALS & DRAWERS -->
+  <!-- ==========================================================================
+       MODALS & DRAWERS
+       ========================================================================== -->
+
+  <!-- PRODUCT CONFIGURATOR MODAL -->
   <div class="modal-overlay" id="configModalOverlay" role="dialog" aria-modal="true" aria-labelledby="configTitle">
     <div class="config-modal">
       <button class="modal-close-btn" id="configCloseBtn" type="button" aria-label="Zavřít konfigurátor">
@@ -692,30 +920,37 @@
       </button>
 
       <div class="config-header">
-        <h2 class="config-product-title" id="configTitle">Konfigurace</h2>
-        <p class="config-product-sub" id="configSub">Nastav parametry pro maximální dominanci</p>
+        <img class="config-preview-img" id="configPreviewImg" src="img/shitbook_pro_spaceblack.jpg" alt="Náhled produktu">
+        <div>
+          <h2 class="config-product-title" id="configTitle">Konfigurace</h2>
+          <p class="config-product-sub" id="configSub">Nastav parametry pro maximální dominanci</p>
+        </div>
       </div>
 
       <div id="configBody"></div>
 
       <div class="config-bottom-bar">
         <div>
-          <div style="font-size:0.72rem;color:var(--text-dim);text-transform:uppercase;">Celková cena flexu</div>
+          <div style="font-size:0.7rem;color:var(--text-dim);text-transform:uppercase;">Celková cena flexu</div>
           <div class="config-total-price" id="configTotalPrice">0 Kč</div>
           <div style="font-size:0.78rem;color:var(--accent-cyan);font-weight:600;margin-top:2px;" id="configSmvScore">SMV: 9.9 / 10</div>
         </div>
         <button class="btn-primary" id="configAddToCartBtn" type="button">
           <span>Vložit do košíku</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
       </div>
     </div>
   </div>
 
+  <!-- SHOPPING CART DRAWER -->
   <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartDrawerTitle">
     <div class="cart-drawer-head">
-      <h3 class="cart-drawer-title" id="cartDrawerTitle">Váš nákupní košík flexu</h3>
+      <div>
+        <h3 class="cart-drawer-title" id="cartDrawerTitle">Váš nákupní košík flexu</h3>
+        <div id="cartAvgSmv" style="font-size:0.72rem;color:var(--accent-cyan);font-family:var(--font-mono);margin-top:2px;"></div>
+      </div>
       <button class="modal-close-btn" id="cartDrawerClose" type="button" aria-label="Zavřít košík">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
@@ -726,12 +961,12 @@
     <div class="cart-empty-state" id="cartEmptyState">
       <div style="font-size:3rem;margin-bottom:1rem;">🛒</div>
       <p style="font-weight:600;color:var(--text-main);">Váš košík zeje prázdnotou</p>
-      <p style="font-size:0.85rem;margin-top:0.4rem;">Přidejte si ShitBook Pro a zvedněte své šance v kavárně.</p>
+      <p style="font-size:0.84rem;margin-top:0.4rem;">Přidejte si ShitBook Pro a zvedněte své šance v kavárně.</p>
     </div>
 
     <div class="cart-drawer-footer" id="cartDrawerFooter" style="display:none;">
       <div class="promo-code-wrap">
-        <input class="promo-input" id="promoInput" type="text" placeholder="Promo kód (zkus COPIUM, KARLIN)">
+        <input class="promo-input" id="promoInput" type="text" placeholder="Promo kód (COPIUM, KARLIN, 8GB...)">
         <button class="promo-btn" id="promoApplyBtn" type="button">Použít</button>
       </div>
 
@@ -748,28 +983,29 @@
       </div>
 
       <button class="btn-checkout" id="cartCheckoutBtn" type="button">
-        Dokončit flex (Koupit na splátky životem) &rarr;
+        Dokončit flex (Splátky životem) &rarr;
       </button>
-      <div style="text-align:center;font-size:0.72rem;color:var(--text-dim);margin-top:0.6rem;">
+      <div style="text-align:center;font-size:0.7rem;color:var(--text-dim);margin-top:0.6rem;">
         Bezpečný nákup · Garance nulového swapování paměti
       </div>
     </div>
   </aside>
 
+  <!-- CHECKOUT SUCCESS MODAL -->
   <div class="modal-overlay" id="checkoutSuccessModal" role="dialog" aria-modal="true">
     <div class="config-modal checkout-modal">
       <div class="success-icon-wrap">✓</div>
-      <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:0.5rem;">Objednávka #69420 byla přijata!</h2>
-      <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1.5rem;line-height:1.6;">
-        Gratulujeme! Váš nový ShitBook je na cestě. Kurýr na elektrické koloběžce vám ho doručí přímo ke klientskému stolu v nejbližším Starbucks.<br><br>
-        <strong>Váš nový odhadovaný SMV je 9.9 / 10 (+1 000 000 Aura).</strong>
+      <h2 style="font-size:1.75rem;font-weight:800;margin-bottom:0.5rem;">Objednávka #69420 přijata!</h2>
+      <p style="color:var(--text-muted);font-size:0.94rem;margin-bottom:1.5rem;line-height:1.6;">
+        Gratulujeme! Váš nový ShitBook je na cestě na elektrické koloběžce přímo ke stolu v EMA Espresso Baru.<br><br>
+        <strong>Váš nový SMV je 9.9 / 10 (+1 000 000 Aura).</strong>
       </p>
 
-      <div style="background:rgba(0,0,0,0.3);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1rem;margin-bottom:1.5rem;font-family:var(--font-mono);font-size:0.8rem;text-align:left;">
-        <div>> transakce: <strong>POTVRZENA</strong></div>
-        <div>> způsob_platby: <strong>Zástava rodného domu (48 splátek)</strong></div>
-        <div>> paměťový_protokol: <strong>ZERO_SWAP_GUARANTEE_V2</strong></div>
-        <div>> aura_karlin: <strong>+1 000 000 BODŮ</strong></div>
+      <div style="background:rgba(0,0,0,0.35);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1rem;margin-bottom:1.5rem;font-family:var(--font-mono);font-size:0.78rem;text-align:left;">
+        <div>&gt; transakce: <strong>POTVRZENA</strong></div>
+        <div>&gt; platba: <strong>Zástava rodného domu (48 splátek)</strong></div>
+        <div>&gt; protokol: <strong>ZERO_SWAP_GUARANTEE_V2</strong></div>
+        <div>&gt; aura_karlin: <strong>+1 000 000 BODŮ</strong></div>
       </div>
 
       <button class="btn-primary" id="checkoutCloseBtn" type="button" style="width:100%;">
@@ -778,6 +1014,61 @@
     </div>
   </div>
 
+  <!-- SECRET MICHAL MAZGAL MODAL ("ONE MORE THING...") -->
+  <div class="modal-overlay" id="mazgalSecretModal" role="dialog" aria-modal="true" aria-labelledby="mazgalTitle">
+    <div class="config-modal mazgal-modal">
+      <button class="modal-close-btn" id="mazgalCloseBtn" type="button" aria-label="Zavřít tajný profil">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mazgal-classified-pill">
+        <span>🔓</span>
+        <span>CLASSIFIED · ONE MORE THING...</span>
+      </div>
+
+      <h2 id="mazgalTitle" style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:0.25rem;">
+        Michal Mazgal Edition
+      </h2>
+      <p style="color:#a1a1aa;font-size:0.9rem;margin-bottom:1rem;">
+        Odemkl jsi skrytý Apex Kernel. Konec všech měřítek hypergamie.
+      </p>
+
+      <div class="mazgal-portrait-wrap">
+        <img src="img/mazgal.jpg" alt="Tajný profil Michal Mazgal">
+      </div>
+
+      <div style="font-family:var(--font-mono);font-size:0.86rem;color:#ffd60a;font-weight:700;">
+        SMV SKÓRE: ∞ / 10 (INTEGER OVERFLOW) · AURA: +999 999 999
+      </div>
+
+      <div class="mazgal-specs">
+        <div class="mazgal-spec-box">
+          <div class="mazgal-spec-label">Unified Memory</div>
+          <div class="mazgal-spec-val">Nepotřebuje RAM. Pamatuje si každý tvůj swap.</div>
+        </div>
+        <div class="mazgal-spec-box">
+          <div class="mazgal-spec-label">Termální Management</div>
+          <div class="mazgal-spec-val">100% Pasivní chlazení bez trička</div>
+        </div>
+        <div class="mazgal-spec-box">
+          <div class="mazgal-spec-label">Karlínská Dominance</div>
+          <div class="mazgal-spec-val">Všichni s M4 Max dobrovolně vstávají od stolu</div>
+        </div>
+        <div class="mazgal-spec-box">
+          <div class="mazgal-spec-label">Slabina</div>
+          <div class="mazgal-spec-val">Žádná. Majitelé 8GB Airu mizí pohledem.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:0.5rem;">
+        <button class="btn-primary" id="activateMazgalProtocolBtn" type="button" style="background:linear-gradient(135deg,#ffd60a,#f59e0b);color:#000;font-weight:800;">
+          👑 Aktivovat Mazgal Protocol + Přidat Relikvii do košíku
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE TOAST -->
   <div class="live-toast" id="liveToast" role="status" aria-live="polite">
     <span class="toast-icon">🍏</span>
     <span class="toast-message">Někdo z Karlína právě koupil ShitBook Pro 16″.</span>

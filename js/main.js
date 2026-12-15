@@ -1,9 +1,11 @@
 /* ==========================================================================
-   SKAPLAR — Interactive Logic (V2 Redesign)
-   - Uniform Blender V4 3D renders across editions + 1/2/3-pod Midnight Navy
-   - Working Obsidian Dark <-> Alabaster Light mode switch with clear label
-   - Ambient Hero looping video play/pause + prefers-reduced-motion support
-   - Tactile horizontal cord dock configurator synced to Waitlist (ZERO prices)
+   SKAPLAR — Interactive Logic (V3 Flagship Edition)
+   - Segmented Obsidian Dark <-> Alabaster Light Theme Switcher
+   - Scroll progress hairline + active section spy in navbar
+   - Interactive 3D Clamshell 360° Snap-Lock viewer (slider + steps + autoplay)
+   - Day-in-the-Life interactive presets loading straight into 3D Configurator
+   - ALL 5 Editions dynamically updating real 1/2/3-pod 3D renders (Zero prices)
+   - Copy build summary + persistent Waitlist sync
    ========================================================================== */
 
 (() => {
@@ -23,7 +25,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     DATA: 7 MODULES & 5 UNIFORM BLENDER V4 COLORWAYS (ZERO PRICES)
+     DATA: 7 MODULES & ALL 5 EDITIONS WITH 1/2/3-POD 3D RENDERS (ZERO PRICES)
      ------------------------------------------------------------------------ */
   const MODULES = [
     {
@@ -35,7 +37,7 @@
       weight: 9.0,
       batteryDelta: 0,
       spec: '9 g · základ',
-      desc: 'Delší zahnutá kapsle s vyraženým logem SKAPLAR. Obsahuje řídicí čip, hlavní baterii a úspornou Bluetooth synchronizaci.'
+      desc: 'Delší zahnutá kapsle s vyraženým logem SKAPLAR. Obsahuje řídicí čip, hlavní baterii a úspornou Bluetooth 5.3 synchronizaci.'
     },
     {
       id: 'hr',
@@ -45,8 +47,8 @@
       required: false,
       weight: 2.5,
       batteryDelta: -1.5,
-      spec: '2,5 g · PPG senzor',
-      desc: 'Nepřetržité měření srdečního tepu a variability (HRV) pomocí zapuštěného optického senzoru na hladké vnitřní straně.'
+      spec: '2,5 g · PPG optika',
+      desc: 'Nepřetržité měření srdečního tepu a variability (HRV) pomocí zapuštěného optického senzoru na čisté spodní polovině kapsle.'
     },
     {
       id: 'nfc',
@@ -57,7 +59,7 @@
       weight: 2.0,
       batteryDelta: 0,
       spec: '2,0 g · pasivní',
-      desc: 'Bezkontaktní platby, přístupové karty do kanceláře, chytré zámky nebo sdílení vizitky bez spotřeby baterie.'
+      desc: 'Bezkontaktní platby, přístupové karty do kanceláře, chytré zámky nebo sdílení vizitky bez jakékoliv spotřeby baterie.'
     },
     {
       id: 'sport',
@@ -68,7 +70,7 @@
       weight: 2.2,
       batteryDelta: -0.8,
       spec: '2,2 g · 3osý pohyb',
-      desc: 'Přesné sledování kroků, kadence běhu a denní aktivity bez nutnosti nosit na ruce těžké sportovní hodinky.'
+      desc: 'Přesné sledování kroků, kadence běhu a denní aktivity bez nutnosti nosit na zápěstí těžké sportovní hodinky.'
     },
     {
       id: 'temp',
@@ -79,7 +81,7 @@
       weight: 2.1,
       batteryDelta: -0.6,
       spec: '2,1 g · trend °C',
-      desc: 'Sleduje jemné odchylky povrchové teploty těla pro včasné rozpoznání únavy, přetrénování a kvality regenerace.'
+      desc: 'Sleduje jemné odchylky kožní teploty pro včasné rozpoznání únavy, přetrénování a kvality každodenní regenerace.'
     },
     {
       id: 'sleep',
@@ -90,7 +92,7 @@
       weight: 2.3,
       batteryDelta: -0.9,
       spec: '2,3 g · fáze spánku',
-      desc: 'Vyhodnocuje délku i fáze spánku a noční regeneraci, aniž by tě ve tmě kdykoliv oslnil rozsvícený displej.'
+      desc: 'Vyhodnocuje délku i fáze spánku a noční klidový tep, aniž by tě ve tmě kdykoliv oslnil rozsvícený displej.'
     },
     {
       id: 'battery',
@@ -101,7 +103,7 @@
       weight: 3.2,
       batteryDelta: 7.0,
       spec: '3,2 g · +7 dní',
-      desc: 'Přídavný článkový modul ve stejném tvaru kapsle, který prodlouží chod celé sestavy až na dva týdny mimo nabíječku.'
+      desc: 'Přídavný článkový modul v identickém Clamshell těle, který prodlouží chod celé sestavy až na dva týdny mimo nabíječku.'
     }
   ];
 
@@ -113,7 +115,7 @@
       sub: 'Glacier Ice-Blue & broušený titan',
       cordDesc: 'Námořnická modrá šňůrka · 4,6 mm',
       desc: 'Vlajková kombinace hluboké námořnické modré, ledově modrého biometrického modulu a saténového broušeného titanu.',
-      photo: 'img/edition-navy.jpg',
+      photos: { 1: 'img/navy-1pod.jpg', 2: 'img/navy-2pods.jpg', 3: 'img/edition-navy.jpg' },
       cordColor: '#1d365c',
       swatches: ['#193054', '#b9d6ec', '#aeb6c0'],
       coreStyle: { bg: '#1e3557', ink: '#f2f6fb' },
@@ -130,7 +132,7 @@
       sub: 'Matný antracit & gunmetal titan',
       cordDesc: 'Černá pletená šňůrka · 4,6 mm',
       desc: 'Dokonale nenápadné celočerné provedení s tmavě antracitovými moduly, broušeným gunmetalem a stříbrnou zadní sponou.',
-      photo: 'img/edition-stealth.jpg',
+      photos: { 1: 'img/stealth-1pod.jpg', 2: 'img/stealth-2pods.jpg', 3: 'img/edition-stealth.jpg' },
       cordColor: '#1b1f26',
       swatches: ['#15181e', '#343b46', '#7b8491'],
       coreStyle: { bg: '#20252e', ink: '#eef2f7' },
@@ -147,7 +149,7 @@
       sub: 'Pálená hlína, slonovina & tmavý bronz',
       cordDesc: 'Terakotová šňůrka · 4,6 mm',
       desc: 'Teplý odstín pálené hlíny doplněný kontrastní matnou slonovinovou kapslí a zadní sponou z tmavého broušeného bronzu.',
-      photo: 'img/edition-terracotta.jpg',
+      photos: { 1: 'img/terracotta-1pod.jpg', 2: 'img/terracotta-2pods.jpg', 3: 'img/edition-terracotta.jpg' },
       cordColor: '#8d432b',
       swatches: ['#b65b3d', '#e5dfd5', '#3d332d'],
       coreStyle: { bg: '#a85136', ink: '#fdf6f2' },
@@ -164,7 +166,7 @@
       sub: 'Křídová bílá & champagne titan',
       cordDesc: 'Pískově bílá šňůrka · 4,6 mm',
       desc: 'Čistá, světlá kombinace pískově bílého výpletu, křídově matných kapslí a jemného saténového titanu v odstínu champagne.',
-      photo: 'img/edition-sand.jpg',
+      photos: { 1: 'img/sand-1pod.jpg', 2: 'img/sand-2pods.jpg', 3: 'img/edition-sand.jpg' },
       cordColor: '#c9c5bc',
       swatches: ['#e8e5de', '#c4b8a3', '#8c8475'],
       coreStyle: { bg: '#c8bca6', ink: '#1d1a15' },
@@ -181,7 +183,7 @@
       sub: 'Vínový mat, dusty rose & champagne',
       cordDesc: 'Vínová pletená šňůrka · 4,6 mm',
       desc: 'Hluboká vínová pletená šňůrka se sametovými kapslemi v tlumené růžové a kovovým akcentem v tónu champagne.',
-      photo: 'img/edition-burgundy.jpg',
+      photos: { 1: 'img/burgundy-1pod.jpg', 2: 'img/burgundy-2pods.jpg', 3: 'img/edition-burgundy.jpg' },
       cordColor: '#69212c',
       swatches: ['#7d2936', '#b8626b', '#b8ab96'],
       coreStyle: { bg: '#812b38', ink: '#fff4f5' },
@@ -201,6 +203,12 @@
     full: ['hr', 'nfc', 'sport', 'temp', 'sleep', 'battery']
   };
 
+  const DAY_PRESETS = {
+    city: { label: 'Ráno & město', mods: ['nfc'] },
+    workout: { label: 'Trénink & voda', mods: ['hr', 'sport'] },
+    night: { label: 'Tichý spánek', mods: ['hr', 'temp', 'sleep'] }
+  };
+
   /* ------------------------------------------------------------------------
      STATE
      ------------------------------------------------------------------------ */
@@ -208,12 +216,11 @@
     editionId: 'navy',
     selectedMods: new Set(PRESETS.hero),
     wristSize: 'M',
-    currentRenderSrc: 'img/edition-navy.jpg'
+    currentRenderSrc: 'img/edition-navy.jpg',
+    mechStep: 0,
+    mechAutoTimer: null
   };
 
-  /* ------------------------------------------------------------------------
-     DOM HELPERS
-     ------------------------------------------------------------------------ */
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
@@ -224,7 +231,7 @@
     el.textContent = msg;
     el.classList.add('is-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
+    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2500);
   }
 
   function getEdition(id = state.editionId) {
@@ -255,57 +262,85 @@
 
   function resolveStagePhoto() {
     const ed = getEdition();
-    if (ed.id === 'navy') {
-      const optCount = state.selectedMods.size;
-      if (optCount <= 1) return 'img/navy-1pod.jpg';
-      if (optCount === 2) return 'img/navy-2pods.jpg';
-      return 'img/edition-navy.jpg';
-    }
-    return ed.photo;
+    const optCount = state.selectedMods.size;
+    if (optCount <= 1) return ed.photos[1];
+    if (optCount === 2) return ed.photos[2];
+    return ed.photos[3];
   }
 
   /* ------------------------------------------------------------------------
-     THEME TOGGLE (DARK <-> LIGHT)
+     SEGMENTED THEME SWITCHER (DARK <-> LIGHT)
      ------------------------------------------------------------------------ */
   function syncThemeUI() {
     const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-    const label = $('#themeLabel');
-    const btn = $('#themeToggle');
     const metaTheme = $('meta[name="theme-color"]');
 
-    if (label) {
-      label.textContent = theme === 'dark' ? 'Světlý režim' : 'Tmavý režim';
-    }
-    if (btn) {
-      btn.setAttribute('aria-pressed', String(theme === 'light'));
-      btn.setAttribute(
-        'aria-label',
-        theme === 'dark' ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim'
-      );
-    }
+    $$('[data-set-theme]').forEach((btn) => {
+      const isActive = btn.dataset.setTheme === theme;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#05070b' : '#f6f6f3');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#05070b' : '#f7f7f4');
     }
   }
 
   function initTheme() {
     syncThemeUI();
-    const btn = $('#themeToggle');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('skaplar-theme', next);
-      } catch (e) {}
-      syncThemeUI();
-      showToast(next === 'light' ? 'Přepnuto na světlý režim' : 'Přepnuto na tmavý režim');
+    $$('[data-set-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.setTheme;
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        if (next === current) return;
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('skaplar-theme', next);
+        } catch (e) {}
+        syncThemeUI();
+        showToast(next === 'light' ? 'Světlý režim aktivní' : 'Tmavý režim aktivní');
+      });
     });
   }
 
   /* ------------------------------------------------------------------------
-     HERO AMBIENT LOOPING VIDEO CONTROL
+     SCROLL PROGRESS BAR + ACTIVE NAV SPY
+     ------------------------------------------------------------------------ */
+  function initScrollChrome() {
+    const bar = $('#scrollProgress');
+    const navLinks = $$('#navLinks a[href^="#"]');
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const updateProgress = () => {
+      if (!bar) return;
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      bar.style.width = `${pct.toFixed(2)}%`;
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === id));
+          });
+        },
+        { rootMargin: '-32% 0px -56% 0px' }
+      );
+      sections.forEach((sec) => spy.observe(sec));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     HERO SEAMLESS LOOPING VIDEO CONTROL
      ------------------------------------------------------------------------ */
   function initHeroVideo() {
     const video = $('#heroVideo');
@@ -343,7 +378,83 @@
   }
 
   /* ------------------------------------------------------------------------
-     RENDER: 7 MODULES CATALOG
+     INTERACTIVE 3D CLAMSHELL 360° MECHANISM VIEWER (#mechanika)
+     ------------------------------------------------------------------------ */
+  const MECH_META = [
+    { status: 'OTEVŘENO · 68°', locked: false },
+    { status: 'DOSEDÁ · 22°', locked: false },
+    { status: 'ZAMČENO · 360° LOCK', locked: true }
+  ];
+
+  function setMechStep(stepIdx) {
+    const idx = Math.max(0, Math.min(2, Number(stepIdx) || 0));
+    state.mechStep = idx;
+
+    $$('[data-mech-img]').forEach((img) => {
+      img.classList.toggle('is-active', Number(img.dataset.mechImg) === idx);
+    });
+    $$('[data-mech-step]').forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.mechStep) === idx);
+    });
+
+    const slider = $('#mechSlider');
+    if (slider && Number(slider.value) !== idx) {
+      slider.value = String(idx);
+    }
+
+    const meta = MECH_META[idx];
+    const statusEl = $('#mechStatus');
+    const dotEl = $('#mechDot');
+    if (statusEl) statusEl.textContent = meta.status;
+    if (dotEl) dotEl.classList.toggle('is-locked', meta.locked);
+  }
+
+  function stopMechAuto() {
+    if (state.mechAutoTimer) {
+      clearInterval(state.mechAutoTimer);
+      state.mechAutoTimer = null;
+    }
+    const btn = $('#mechAutoBtn');
+    if (btn) btn.textContent = '▶ Přehrát zaklapnutí';
+  }
+
+  function initClamshellViewer() {
+    const slider = $('#mechSlider');
+    const autoBtn = $('#mechAutoBtn');
+
+    if (slider) {
+      slider.addEventListener('input', () => {
+        stopMechAuto();
+        setMechStep(slider.value);
+      });
+    }
+
+    $$('[data-mech-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopMechAuto();
+        setMechStep(btn.dataset.mechStep);
+      });
+    });
+
+    if (autoBtn) {
+      autoBtn.addEventListener('click', () => {
+        if (state.mechAutoTimer) {
+          stopMechAuto();
+          return;
+        }
+        autoBtn.textContent = '■ Zastavit ukázku';
+        setMechStep(0);
+        let step = 0;
+        state.mechAutoTimer = setInterval(() => {
+          step = (step + 1) % 3;
+          setMechStep(step);
+        }, 1250);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     RENDER: 7 MODULES CATALOG & UNIFORM 5-COLORWAY EDITIONS
      ------------------------------------------------------------------------ */
   function renderModulesCatalog() {
     const grid = $('#modulesGrid');
@@ -374,9 +485,6 @@
     }).join('');
   }
 
-  /* ------------------------------------------------------------------------
-     RENDER: UNIFORM 5-COLORWAY EDITIONS GALLERY
-     ------------------------------------------------------------------------ */
   function renderEditionsGallery() {
     const grid = $('#editionsGrid');
     if (!grid) return;
@@ -389,7 +497,7 @@
       return `
         <article class="edition-card">
           <div class="edition-card__img">
-            <img src="${ed.photo}" alt="SKAPLAR ${ed.name} — 3D studiový pohled" loading="lazy" width="1440" height="960">
+            <img src="${ed.photos[3]}" alt="SKAPLAR ${ed.name} — 3D studiový pohled" loading="lazy" width="1440" height="960">
             <span class="edition-badge">${ed.badge}</span>
           </div>
           <div class="edition-card__body">
@@ -411,7 +519,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     RENDER: CONFIGURATOR (3D STAGE + CORD DOCK + CONTROLS + WAITLIST SYNC)
+     RENDER: 3D CONFIGURATOR (ALL 5 EDITIONS LIVE + CORD DOCK + ZERO PRICES)
      ------------------------------------------------------------------------ */
   function updateStageRender() {
     const box = $('#stageRenderBox');
@@ -558,7 +666,7 @@
     if (elCtrlEd) elCtrlEd.textContent = ed.name;
     if (elCtrlMods) elCtrlMods.textContent = `${specs.optionalCount} / 6 aktivních`;
 
-    const capsuleWord = specs.totalCount === 1 ? 'kapsle' : specs.totalCount <= 4 ? 'kapsle' : 'kapslí';
+    const capsuleWord = specs.totalCount <= 4 ? 'kapsle' : 'kapslí';
     if (elWlEd) elWlEd.textContent = `${ed.name} · ${specs.totalCount} ${capsuleWord}`;
     if (elWlMods) elWlMods.textContent = activeNames.join(' · ');
   }
@@ -582,7 +690,7 @@
       if (!silent) showToast(`Odebrán modul ${mod.short}`);
     } else {
       state.selectedMods.add(modId);
-      if (!silent) showToast(`Přidán modul ${mod.short}`);
+      if (!silent) showToast(`Zaklapnut modul ${mod.short}`);
     }
     syncAll();
   }
@@ -602,7 +710,20 @@
      EVENT DELEGATION
      ------------------------------------------------------------------------ */
   function initInteractions() {
-    // Presets
+    // Day-in-the-life preset cards -> load into 3D configurator
+    $$('[data-day-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dp = DAY_PRESETS[btn.dataset.dayPreset];
+        if (!dp) return;
+        state.selectedMods = new Set(dp.mods);
+        syncAll();
+        showToast(`Načtena sestava: ${dp.label}`);
+        const target = $('#konfigurator');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Configurator quick presets
     const presetList = $('#presetList');
     if (presetList) {
       presetList.addEventListener('click', (e) => {
@@ -616,7 +737,7 @@
       });
     }
 
-    // Edition swatches in configurator
+    // Edition swatches
     const swatches = $('#editionSwatches');
     if (swatches) {
       swatches.addEventListener('click', (e) => {
@@ -626,7 +747,7 @@
       });
     }
 
-    // Module toggles in configurator
+    // Module toggles
     const toggles = $('#modToggles');
     if (toggles) {
       toggles.addEventListener('click', (e) => {
@@ -636,7 +757,7 @@
       });
     }
 
-    // Click pod on cord dock to remove
+    // Cord dock remove click
     const dock = $('#cordRail');
     if (dock) {
       dock.addEventListener('click', (e) => {
@@ -646,7 +767,26 @@
       });
     }
 
-    // Catalog quick add/remove buttons
+    // Copy build summary
+    const copyBtn = $('#copyBuildBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const ed = getEdition();
+        const specs = computeSpecs();
+        const mods = getActiveModules().map((m) => m.short).join(' + ');
+        const summary = `SKAPLAR (${ed.name}) — ${mods} (~${specs.weight} g, výdrž ~${specs.batteryDays} dní) · skaplar.com`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(
+            () => showToast('Sestava zkopírována do schránky'),
+            () => showToast(summary)
+          );
+        } else {
+          showToast('Sestava připravena k uložení na waitlist');
+        }
+      });
+    }
+
+    // Modules catalog quick add/remove
     const catalog = $('#modulesGrid');
     if (catalog) {
       catalog.addEventListener('click', (e) => {
@@ -656,7 +796,7 @@
       });
     }
 
-    // Editions gallery pick buttons
+    // Editions gallery pick
     const editionsGrid = $('#editionsGrid');
     if (editionsGrid) {
       editionsGrid.addEventListener('click', (e) => {
@@ -684,7 +824,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     WAITLIST FORM (NO PRICES, PERSISTED IN LOCALSTORAGE)
+     WAITLIST FORM (ZERO PRICES, PERSISTED IN LOCALSTORAGE)
      ------------------------------------------------------------------------ */
   function initWaitlist() {
     const form = $('#waitlistForm');
@@ -782,7 +922,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
     );
     els.forEach((el) => io.observe(el));
   }
@@ -792,7 +932,9 @@
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    initScrollChrome();
     initHeroVideo();
+    initClamshellViewer();
     renderEditionsGallery();
     syncAll();
     initInteractions();

@@ -486,20 +486,28 @@
   const workImgData = decodeCtx.createImageData(W, H);
   const outBuf = workImgData.data;
 
-  function loadStudioPixels(filename) {
+  function loadStudioPixels(filename, retry = 1) {
     if (pixelCache.has(filename)) return pixelCache.get(filename);
     const p = new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => {
-        decodeCtx.clearRect(0, 0, W, H);
-        decodeCtx.drawImage(img, 0, 0, W, H);
-        resolve(new Uint8ClampedArray(decodeCtx.getImageData(0, 0, W, H).data));
+      const attempt = (left) => {
+        const img = new Image();
+        img.onload = () => {
+          decodeCtx.clearRect(0, 0, W, H);
+          decodeCtx.drawImage(img, 0, 0, W, H);
+          resolve(new Uint8ClampedArray(decodeCtx.getImageData(0, 0, W, H).data));
+        };
+        img.onerror = (err) => {
+          if (left > 0) {
+            setTimeout(() => attempt(left - 1), 220);
+          } else {
+            pixelCache.delete(filename);
+            reject(err);
+          }
+        };
+        const suffix = left < retry ? `?r=${Date.now()}` : '';
+        img.src = `img/studio/${filename}${suffix}`;
       };
-      img.onerror = (err) => {
-        pixelCache.delete(filename);
-        reject(err);
-      };
-      img.src = `img/studio/${filename}`;
+      attempt(retry);
     });
     pixelCache.set(filename, p);
     return p;
@@ -596,11 +604,13 @@
     const token = ++renderToken;
 
     const st = state.studio;
+    const safeLoad = (f) => (f ? loadStudioPixels(f).catch(() => null) : Promise.resolve(null));
+
     const baseTasks = [
-      loadStudioPixels('cord_diff.png'),
-      loadStudioPixels('cord_spec.png'),
-      loadStudioPixels(st.clasp.finish === 'metal' ? 'clasp_metal.png' : 'clasp_diff.png'),
-      st.clasp.finish === 'metal' ? Promise.resolve(null) : loadStudioPixels('clasp_spec.png')
+      safeLoad('cord_diff.png'),
+      safeLoad('cord_spec.png'),
+      safeLoad(st.clasp.finish === 'metal' ? 'clasp_metal.png' : 'clasp_diff.png'),
+      st.clasp.finish === 'metal' ? Promise.resolve(null) : safeLoad('clasp_spec.png')
     ];
 
     const slotTasks = st.slots.map((slot, s) => {
@@ -608,23 +618,21 @@
       const num = s + 1;
       const baseF = `pod_s${num}_${slot.icon}_${slot.finish === 'metal' ? 'metal' : 'diff'}.png`;
       const specF = slot.finish === 'metal' ? null : `pod_s${num}_spec.png`;
-      return Promise.all([
-        loadStudioPixels(baseF),
-        specF ? loadStudioPixels(specF) : Promise.resolve(null)
-      ]);
+      return Promise.all([safeLoad(baseF), safeLoad(specF)]);
     });
 
-    try {
-      const [cordDiff, cordSpec, claspBase, claspSpec] = await Promise.all(baseTasks);
-      const loadedSlots = await Promise.all(slotTasks);
-      if (token !== renderToken) return;
+    const [cordDiff, cordSpec, claspBase, claspSpec] = await Promise.all(baseTasks);
+    const loadedSlots = await Promise.all(slotTasks);
+    if (token !== renderToken) return;
+    if (!cordDiff) return;
 
-      outBuf.fill(0);
+    outBuf.fill(0);
 
-      // 1. Bare 360° braided elastic cord (NO rear magnetic barrel!)
-      compositeLayerOntoBuffer(cordDiff, cordSpec, st.cord, 1.15, 0.28);
+    // 1. Bare 360° braided elastic cord (NO rear magnetic barrel!)
+    compositeLayerOntoBuffer(cordDiff, cordSpec, st.cord, 1.15, 0.28);
 
-      // 2. Top SKAPLAR Core Clasp
+    // 2. Top SKAPLAR Core Clasp
+    if (claspBase) {
       compositeLayerOntoBuffer(
         claspBase,
         claspSpec,
@@ -632,26 +640,24 @@
         st.clasp.finish === 'metal' ? 1.05 : 1.12,
         st.clasp.finish === 'metal' ? 0 : 0.44
       );
-
-      // 3. Slots 1, 2, 3
-      for (let s = 0; s < 3; s++) {
-        const pair = loadedSlots[s];
-        if (!pair) continue;
-        const slot = st.slots[s];
-        const isMetal = slot.finish === 'metal';
-        compositeLayerOntoBuffer(
-          pair[0],
-          pair[1],
-          slot.color,
-          isMetal ? 1.06 : 1.10,
-          isMetal ? 0 : 0.38
-        );
-      }
-
-      ctx.putImageData(workImgData, 0, 0);
-    } catch (err) {
-      // Keep last valid frame intact
     }
+
+    // 3. Slots 1, 2, 3
+    for (let s = 0; s < 3; s++) {
+      const pair = loadedSlots[s];
+      if (!pair || !pair[0]) continue;
+      const slot = st.slots[s];
+      const isMetal = slot.finish === 'metal';
+      compositeLayerOntoBuffer(
+        pair[0],
+        pair[1],
+        slot.color,
+        isMetal ? 1.06 : 1.10,
+        isMetal ? 0 : 0.38
+      );
+    }
+
+    ctx.putImageData(workImgData, 0, 0);
   }
 
   function getActivePartObj() {

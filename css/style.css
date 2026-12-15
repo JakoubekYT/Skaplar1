@@ -1,10 +1,10 @@
 /* ==========================================================================
    SKAPLAR — Apple-Minimalist Borderless Hardware Startup Design (V4)
    - Pure SF Pro / Inter typography (Zero Space Grotesk, Zero JetBrains Mono)
-   - Borderless seamless #000000 Dark / #ffffff & #f5f5f7 Apple Light canvases
+   - Pure Dark Mode (#000000) Apple-Minimalist Borderless Hardware Startup Design
    - Clasp-free 360° braided elastic loop gallery + Clamshell 360° scrubber
-   - Real-time Raytraced Layered 3D Studio (infinite colors, every slot live)
-   - Infinite Sensor Ecosystem + Open Pod downloadable 3D-printable STL
+   - Real-time Raytraced Layered 3D Studio (curated photo finishes)
+   - Continuously expanding sensor ecosystem
    ========================================================================== */
 
 :root {
@@ -32,29 +32,6 @@
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --spring: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-theme="light"] {
-  color-scheme: light;
-
-  --bg: #ffffff;
-  --bg-soft: #f5f5f7;
-  --surface: #f5f5f7;
-  --surface-hover: #ebebf0;
-  --nav-bg: rgba(255, 255, 255, 0.80);
-
-  --hairline: rgba(0, 0, 0, 0.08);
-  --hairline-strong: rgba(0, 0, 0, 0.16);
-
-  --ink: #1d1d1f;
-  --ink-2: #6e6e73;
-  --ink-3: #86868b;
-
-  --blue: #0066cc;
-  --blue-btn: #0071e3;
-  --blue-btn-hover: #0077ed;
-  --pill-bg: #1d1d1f;
-  --pill-ink: #ffffff;
 }
 
 *, *::before, *::after {
@@ -182,34 +159,6 @@ a {
   align-items: center;
   gap: 0.85rem;
 }
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: transparent;
-  border: none;
-  color: var(--ink-2);
-  font-size: 0.8rem;
-  font-weight: 400;
-  cursor: pointer;
-  padding: 0.35rem 0.5rem;
-  border-radius: 999px;
-  transition: color 180ms ease, background-color 180ms ease;
-}
-.theme-toggle:hover {
-  color: var(--ink);
-  background: var(--surface);
-}
-.theme-toggle svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-}
-[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
-[data-theme="light"] .theme-toggle .ico-sun { display: none; }
-
 .nav__cta {
   background: var(--blue-btn);
   color: #ffffff;
@@ -371,10 +320,6 @@ a {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 38%, rgba(0, 0, 0, 0.65) 78%, #000000 100%);
   pointer-events: none;
-}
-[data-theme="light"] .hero__veil {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.05) 42%, rgba(0, 0, 0, 0.68) 82%, rgba(0, 0, 0, 0.96) 100%);
 }
 .hero__inner {
   position: relative;
@@ -645,12 +590,6 @@ a {
   flex-direction: column;
   align-items: center;
   background: #000000;
-  border-radius: 28px;
-  padding: 2rem 1.5rem 1.75rem;
-}
-[data-theme="dark"] .studio-viewport {
-  background: #000000;
-  border-radius: 0;
   padding: 0;
 }
 .studio-canvas {
@@ -833,30 +772,6 @@ a {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
-.custom-color-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--surface);
-  padding: 0.3rem 0.8rem 0.3rem 0.42rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-.custom-color-wrap input[type="color"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  overflow: hidden;
-}
-.custom-color-wrap input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-.custom-color-wrap input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 
 .studio-cta-row {
   display: flex;
@@ -867,7 +782,7 @@ a {
 }
 
 /* ==========================================================================
-   INFINITE ECOSYSTEM OF CAPSULES + OPEN POD 3D PRINT (OPEN HARDWARE)
+   INFINITE ECOSYSTEM OF CAPSULES (CONTINUOUS SENSOR DROPS)
    ========================================================================== */
 .eco-tabs {
   display: flex;
@@ -920,56 +835,6 @@ a {
   line-height: 1.52;
 }
 
-/* Open Pod 3D-Printable Split (Borderless Editorial) */
-.openpod-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 4.5rem;
-  align-items: center;
-  margin-top: 6.5rem;
-  padding-top: 6rem;
-  border-top: 1px solid var(--hairline);
-}
-.openpod-media {
-  background: #000000;
-  border-radius: 24px;
-  overflow: hidden;
-}
-[data-theme="dark"] .openpod-media {
-  border-radius: 0;
-}
-.openpod-media img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-.openpod-specs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin: 2rem 0 2.25rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
-}
-.openpod-specs strong {
-  display: block;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.openpod-specs span {
-  font-size: 0.82rem;
-  color: var(--ink-2);
-}
-.openpod-actions {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
 /* ==========================================================================
    SEAMLESS BORDERLESS MACRO CRAFT GALLERY (4 REAL CYCLES MACROS, NO CLASP)
    ========================================================================== */
@@ -983,11 +848,8 @@ a {
   height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 18px;
-  margin-bottom: 1.25rem;
-}
-[data-theme="dark"] .macro-item img {
   border-radius: 10px;
+  margin-bottom: 1.25rem;
 }
 .macro-item h3 {
   font-size: 1.32rem;
@@ -1157,7 +1019,7 @@ a {
    RESPONSIVE
    ========================================================================== */
 @media (max-width: 960px) {
-  .openpod-grid, .waitlist-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .waitlist-grid { grid-template-columns: 1fr; gap: 3rem; }
   .eco-grid { grid-template-columns: repeat(2, 1fr); }
   .clamshell-steps { grid-template-columns: 1fr; gap: 1.75rem; }
   .macro-grid { grid-template-columns: 1fr; }
@@ -1191,7 +1053,6 @@ a {
   .band { padding: 5rem 0; }
   .showcase { padding: 4rem 0 5.5rem; }
   .eco-grid { grid-template-columns: 1fr; }
-  .openpod-specs { grid-template-columns: 1fr; gap: 1rem; }
   .showcase__arrow { width: 42px; height: 42px; font-size: 1.3rem; }
   .showcase__arrow--prev { left: 0.5rem; }
   .showcase__arrow--next { right: 0.5rem; }

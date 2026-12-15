@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SKAPLAR — Modulární náramek bez displeje</title>
-  <meta name="description" content="SKAPLAR je minimalistický modulární chytrý náramek bez displeje. Nekonečno barevných kombinací, přibývající senzory a otevřený 3D plánek pro vlastní kapsle.">
+  <meta name="description" content="SKAPLAR je minimalistický modulární chytrý náramek bez displeje. Tenká pružná gumička, zaklapávací kapsle a neustále rostoucí nabídka senzorů.">
   <meta name="theme-color" content="#000000">
 
   <meta property="og:title" content="SKAPLAR — Modulární náramek bez displeje">
-  <meta property="og:description" content="Tenká pletená gumička, zaklapávací kapsle a otevřený hardware bez displeje.">
+  <meta property="og:description" content="Tenká pletená gumička, zaklapávací kapsle a čistý design bez displeje.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://skaplar.com/">
   <meta property="og:image" content="https://skaplar.com/img/gallery-navy.jpg">
@@ -18,17 +18,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('skaplar-theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', saved);
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -45,22 +34,10 @@
         <a href="#nacvaknuti">Nacvaknutí</a>
         <a href="#studio">Studio</a>
         <a href="#kapsle">Kapsle</a>
-        <a href="#open-pod">Open Pod</a>
         <a href="#detaily">Detaily</a>
       </nav>
 
       <div class="nav__right">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout světlý a tmavý režim">
-          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
-          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <span id="themeTxt">Světlý</span>
-        </button>
-
         <a class="nav__cta" href="#waitlist">Waitlist</a>
 
         <button class="nav__burger" id="navBurger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
@@ -208,7 +185,7 @@
           <div class="kicker">SKAPLAR Studio</div>
           <h2 class="headline">Naklikej si vlastní náramek živě ve 3D.</h2>
           <p class="subhead">
-            Vyber část náramku, změň jakýkoliv senzor a namíchej vlastní barvu šňůrky i každé kapsle zvlášť — v matu nebo broušeném titanu. Vše se okamžitě promítne přímo na 3D náramku.
+            Vyber část náramku, změň jakýkoliv senzor a nakombinuj si barvy šňůrky i každé kapsle zvlášť — v sametovém matu nebo broušeném titanu. Vše se okamžitě promítne přímo na 3D náramku.
           </p>
         </div>
 
@@ -294,60 +271,24 @@
     </section>
 
     <!-- ====================================================================
-         NEKONEČNÝ EKOSYSTÉM KAPSLÍ + OPEN POD (3D TISK VLASTNÍ KAPSLE)
+         NEKONEČNÝ EKOSYSTÉM KAPSLÍ (PRŮBĚŽNĚ PŘIBÝVAJÍCÍ SENZORY)
          ==================================================================== -->
     <section class="band band--soft" id="kapsle">
       <div class="wrap">
         <div class="center-head reveal">
-          <div class="kicker">Otevřený ekosystém</div>
+          <div class="kicker">Rostoucí ekosystém</div>
           <h2 class="headline">Kapsle nemají konec.</h2>
           <p class="subhead">
-            Nejsme zavření na sedm pevně daných funkcí. Průběžně vydáváme nové specializované senzory — a díky otevřenému 3D plánku si můžeš navrhnout a vytisknout vlastní.
+            Nejsme omezení na sedm pevně daných funkcí. Průběžně vydáváme nové specializované senzory, které si kdykoliv jednoduše přiklapneš na stávající náramek.
           </p>
         </div>
 
         <div class="eco-tabs reveal" id="ecoTabs" role="tablist">
           <button class="eco-tab is-active" type="button" data-eco-cat="core">Základní senzory</button>
           <button class="eco-tab" type="button" data-eco-cat="drops">Pravidelné dropy</button>
-          <button class="eco-tab" type="button" data-eco-cat="community">Vlastní &amp; komunitní</button>
         </div>
 
         <div class="eco-grid reveal" id="ecoGrid"></div>
-
-        <!-- OPEN POD: 3D TISK VLASTNÍ KAPSLE + REÁLNÝ STL SOUBOR KE STAŽENÍ -->
-        <div class="openpod-grid reveal" id="open-pod">
-          <div class="openpod-media">
-            <img src="img/clamshell-1-open.jpg" alt="SKAPLAR Open Pod — otevřená 3D tisknutelná Clamshell skořepina kolem 4,6mm gumičky" loading="lazy" width="1440" height="960">
-          </div>
-
-          <div>
-            <div class="kicker">SKAPLAR Open Pod</div>
-            <h2 class="headline" style="font-size:clamp(2rem,4vw,3.1rem);">Vytiskni si vlastní kapsli doma na 3D tiskárně.</h2>
-            <p class="subhead" style="margin-top:1rem;">
-              Zveřejňujeme přesný mechanický plánek Clamshell skořepiny pro každého bastlíře, designéra i startup. Stáhni si připravený 3D model, vytiskni si prázdnou kapsli, vlož dovnitř vlastní NFC tag, čip do práce, YubiKey nebo mini senzor a zaklapni ji na svůj SKAPLAR.
-            </p>
-
-            <div class="openpod-specs">
-              <div>
-                <strong>13,2 × 12,6 mm</strong>
-                <span>Standardní tělo</span>
-              </div>
-              <div>
-                <strong>8 × 8 × 2,8 mm</strong>
-                <span>Vnitřní dutina</span>
-              </div>
-              <div>
-                <strong>STL / STEP</strong>
-                <span>Otevřený plánek</span>
-              </div>
-            </div>
-
-            <div class="openpod-actions">
-              <a class="btn btn--pill" href="downloads/skaplar-open-pod.stl" download="skaplar-open-pod.stl">Stáhnout 3D plánek (.STL)</a>
-              <a class="link-chevron" href="#waitlist">Navrhnout nový senzor ›</a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -426,7 +367,7 @@
 
               <div class="wl-field">
                 <label for="wlIdea">Jakou novou kapsli bys uvítal v příštím dropu? (volitelné)</label>
-                <input id="wlIdea" name="idea" type="text" placeholder="Např. tichý budík, UV čidlo, lokátor nebo vlastní 3D kapsle…">
+                <input id="wlIdea" name="idea" type="text" placeholder="Např. tichý budík, UV čidlo, barometr nebo lokátor…">
               </div>
 
               <button class="btn btn--blue" type="submit" style="width:100%;">Zapsat se na waitlist</button>
@@ -452,7 +393,7 @@
         <a href="#nacvaknuti">Nacvaknutí</a>
         <a href="#studio">Studio</a>
         <a href="#kapsle">Kapsle</a>
-        <a href="#open-pod">Open Pod (.STL)</a>
+        <a href="#detaily">Detaily</a>
         <a href="#waitlist">Waitlist</a>
       </div>
     </div>

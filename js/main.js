@@ -152,13 +152,12 @@
      2. STUDIO DATA (Authentic SKAPLAR palette + unlimited custom color picker)
      ------------------------------------------------------------------------ */
   const ICON_DEFS = [
-    { id: 'heart',   name: 'Tep & HRV',          short: 'Tep',      weight: 2.5, batt: -1.5 },
-    { id: 'nfc',     name: 'NFC platby',         short: 'NFC',      weight: 2.0, batt: 0.0  },
-    { id: 'sport',   name: 'Sport & pohyb',      short: 'Sport',    weight: 2.2, batt: -0.8 },
-    { id: 'battery', name: 'Baterie +',          short: 'Baterie',  weight: 3.2, batt: +7.0 },
-    { id: 'temp',    name: 'Teplota / Voda',     short: 'Teplota',  weight: 2.1, batt: -0.6 },
-    { id: 'blank',   name: 'Open Pod (vlastní)', short: 'Open Pod', weight: 1.8, batt: 0.0  },
-    { id: 'none',    name: 'Prázdný slot',       short: 'Prázdný',  weight: 0.0, batt: 0.0  }
+    { id: 'heart',   name: 'Tep & HRV',      short: 'Tep',     weight: 2.5, batt: -1.5 },
+    { id: 'nfc',     name: 'NFC platby',     short: 'NFC',     weight: 2.0, batt: 0.0  },
+    { id: 'sport',   name: 'Sport & pohyb',  short: 'Sport',   weight: 2.2, batt: -0.8 },
+    { id: 'battery', name: 'Baterie +',      short: 'Baterie', weight: 3.2, batt: +7.0 },
+    { id: 'temp',    name: 'Teplota / Voda', short: 'Teplota', weight: 2.1, batt: -0.6 },
+    { id: 'none',    name: 'Prázdný slot',   short: 'Prázdný', weight: 0.0, batt: 0.0  }
   ];
 
   const SWATCHES_MATTE = [
@@ -177,12 +176,10 @@
   ];
 
   const SWATCHES_METAL = [
-    { name: 'Stříbrný titan',  hex: '#dde1e7' },
-    { name: 'Přírodní titan',  hex: '#b8bec7' },
-    { name: 'Champagne',       hex: '#dec9a8' },
-    { name: 'Tlumená měď',     hex: '#d68258' },
-    { name: 'Gunmetal',        hex: '#5d6572' },
-    { name: 'Kobaltový titan', hex: '#5f87c9' }
+    { name: 'Stříbrný titan', hex: '#dde1e7' },
+    { name: 'Champagne',      hex: '#dec9a8' },
+    { name: 'Tlumená měď',    hex: '#d68258' },
+    { name: 'Gunmetal',       hex: '#5d6572' }
   ];
 
   const STUDIO_PRESETS = {
@@ -222,14 +219,6 @@
       { tag: 'Připravovaný drop', title: 'Find My lokátor', desc: 'Ultraúsporný čip kompatibilní se sítí Najít, díky kterému už nikdy neztratíš náramek ani batoh.' },
       { tag: 'Připravovaný drop', title: 'AI hlasová poznámka', desc: 'Jedno skryté stisknutí kapsle zaznamená krátkou myšlenku na cestě a přepíše ji do poznámek.' },
       { tag: 'Připravovaný drop', title: 'Barometr & výškoměr', desc: 'Sledování nastoupaných metrů a změn tlaku pro trailový běh, turistiku a skialpy.' }
-    ],
-    community: [
-      { tag: 'Open Pod · 3D tisk', title: 'Vlastní čip do fitka / práce', desc: 'Vytiskni prázdnou Open Pod skořepinu a zacvakni dovnitř libovolný 13,56 MHz nebo 125 kHz přístupový čip.' },
-      { tag: 'Open Pod · 3D tisk', title: 'NTAG215 automatizace', desc: 'Obyčejná samolepka NTAG uvnitř vlastní kapsle spustí Apple Zkratky, Spotify nebo chytrou domácnost.' },
-      { tag: 'Open Pod · Hardware', title: 'Vlastní mini PCB / ESP32', desc: 'Standardizovaný vnitřní prostor 8 × 8 × 2,8 mm a publikovaný CAD krok za krokem pro tvůrce elektroniky.' },
-      { tag: 'Open Pod · Design', title: 'Vlastní materiály a barvy', desc: 'Dřevo, průsvitný resin, karbonový filament nebo rytina vlastního monogramu — geometrie Clamshell 360° zůstává stejná.' },
-      { tag: 'Komunita', title: 'Hlasování o dalším dropu', desc: 'Každý měsíc vybírá komunita waitlistu, který další oficiální senzor pustíme do výroby jako první.' },
-      { tag: 'Open Pod · Specifikace', title: 'Sdílená knihovna modelů', desc: 'Hotové remixy krytů, textur i vložek zdarma ke stažení ve formátech STL, STEP a 3MF.' }
     ]
   };
 
@@ -245,30 +234,6 @@
     ecoCat: 'core',
     wristSize: 'M'
   };
-
-  /* ------------------------------------------------------------------------
-     THEME TOGGLE
-     ------------------------------------------------------------------------ */
-  function syncThemeUI() {
-    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-    const txt = $('#themeTxt');
-    const meta = $('meta[name="theme-color"]');
-    if (txt) txt.textContent = theme === 'dark' ? 'Světlý' : 'Tmavý';
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
-  }
-
-  function initTheme() {
-    syncThemeUI();
-    const btn = $('#themeToggle');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('skaplar-theme', next); } catch (e) {}
-      syncThemeUI();
-    });
-  }
 
   /* ------------------------------------------------------------------------
      NAV MOBILE BURGER & ACTIVE SECTION SPY
@@ -519,7 +484,7 @@
       'clasp_diff.png', 'clasp_spec.png', 'clasp_metal.png',
       'pod_s1_spec.png', 'pod_s2_spec.png', 'pod_s3_spec.png'
     ];
-    const icons = ['heart', 'nfc', 'sport', 'battery', 'temp', 'blank'];
+    const icons = ['heart', 'nfc', 'sport', 'battery', 'temp'];
     const all = [...coreFiles];
     for (let s = 1; s <= 3; s++) {
       for (const ic of icons) {
@@ -736,17 +701,18 @@
       });
     }
 
-    // 4. Palette + unlimited native color picker
+    // 4. Curated SKAPLAR photo color finishes only (no custom color picker)
     const colorGroup = $('#colorGroup');
     const paletteRow = $('#paletteRow');
     const hexLabel = $('#activeColorHex');
     const hideColor = part.type === 'slot' && part.icon === 'none';
 
     if (colorGroup) colorGroup.style.display = hideColor ? 'none' : 'block';
-    if (hexLabel) hexLabel.textContent = part.color.toUpperCase();
+    const list = part.finish === 'metal' ? SWATCHES_METAL : SWATCHES_MATTE;
+    const activeSwatch = list.find((s) => s.hex.toLowerCase() === part.color.toLowerCase());
+    if (hexLabel) hexLabel.textContent = activeSwatch ? activeSwatch.name : '';
 
     if (paletteRow && !hideColor) {
-      const list = part.finish === 'metal' ? SWATCHES_METAL : SWATCHES_MATTE;
       paletteRow.innerHTML = list.map((sw) => `
         <button class="swatch-btn ${part.color.toLowerCase() === sw.hex.toLowerCase() ? 'is-active' : ''}"
                 type="button"
@@ -754,17 +720,7 @@
                 aria-label="${sw.name}"
                 data-swatch-hex="${sw.hex}"
                 style="background:${sw.hex};"></button>
-      `).join('') + `
-        <label class="custom-color-wrap" title="Vybrat libovolnou vlastní barvu">
-          <input type="color" id="customColorInput" value="${part.color}" aria-label="Vlastní barva">
-          <span>Vlastní barva</span>
-        </label>
-      `;
-
-      const picker = $('#customColorInput');
-      if (picker) {
-        picker.addEventListener('input', () => applyPartColor(picker.value, false));
-      }
+      `).join('');
     }
 
     // 5. Metrics & Waitlist sync (ZERO prices!)
@@ -813,7 +769,7 @@
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const prevCord = state.studio.cord.toLowerCase();
     const cordChoices = SWATCHES_MATTE.filter((s) => s.hex.toLowerCase() !== prevCord);
-    const icons = ['heart', 'nfc', 'sport', 'battery', 'temp', 'blank'];
+    const icons = ['heart', 'nfc', 'sport', 'battery', 'temp'];
 
     // Pick 3 distinct icons for crisp variety
     const pool = [...icons].sort(() => Math.random() - 0.5);
@@ -1059,7 +1015,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
     initNav();
     initGallery();
     initClamshell();

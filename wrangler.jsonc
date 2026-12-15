@@ -7,7 +7,7 @@
     { "pattern": "www.skaplar.com", "custom_domain": true }
   ],
   "build": {
-    "command": "rm -rf dist && mkdir -p dist && cp -R index.html favicon.svg _headers css js img video downloads dist/"
+    "command": "rm -rf dist && mkdir -p dist && cp -R index.html favicon.svg _headers css js img video dist/"
   },
   "assets": {
     "directory": "./dist"

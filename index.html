@@ -1,67 +1,78 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="cs" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SKAPLAR — Modulární chytrý náramek bez displeje</title>
-  <meta name="description" content="SKAPLAR je minimalistický modulární chytrý náramek bez displeje a bez notifikací. Jedna pletená elastická šňůrka, nacvakávací moduly v matném soft-touch a broušeném titanu.">
-  <meta name="theme-color" content="#040609">
+  <meta name="description" content="SKAPLAR je minimalistický modulární chytrý náramek bez displeje. Jedna tenká pletená šňůrka, matné moduly s biometrií a NFC a absolutní klid bez notifikací.">
+  <meta name="theme-color" content="#05070b">
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script>
-    try {
-      const t = localStorage.getItem('skaplar-theme');
-      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-    } catch (e) {}
-  </script>
+  <meta property="og:title" content="SKAPLAR — Modulární chytrý náramek bez displeje">
+  <meta property="og:description" content="Poskládej si svůj náramek z biometrických, NFC a sportovních modulů na jediné tenké pletené šňůrce.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skaplar.com/">
+  <meta property="og:image" content="https://skaplar.com/img/edition-navy.jpg">
 
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('skaplar-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
-  <!-- NAVIGATION -->
-  <header class="nav">
+  <!-- ======================================================================
+       NAVIGACE
+       ====================================================================== -->
+  <header class="nav" id="navbar">
     <div class="wrap nav__in">
-      <a class="brand" href="#" aria-label="SKAPLAR domů">
-        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2.2"/>
-          <path d="M8.6 8.6 A10.5 10.5 0 0 1 23.4 8.6" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
-          <circle cx="8.6" cy="23.4" r="2.2" fill="var(--accent)"/>
+      <a class="brand" href="#top" aria-label="SKAPLAR domů">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#080c14"/>
+          <circle cx="16" cy="16" r="9.4" stroke="#3b5b87" stroke-width="2.3"/>
+          <path d="M11.6 7.7A9.4 9.4 0 0 1 20.4 7.7" stroke="#f3f5f8" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="9.6" cy="18.2" r="2.1" fill="#a9cbe8"/>
         </svg>
         <span class="brand__word">SKAPLAR</span>
       </a>
 
       <nav class="nav__links" id="navLinks" aria-label="Hlavní navigace">
-        <a href="#filozofie">Filozofie</a>
-        <a href="#konstrukce">Konstrukce</a>
+        <a href="#koncept">Koncept</a>
+        <a href="#materialy">Materiály</a>
         <a href="#moduly">Moduly</a>
-        <a href="#konfigurator">Poskládat</a>
+        <a href="#konfigurator">Konfigurátor</a>
         <a href="#edice">Edice</a>
-        <a href="#film">Film</a>
       </nav>
 
       <div class="nav__actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout světlý a tmavý režim" title="Světlý / tmavý režim">
+        <button class="theme-pill" id="themeToggle" type="button" aria-label="Přepnout světlý a tmavý režim">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
           </svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"/>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
+          <span class="theme-pill__txt" id="themeLabel">Světlý režim</span>
         </button>
 
-        <a class="nav__cta" href="#waitlist">Předobjednat</a>
+        <a class="nav__cta" href="#waitlist">Waitlist</a>
 
-        <button class="nav__burger" id="navBurger" type="button" aria-label="Menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 7h16M4 17h16"/>
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
         </button>
       </div>
@@ -69,407 +80,318 @@
   </header>
 
   <main id="obsah">
+    <!-- ====================================================================
+         HERO — AMBIENTNÍ 1080P 3D VIDEO VE SMYČCE NA POZADÍ
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <div class="hero__frame">
+        <video
+          class="hero__video"
+          id="heroVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="img/edition-navy.jpg"
+        >
+          <source src="video/skaplar-hero-bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero__scrim" aria-hidden="true"></div>
 
-    <!-- ========================================================================
-         HERO — MIDNIGHT NAVY OBSIDIAN KEYNOTE
-         ======================================================================== -->
-    <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <span class="eyebrow"><span class="eyebrow__dot"></span>Screen-free modular wearable</span>
-          <h1 class="hero__title">
-            Data na zápěstí.<br><span>Klid v hlavě.</span>
-          </h1>
-          <p class="hero__lede">
-            Minimalistický modulární náramek bez displeje a bez notifikací. Jedna tenká pletená šňůrka, na kterou nacvaknete jen ty senzory, které opravdu používáte — od měření tepu až po bezkontaktní NFC platby.
-          </p>
-
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#konfigurator">
-              <span>Poskládat svůj náramek</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4"/>
-              </svg>
-            </a>
-            <a class="btn btn--ghost" href="#film">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M4.5 3.2v9.6L12.5 8 4.5 3.2Z"/>
-              </svg>
-              <span>Přehrát produktový film</span>
-            </a>
+        <div class="hero__content">
+          <div class="hero__text">
+            <div class="eyebrow">
+              <span class="eyebrow__dot"></span>
+              Modulární náramek bez displeje
+            </div>
+            <h1 class="hero__title">
+              Data na zápěstí.<br>
+              <span>Klid v hlavě.</span>
+            </h1>
+            <p class="hero__lede">
+              Jedna tenká pletená šňůrka a vyměnitelné matné kapsle pro tep, NFC platby, sport i spánek. Žádná svítící obrazovka, žádné notifikace — jen čistý objekt, který si poskládáš podle sebe.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#konfigurator">Poskládat si náramek</a>
+              <a class="btn btn--ghost" href="#materialy">Prozkoumat detaily</a>
+            </div>
           </div>
 
-          <div class="hero__edition-tag">
-            <span>Edice na snímku: <strong>Midnight Navy &amp; Glacier</strong></span>
-            <span class="hero__swatches" aria-hidden="true">
-              <i style="background:#1c3252"></i>
-              <i style="background:#b9d4ea"></i>
-              <i style="background:#cfd5dc"></i>
-            </span>
-          </div>
+          <button class="hero__video-toggle" id="heroVideoToggle" type="button" aria-pressed="false">
+            <span id="heroVideoDot">●</span>
+            <span id="heroVideoTxt">Pozastavit smyčku</span>
+          </button>
         </div>
-
-        <figure class="hero__visual">
-          <div class="hero__img-frame">
-            <img src="img/hero-navy-clean.jpg" width="1920" height="1080" alt="SKAPLAR Midnight Navy — modulární chytrý náramek bez displeje na pletené šňůrce s moduly tepu, NFC a baterie" fetchpriority="high">
-          </div>
-        </figure>
       </div>
 
       <div class="hero__specs">
-        <div class="wrap hero__specs-grid">
-          <div class="spec-cell">
-            <div class="spec-cell__val">0</div>
-            <div class="spec-cell__lbl">Displejů, diod a rušivých notifikací</div>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-cell__val">7 modulů</div>
-            <div class="spec-cell__lbl">Nacvakávací drážka bez nářadí</div>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-cell__val">Ø 4,6 mm</div>
-            <div class="spec-cell__lbl">24pramenná elastická pletená šňůrka</div>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-cell__val">od 14 g</div>
-            <div class="spec-cell__lbl">Ultralehká 2modulová konfigurace</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         PRODUCT REVEAL FILM (1080P BLENDER CYCLES)
-         ======================================================================== -->
-    <section class="section" id="film" aria-labelledby="film-h">
-      <div class="wrap">
-        <div class="sec-head sec-head--center reveal">
-          <span class="eyebrow"><span class="eyebrow__dot"></span>Produktový film · 1080p</span>
-          <h2 class="sec-title" id="film-h">Každý detail bez kompromisů.</h2>
-          <p class="sec-lede">
-            Pět barevných edic, saténově broušený titan, sametový soft-touch a plynulý profil G2 kapslí na jediné pružné šňůrce.
-          </p>
-        </div>
-
-        <div class="cinema-card reveal" id="cinemaCard">
-          <video id="revealVideo" poster="img/hero-finale-poster.jpg" playsinline muted loop preload="metadata">
-            <source src="video/skaplar-reveal.mp4" type="video/mp4">
-          </video>
-
-          <button class="cinema-center-play" id="cinemaCenterPlay" type="button" aria-label="Přehrát produktový film">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5.14v13.72L19 12 8 5.14Z"/>
-            </svg>
-          </button>
-
-          <div class="cinema-controls">
-            <div class="cinema-top">
-              <span class="cinema-badge">SKAPLAR · 3D CGI REVEAL</span>
-              <span class="cinema-badge">1920 × 1080 · 24 FPS</span>
+        <div class="wrap">
+          <div class="hero__specs-grid">
+            <div class="spec-cell">
+              <div class="spec-cell__val">0 displejů</div>
+              <div class="spec-cell__lbl">Žádné světlo ani rušení na ruce</div>
             </div>
-
-            <div class="cinema-bottom">
-              <span class="cinema-caption">5 barevných edic &amp; Midnight Navy Hero</span>
-              <div class="cinema-btns">
-                <button class="cinema-btn" id="videoPlayBtn" type="button">Přehrát</button>
-                <button class="cinema-btn" id="videoMuteBtn" type="button">Zvuk: Vyp</button>
-              </div>
+            <div class="spec-cell">
+              <div class="spec-cell__val">7 modulů</div>
+              <div class="spec-cell__lbl">Od ultralehké po plnou sestavu</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-cell__val">Ø 4,6 mm</div>
+              <div class="spec-cell__lbl">24pramenná pletená elastická šňůrka</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-cell__val">od 14 g</div>
+              <div class="spec-cell__lbl">Hmotnost, o které na zápěstí nevíš</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         PHILOSOPHY — SCREEN-FREE ACCESSORY
-         ======================================================================== -->
-    <section class="section section--alt" id="filozofie" aria-labelledby="filozofie-h">
-      <div class="wrap story-grid">
-        <div class="reveal">
-          <span class="eyebrow"><span class="eyebrow__dot"></span>Filozofie</span>
-          <h2 class="sec-title" id="filozofie-h">Vypadá jako šperk.<br>Měří jako laboratoř.</h2>
-          <p class="sec-lede">
-            Chytré hodinky vám dnes pohlídají tep, regeneraci i platby — ale za cenu další svítící obrazovky, která vás vytrhává ze soustředění. SKAPLAR si nechává tichou inteligenci a vše rušivé odstraňuje.
-          </p>
+    <!-- ====================================================================
+         KONCEPT
+         ==================================================================== -->
+    <section class="section" id="koncept">
+      <div class="wrap">
+        <div class="story-grid">
+          <figure class="story-visual reveal">
+            <img src="img/edition-navy.jpg" alt="SKAPLAR Midnight Navy — pletená šňůrka se 3 moduly a hlavní kapslí" loading="lazy" width="1440" height="960">
+            <figcaption>
+              <span>SKAPLAR · Midnight Navy</span>
+              <span>G2 kapsle · 13,2 × 12,6 × 7,4 mm</span>
+            </figcaption>
+          </figure>
 
-          <div class="pillars">
-            <article class="pillar">
-              <div class="pillar__num">01 / BEZ DISPLEJE</div>
-              <h3>Žádné obrazovky. Žádné notifikace.</h3>
-              <p>Náramek nesvítí ve tmě, nezobrazuje zprávy a nenutí vás kontrolovat zápěstí každých pět minut. Všechna data čekají přehledně v telefonu, až na ně budete mít čas.</p>
-            </article>
+          <div class="reveal">
+            <div class="eyebrow">
+              <span class="eyebrow__dot"></span>
+              Koncept
+            </div>
+            <h2 class="sec-title">Technologie, která vypadá jako tichý doplněk.</h2>
+            <p class="sec-lede">
+              SKAPLAR vrací zápěstí klid. Místo jednoho velkého displeje rozděluje funkce do drobných kapslí na jedné tenké šňůrce — ráno nosíš jen jádro a NFC, na běh přidáš tep a sport.
+            </p>
 
-            <article class="pillar">
-              <div class="pillar__num">02 / MODULARITA</div>
-              <h3>Od dvou modulů po plnou výbavu.</h3>
-              <p>Chcete na druhou ruku ke klasickým hodinkám jen ultralehké NFC a tep? Nebo plnou šestici senzorů na sport a regeneraci? Moduly prostě nacvaknete na šňůrku podle dne.</p>
-            </article>
+            <div class="pillars">
+              <article class="pillar">
+                <div class="pillar__num">01 / SCREEN-FREE</div>
+                <h3>Žádný displej, žádné notifikace</h3>
+                <p>Žádné rozsvěcení ve tmě, žádné praskající sklíčko ani solární panely. Všechny naměřené trendy uvidíš v aplikaci, až když sám chceš.</p>
+              </article>
 
-            <article class="pillar">
-              <div class="pillar__num">03 / ERGONOMIE</div>
-              <h3>Naprosto čistá vnitřní strana.</h3>
-              <p>Směrem k zápěstí nenajdete žádné ostré hrany, text ani ikony. Jen přesně frézovanou nacvakávací drážku na šňůrku a zapuštěný optický PPG senzor.</p>
-            </article>
+              <article class="pillar">
+                <div class="pillar__num">02 / MODULARITA</div>
+                <h3>Sestava přesně pro tvůj den</h3>
+                <p>Vyber si ultralehkou verzi s jediným modulem nebo plnou senzorovou sestavu. Každý modul přidává jen přesně tu funkci, kterou využiješ.</p>
+              </article>
+
+              <article class="pillar">
+                <div class="pillar__num">03 / ERGONOMIE</div>
+                <h3>Čistá vnitřní strana směrem k zápěstí</h3>
+                <p>Zvenčí pouze jemně vyražená ikona a decentní logo SKAPLAR. Zevnitř hladký anatomický povrch bez nápisů se zapuštěnou optikou u biometrie.</p>
+              </article>
+            </div>
           </div>
-        </div>
-
-        <div class="story-photos reveal">
-          <figure class="photo-card">
-            <img src="img/edition-navy.jpg" width="1024" height="576" alt="SKAPLAR Midnight Navy na tmavé břidlici — 3 moduly na jedné pletené šňůrce" loading="lazy">
-            <figcaption class="photo-card__cap">
-              <span>MIDNIGHT NAVY · 3 MODULY</span>
-              <span>SOFT-TOUCH + TITAN</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <img src="img/edition-stealth-minimal.jpg" width="1024" height="576" alt="Ultralehký SKAPLAR Stealth Black se dvěma moduly a čistým spodním optickým senzorem" loading="lazy">
-            <figcaption class="photo-card__cap">
-              <span>ULTRALEHKÁ SESTAVA · 2 MODULY</span>
-              <span>ZAPUŠTĚNÝ PPG SENZOR</span>
-            </figcaption>
-          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         CRAFT & MATERIALS — MACRO BENTO + INTERACTIVE FLIP ANATOMY
-         ======================================================================== -->
-    <section class="section" id="konstrukce" aria-labelledby="konstrukce-h">
+    <!-- ====================================================================
+         MATERIÁLY & MAKRO DETAIL (100% REÁLNÉ 3D RENDERY)
+         ==================================================================== -->
+    <section class="section section--alt" id="materialy">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="eyebrow"><span class="eyebrow__dot"></span>Konstrukce &amp; materiály</span>
-          <h2 class="sec-title" id="konstrukce-h">Hmatatelná preciznost v každém milimetru.</h2>
+        <header class="sec-head reveal">
+          <div class="eyebrow">
+            <span class="eyebrow__dot"></span>
+            Materiály &amp; řemeslo
+          </div>
+          <h2 class="sec-title">Povrchy navržené pro dotek, ne pro odlesky.</h2>
           <p class="sec-lede">
-            Nízkoprofilové kapsle s geometrií G2, jemně vyražené (debossed) ikony bez potisku a jediná hustě pletená elastická šňůrka.
+            Ploché G2 kapsle se sametovým soft-touch povrchem, saténově broušený titan a 24pramenný mikro-výplet v jednotné barevnosti bez rušivých spár.
           </p>
-        </div>
+        </header>
 
         <div class="bento">
-          <!-- Macro 1: Brushed Titanium NFC -->
           <article class="bento-card bento-card--7 reveal">
             <div class="bento-media">
-              <img src="img/macro-nfc.jpg" width="1920" height="1080" alt="Makro detail NFC modulu z podélně broušeného titanu s raženými vlnami" loading="lazy">
+              <img src="img/macro-nfc.jpg" alt="Detail broušeného titanového NFC modulu SKAPLAR" loading="lazy" width="1920" height="1080">
             </div>
             <div class="bento-body">
-              <span class="bento-tag">Saténový broušený titan · NFC</span>
-              <h3 class="bento-title">Bezkontaktní platby jedním přiložením</h3>
-              <p class="bento-desc">Kovový modul z podélně kartáčovaného titanu nese hluboce vyražený symbol vln. Zaplatíte u terminálu, odemknete chytrý zámek nebo nasdílíte vizitku bez vytahování telefonu.</p>
+              <span class="bento-tag">Saténový titan · Bezkontaktní NFC</span>
+              <h3 class="bento-title">Broušený kov s vyraženým symbolem</h3>
+              <p class="bento-desc">Podélný jemný brus tlumí ostré odlesky. Pasivní NFC modul funguje pro platby, dveřní čipy i sdílení kontaktu bez nutnosti nabíjení.</p>
             </div>
           </article>
 
-          <!-- Macro 2: Soft-Touch SKAPLAR Clasp -->
           <article class="bento-card bento-card--5 reveal">
             <div class="bento-media">
-              <img src="img/macro-clasp.jpg" width="1920" height="1080" alt="Makro pohled na zahnutou hlavní kapsli s vyraženým logem SKAPLAR" loading="lazy">
+              <img src="img/macro-clasp.jpg" alt="Detail hlavní kapsle SKAPLAR a hustého pletení šňůrky" loading="lazy" width="1920" height="1080">
             </div>
             <div class="bento-body">
-              <span class="bento-tag">Hlavní kapsle · Soft-touch mat</span>
-              <h3 class="bento-title">Sametový povrch bez odlesků</h3>
-              <p class="bento-desc">Delší anatomicky zahnutá kapsle ukrývá řídicí jádro a základní baterii. Logo SKAPLAR je jemně vyraženo přímo do těla bez barevného tisku.</p>
-            </div>
-          </article>
-
-          <!-- Macro 3: Rear Magnetic Barrel Clasp -->
-          <article class="bento-card bento-card--5 reveal">
-            <div class="bento-media">
-              <img src="img/macro-magnetic.jpg" width="1920" height="1080" alt="Detail zadní magnetické titanové spony s vlasovou dělicí spárou" loading="lazy">
-            </div>
-            <div class="bento-body">
-              <span class="bento-tag">Zadní zapínání</span>
-              <h3 class="bento-title">Magnetická titanová spona</h3>
-              <p class="bento-desc">Štíhlý váleček v líci šňůrky s vlasovou spárou uprostřed. Zapnete i rozepnete jednou rukou, přitom drží spolehlivě při běhu i plavání.</p>
-            </div>
-          </article>
-
-          <!-- Macro 4: Snap-On Braided Cord -->
-          <article class="bento-card bento-card--7 reveal">
-            <div class="bento-media">
-              <img src="img/macro-snap.jpg" width="1920" height="1080" alt="Detail nacvakávání modulů na jednu 24pramennou mikropletenou šňůrku" loading="lazy">
-            </div>
-            <div class="bento-body">
-              <span class="bento-tag">24pramenný mikro-paracord · Ø 4,6 mm</span>
-              <h3 class="bento-title">Nacvaknout. Přesunout. Vyměnit.</h3>
-              <p class="bento-desc">Jediná tenká, vysoce odolná elastická šňůrka v barvě edice. Moduly na ni nacvaknete přímo za rovnou spodní drážku — žádné šroubky, žádné speciální nástroje.</p>
-            </div>
-          </article>
-
-          <!-- Interactive Anatomy Flip Card (Outer vs Underside Snap-on Groove + PPG) -->
-          <article class="bento-card bento-card--12 anatomy-card reveal">
-            <div class="anatomy-stage">
-              <div class="anatomy-tabs" role="tablist" aria-label="Pohled na modul">
-                <button class="anatomy-tab is-active" data-anatomy="underside" type="button" role="tab" aria-selected="true">Vnitřní strana (k zápěstí)</button>
-                <button class="anatomy-tab" data-anatomy="outer" type="button" role="tab" aria-selected="false">Vnější strana (pohledová)</button>
-              </div>
-
-              <div class="anatomy-svg-wrap" id="anatomySvgWrap" aria-live="polite">
-                <!-- Populated & toggled cleanly by js/main.js -->
-              </div>
-
-              <div class="anatomy-note" id="anatomyNote">
-                SPODNÍ POHLED · ČISTÝ POVRCH BEZ NÁPISŮ · NACVAKÁVACÍ DRÁŽKA + ZAPUŠTĚNÝ OPTICKÝ PPG SENZOR
-              </div>
-            </div>
-
-            <div class="anatomy-info">
-              <span class="bento-tag">Architektura modulu · G2 Squircle</span>
-              <h3 class="bento-title" id="anatomyTitle">Navržený pro 24/7 pohodlí na kůži</h3>
-              <p class="bento-desc" id="anatomyDesc">
-                Vnitřní strana každého modulu je zcela čistá — bez certifikačních textů, bez log a bez vystouplých švů. Středem vede přesná nacvakávací drážka (snap-on groove), která modul pevně fixuje na pletenou šňůrku. Biometrické moduly mají v těle hladce zapuštěný optický PPG senzor a miniaturní nabíjecí piny.
-              </p>
-
-              <dl class="anatomy-specs">
-                <div class="anatomy-spec">
-                  <dt>Rozměry modulu</dt>
-                  <dd>13,2 × 12,6 × 7,4 mm</dd>
-                </div>
-                <div class="anatomy-spec">
-                  <dt>Průměr šňůrky</dt>
-                  <dd>4,6 mm (24 pramenů)</dd>
-                </div>
-                <div class="anatomy-spec">
-                  <dt>Povrch vnější</dt>
-                  <dd>Soft-touch / broušený titan</dd>
-                </div>
-                <div class="anatomy-spec">
-                  <dt>Voděodolnost</dt>
-                  <dd>5 ATM (plavání &amp; sprcha)</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-
-          <!-- Macro 5: Heart/HRV & Battery -->
-          <article class="bento-card bento-card--6 reveal">
-            <div class="bento-media">
-              <img src="img/macro-heart.jpg" width="960" height="540" alt="Makro biometrického modulu v ledově modrém matu s vyraženým srdcem a pulsem" loading="lazy">
-            </div>
-            <div class="bento-body">
-              <span class="bento-tag">Biometrie · Glacier Ice-Blue</span>
-              <h3 class="bento-title">Kontinuální tep a variabilita HRV</h3>
-              <p class="bento-desc">Optický senzor na spodní straně modulu tiše měří klidový tep, zatížení i noční HRV pro přesný přehled o vaší regeneraci.</p>
+              <span class="bento-tag">Hlavní kapsle · Jádro systému</span>
+              <h3 class="bento-title">Logo SKAPLAR v hloubkové ražbě</h3>
+              <p class="bento-desc">Prodloužená zahnutá kapsle kopíruje linii zápěstí a ukrývá hlavní elektroniku s Bluetooth synchronizací.</p>
             </div>
           </article>
 
           <article class="bento-card bento-card--6 reveal">
             <div class="bento-media">
-              <img src="img/macro-battery.jpg" width="960" height="540" alt="Makro bateriového modulu v tmavě modrém matu nad pletenou šňůrkou" loading="lazy">
+              <img src="img/macro-heart.jpg" alt="Makro detail biometrického modulu Glacier Ice-Blue se srdcem" loading="lazy" width="1600" height="900">
             </div>
             <div class="bento-body">
-              <span class="bento-tag">Energie · Deep Midnight Navy</span>
-              <h3 class="bento-title">Týdny provozu bez nabíječky</h3>
-              <p class="bento-desc">Bez energeticky náročného displeje vydrží základ až 7 dní. Přidáním bateriového modulu snadno prodloužíte výdrž až na 21 dní.</p>
+              <span class="bento-tag">Soft-Touch Matte · Biometrie</span>
+              <h3 class="bento-title">Sametový mat &amp; optika pro tep a HRV</h3>
+              <p class="bento-desc">Matný povrch odolný proti otiskům se ztmavenou ražbou ikony. Spodní strana nese zapuštěný PPG senzor bez výstupků.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--6 reveal">
+            <div class="bento-media">
+              <img src="img/macro-magnetic.jpg" alt="Detail zadní magnetické spony z broušeného titanu" loading="lazy" width="1920" height="1080">
+            </div>
+            <div class="bento-body">
+              <span class="bento-tag">Zadní spona · Jedna ruka</span>
+              <h3 class="bento-title">Štíhlý magnetický váleček v linii šňůrky</h3>
+              <p class="bento-desc">Vlasová dělicí spára v broušeném titanu navazuje plynule na průměr šňůrky — nezachytává za rukáv ani při spaní.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--5 reveal">
+            <div class="bento-media">
+              <img src="img/macro-snap.jpg" alt="Detail usazení modulů na pletené šňůrce SKAPLAR" loading="lazy" width="1920" height="1080">
+            </div>
+            <div class="bento-body">
+              <span class="bento-tag">24pramenný mikro-výplet</span>
+              <h3 class="bento-title">Pevné usazení bez protáčení</h3>
+              <p class="bento-desc">Hustě pletená elastická šňůrka drží zvolené moduly přesně na svém místě a přirozeně dýchá při sportu i ve vodě.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--7 reveal">
+            <div class="bento-media">
+              <img src="img/macro-battery.jpg" alt="Makro detail bateriového modulu Deep Midnight Navy" loading="lazy" width="1600" height="900">
+            </div>
+            <div class="bento-body">
+              <span class="bento-tag">Rozšířená výdrž · Bateriový modul</span>
+              <h3 class="bento-title">Extra dny provozu bez nabíječky</h3>
+              <p class="bento-desc">Vyrazíš na týden mimo zásuvku? Přidej přídavný bateriový modul v odstínu edice a posuň výdrž celého náramku na dvojnásobek.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         ALL 7 MODULES OVERVIEW
-         ======================================================================== -->
-    <section class="section section--alt" id="moduly" aria-labelledby="moduly-h">
+    <!-- ====================================================================
+         7 MODULŮ
+         ==================================================================== -->
+    <section class="section" id="moduly">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="eyebrow"><span class="eyebrow__dot"></span>7 typů modulů</span>
-          <h2 class="sec-title" id="moduly-h">Jen senzory, které dávají smysl.</h2>
+        <header class="sec-head reveal">
+          <div class="eyebrow">
+            <span class="eyebrow__dot"></span>
+            Katalog modulů
+          </div>
+          <h2 class="sec-title">Sedm specializovaných kapslí.</h2>
           <p class="sec-lede">
-            Každý modul nese na vnější straně jedinou vyraženou minimalistickou ikonu. Kliknutím jej můžete ihned nacvaknout do své sestavy níže.
+            Každý modul má jednu jasnou roli a vlastní vyražený symbol. Kliknutím modul rovnou přidáš nebo odebereš ve své sestavě níže.
           </p>
-        </div>
+        </header>
 
-        <div class="modules-grid reveal" id="modulesCatalog">
-          <!-- Populated dynamically by js/main.js -->
-        </div>
+        <div class="modules-grid" id="modulesGrid"></div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         INTERACTIVE CONFIGURATOR ("POSKLÁDEJ SI SVŮJ NÁRAMEK")
-         ======================================================================== -->
-    <section class="section" id="konfigurator" aria-labelledby="konfigurator-h">
+    <!-- ====================================================================
+         INTERAKTIVNÍ KONFIGURÁTOR (REÁLNÉ 3D RENDERY + LIŠTA MODULŮ, BEZ CEN)
+         ==================================================================== -->
+    <section class="section section--alt" id="konfigurator">
       <div class="wrap">
-        <div class="sec-head sec-head--center reveal">
-          <span class="eyebrow"><span class="eyebrow__dot"></span>Interaktivní konfigurátor</span>
-          <h2 class="sec-title" id="konfigurator-h">Poskládej si svůj SKAPLAR.</h2>
+        <header class="sec-head reveal">
+          <div class="eyebrow">
+            <span class="eyebrow__dot"></span>
+            Konfigurátor
+          </div>
+          <h2 class="sec-title">Poskládej si svůj SKAPLAR.</h2>
           <p class="sec-lede">
-            Zvolte barevnou edici a nacvakněte na šňůrku 2 až 6 modulů. Okamžitě uvidíte hmotnost, odhadovanou výdrž a výslednou podobu náramku.
+            Vyber barevnou edici a naklikej přesně ty moduly, které dávají smysl pro tvůj den. U edice Midnight Navy uvidíš živou změnu počtu kapslí přímo na 3D studiovém renderu.
           </p>
-        </div>
+        </header>
 
         <div class="config-shell reveal">
           <div class="config-top-bar">
-            <div class="preset-list" id="presetList" role="group" aria-label="Rychlé sestavy">
-              <!-- Populated by js/main.js -->
-            </div>
-
-            <div class="stage-mode-switch" role="tablist" aria-label="Režim zobrazení náramku">
-              <button class="stage-mode-btn is-active" data-stage-mode="builder" type="button">Moje sestava</button>
-              <button class="stage-mode-btn" data-stage-mode="photo" type="button">Fotka edice</button>
+            <span class="eyebrow">Rychlé předvolby</span>
+            <div class="preset-list" id="presetList" role="group" aria-label="Předvolby sestavy">
+              <button class="preset-btn" type="button" data-preset="ultralight">Ultralehká (1 modul)</button>
+              <button class="preset-btn" type="button" data-preset="minimal">Minimal (2 moduly)</button>
+              <button class="preset-btn is-active" type="button" data-preset="hero">Hero sestava (3)</button>
+              <button class="preset-btn" type="button" data-preset="sport">Sport (4)</button>
+              <button class="preset-btn" type="button" data-preset="full">Plná sestava (6)</button>
             </div>
           </div>
 
           <div class="config-grid">
-            <!-- Visual Stage -->
-            <div class="config-stage" id="configStage">
-              <div class="stage-canvas-wrap">
-                <svg class="stage-svg" id="braceletSvg" viewBox="0 0 420 420" role="img" aria-label="Interaktivní vizualizace vaší sestavy náramku SKAPLAR"></svg>
-                <div class="stage-photo-view">
-                  <img id="stageEditionPhoto" src="img/edition-navy.jpg" alt="Fotografie vybrané barevné edice SKAPLAR">
-                </div>
+            <!-- Levá strana: Studiový 3D náhled + hmatová lišta modulů na šňůrce -->
+            <div class="config-stage">
+              <div class="stage-render-box" id="stageRenderBox">
+                <img
+                  id="stageRenderImg"
+                  src="img/edition-navy.jpg"
+                  alt="3D náhled nakonfigurovaného náramku SKAPLAR"
+                  width="1440"
+                  height="960"
+                >
+                <span class="stage-edition-chip" id="stageChip">Midnight Navy · 3 moduly + jádro</span>
               </div>
 
-              <div class="stage-telemetry" aria-live="polite">
+              <div class="cord-dock">
+                <div class="cord-dock__label">
+                  <span>Osazení na šňůrce</span>
+                  <span id="dockHint">Kliknutím na modul ho odebereš</span>
+                </div>
+                <div class="cord-rail" id="cordRail" role="list"></div>
+              </div>
+
+              <div class="stage-telemetry">
                 <div class="tele-box">
                   <div class="tele-box__k">Modulů</div>
-                  <div class="tele-box__v" id="teleCount">3 + jádro</div>
+                  <div class="tele-box__v" id="statCount">4 ks</div>
                 </div>
                 <div class="tele-box">
                   <div class="tele-box__k">Hmotnost</div>
-                  <div class="tele-box__v" id="teleWeight">17 g</div>
+                  <div class="tele-box__v" id="statWeight">~17 g</div>
                 </div>
                 <div class="tele-box">
                   <div class="tele-box__k">Výdrž</div>
-                  <div class="tele-box__v" id="teleBattery">21 dní</div>
-                </div>
-                <div class="tele-box">
-                  <div class="tele-box__k">Šňůrka</div>
-                  <div class="tele-box__v">Ø 4,6 mm</div>
+                  <div class="tele-box__v" id="statBattery">14 dní</div>
                 </div>
               </div>
             </div>
 
-            <!-- Controls Panel -->
+            <!-- Pravá strana: Výběr edice + přepínače modulů (BEZ CEN) -->
             <div class="config-controls">
               <div>
                 <div class="ctrl-label">
                   <h3>1. Barevná edice</h3>
-                  <span id="selectedEditionName">Deep Navy &amp; Cobalt</span>
+                  <span id="ctrlEditionName">Midnight Navy</span>
                 </div>
-                <div class="edition-swatches" id="editionSwatches">
-                  <!-- Populated by js/main.js -->
-                </div>
+                <div class="edition-swatches" id="editionSwatches" role="radiogroup" aria-label="Barevná edice"></div>
               </div>
 
               <div>
                 <div class="ctrl-label">
-                  <h3>2. Moduly na šňůrce</h3>
-                  <span id="modulesCounterLabel">Vybráno 3 z 6</span>
+                  <h3>2. Volitelné moduly</h3>
+                  <span id="ctrlModCount">3 / 6 aktivních</span>
                 </div>
-                <div class="mod-toggles" id="moduleToggles">
-                  <!-- Populated by js/main.js -->
-                </div>
+                <div class="mod-toggles" id="modToggles"></div>
               </div>
 
               <div class="config-summary-bar">
-                <div>
-                  <div class="config-price__lbl">Orientační cena sestavy</div>
-                  <div class="config-price__val" id="configPrice">4 490 Kč</div>
-                </div>
-                <a class="btn btn--primary" href="#waitlist" id="reserveConfigBtn">
-                  Rezervovat tuto sestavu &rarr;
-                </a>
+                <p class="config-summary-note" id="configSummaryNote">
+                  Tvoje sestava se automaticky přenese do waitlistu níže.
+                </p>
+                <a class="btn btn--primary" href="#waitlist">Uložit na waitlist →</a>
               </div>
             </div>
           </div>
@@ -477,70 +399,53 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         EDITIONS & REAL PHOTOGRAPHY GALLERY
-         ======================================================================== -->
-    <section class="section section--alt" id="edice" aria-labelledby="edice-h">
+    <!-- ====================================================================
+         BAREVNÉ EDICE (5 UNIFORMNÍCH 3D STUDIÍ VE STEJNÉM ÚHLU A SVĚTLE)
+         ==================================================================== -->
+    <section class="section" id="edice">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <span class="eyebrow"><span class="eyebrow__dot"></span>Barevné edice</span>
-          <h2 class="sec-title" id="edice-h">Čtyři charakteristické palety.</h2>
-          <p class="sec-lede">
-            Barevně sladěné 24pramenné šňůrky, matné eloxované povrchy a kovové akcenty. Každý modul můžete kdykoliv volně kombinovat napříč edicemi.
-          </p>
-        </div>
-
-        <!-- Wide Lineup Switcher (5-Color CGI vs 4-Edition Slate) -->
-        <div class="lineup-banner reveal">
-          <div class="lineup-banner__head" role="tablist" aria-label="Pohled na edice">
-            <button class="lineup-tab is-active" data-lineup="cgi" type="button">3D Studio Lineup</button>
-            <button class="lineup-tab" data-lineup="slate" type="button">Na tmavé břidlici</button>
+        <header class="sec-head sec-head--center reveal">
+          <div class="eyebrow">
+            <span class="eyebrow__dot"></span>
+            Barevné edice
           </div>
-          <img id="lineupImg" src="img/lineup-5-cgi.jpg" width="1920" height="1080" alt="Přehled barevných edic náramku SKAPLAR" loading="lazy">
+          <h2 class="sec-title">Pět edic. Jedna přesná geometrie.</h2>
+          <p class="sec-lede">
+            Všechny edice sdílí stejnou 4,6mm pletenou šňůrku, ploché G2 moduly i štíhlou zadní sponu — liší se jen barevnou paletou a kovovou povrchovou úpravou.
+          </p>
+        </header>
+
+        <div class="lineup-banner reveal">
+          <img src="img/lineup-5-cgi.jpg" alt="Všech pět barevných edic náramku SKAPLAR vedle sebe" loading="lazy" width="1920" height="1080">
         </div>
 
-        <div class="editions-grid reveal" id="editionsGrid">
-          <!-- Populated by js/main.js -->
-        </div>
-
-        <!-- Minimal vs Full Real Photography Strip -->
-        <div class="gallery-strip reveal">
-          <figure class="gallery-tile">
-            <img src="img/edition-white-ultralight.jpg" width="1024" height="576" alt="Ultralehká 2modulová verze Minimal White" loading="lazy">
-            <figcaption><strong>Ultralehká (2 moduly)</strong><span>14 g · Minimal White</span></figcaption>
-          </figure>
-          <figure class="gallery-tile">
-            <img src="img/edition-navy-cobalt.jpg" width="1024" height="576" alt="Deep Navy & Cobalt s měděným bateriovým modulem" loading="lazy">
-            <figcaption><strong>Deep Navy &amp; Cobalt</strong><span>Kapsle + 3 moduly</span></figcaption>
-          </figure>
-          <figure class="gallery-tile">
-            <img src="img/bokeh-terracotta.jpg" width="1920" height="1080" alt="Detailní studiový pohled na edici Terracotta & Desert Clay" loading="lazy">
-            <figcaption><strong>Terracotta &amp; Clay</strong><span>Detail textury šňůrky</span></figcaption>
-          </figure>
-        </div>
+        <div class="editions-grid" id="editionsGrid"></div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         WAITLIST / PRE-ORDER
-         ======================================================================== -->
-    <section class="section" id="waitlist" aria-labelledby="waitlist-h">
+    <!-- ====================================================================
+         WAITLIST (BEZ CEN)
+         ==================================================================== -->
+    <section class="section section--alt" id="waitlist">
       <div class="wrap">
         <div class="waitlist-box reveal">
           <div>
-            <span class="eyebrow"><span class="eyebrow__dot"></span>První výrobní série · 2026</span>
-            <h2 class="sec-title" id="waitlist-h" style="margin-bottom:0.85rem;">Zapište se na waitlist.</h2>
+            <div class="eyebrow">
+              <span class="eyebrow__dot"></span>
+              První série · Waitlist
+            </div>
+            <h2 class="sec-title">Buď u první výrobní várky.</h2>
             <p class="sec-lede">
-              Chystáme limitovanou první sérii SKAPLAR. Členové waitlistu získají přednostní přístup ke spuštění předobjednávek, 20% slevu na startovací sadu a možnost hlasovat o dalším modulu.
+              Nech nám e-mail a preferovanou konfiguraci. Jakmile dokončíme finální mechaniku uchycení a otevřeme první sérii, ozveme se ti mezi prvními. Bez závazků.
             </p>
 
             <div class="waitlist-summary">
               <div class="waitlist-summary__head">
-                <span>Vaše vybraná sestava</span>
+                <span>Vybraná sestava</span>
                 <a href="#konfigurator">Upravit</a>
               </div>
-              <div class="waitlist-summary__main" id="wlEdition">Deep Navy &amp; Cobalt · 4 490 Kč</div>
-              <div class="waitlist-summary__mods" id="wlModules">Hlavní kapsle SKAPLAR + Biometrie (Tep &amp; HRV) + NFC + Bateriový modul</div>
+              <div class="waitlist-summary__main" id="wlEdition">Midnight Navy · 4 kapsle</div>
+              <div class="waitlist-summary__mods" id="wlMods">Jádro SKAPLAR · Tep &amp; HRV · NFC · Baterie</div>
             </div>
           </div>
 
@@ -548,55 +453,51 @@
             <form class="waitlist-form" id="waitlistForm" novalidate>
               <div class="field">
                 <label for="wlEmail">E-mailová adresa</label>
-                <input id="wlEmail" name="email" type="email" required placeholder="vas@email.cz" autocomplete="email">
+                <input id="wlEmail" name="email" type="email" placeholder="jmeno@domena.cz" autocomplete="email" required>
               </div>
 
               <div class="field">
-                <label>Obvod zápěstí (velikost šňůrky)</label>
-                <div class="wrist-sizes" id="wristSizes">
-                  <button class="size-opt" data-size="S (140–160 mm)" type="button"><strong>S</strong><span>140–160 mm</span></button>
-                  <button class="size-opt is-active" data-size="M (160–180 mm)" type="button"><strong>M</strong><span>160–180 mm</span></button>
-                  <button class="size-opt" data-size="L (180–205 mm)" type="button"><strong>L</strong><span>180–205 mm</span></button>
+                <label>Obvod zápěstí</label>
+                <div class="wrist-sizes" id="wristSizes" role="radiogroup" aria-label="Velikost zápěstí">
+                  <button class="size-opt" type="button" data-size="S"><strong>S</strong><span>14–16 cm</span></button>
+                  <button class="size-opt is-active" type="button" data-size="M"><strong>M</strong><span>16–18,5 cm</span></button>
+                  <button class="size-opt" type="button" data-size="L"><strong>L</strong><span>18,5–21 cm</span></button>
                 </div>
               </div>
 
               <div class="field">
-                <label for="wlWish">Jaký další modul byste v budoucnu uvítali? (volitelné)</label>
-                <input id="wlWish" name="wish" type="text" placeholder="Např. tiché vibrace, GPS, UV senzor…">
+                <label for="wlNote">Který modul tě láká nejvíc? (volitelné)</label>
+                <input id="wlNote" name="note" type="text" placeholder="Např. NFC platby bez mobilu, spánek bez hodinek…">
               </div>
 
-              <button class="btn btn--primary" type="submit" style="width:100%;margin-top:0.35rem;">
-                Zapsat se na waitlist a zamknout 20% slevu
-              </button>
-              <p style="font-size:0.75rem;color:var(--ink-3);text-align:center;">
-                Žádný spam. Pouze zpráva při spuštění předobjednávek první série.
-              </p>
+              <button class="btn btn--primary" type="submit" style="width:100%;">Zapsat se na waitlist</button>
             </form>
 
-            <div class="waitlist-done" id="waitlistDone" aria-live="polite">
-              <div class="waitlist-done__code" id="wlCode">REZERVACE · SKP-2026-0000</div>
-              <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:0.45rem;">Jste na waitlistu.</h3>
-              <p style="font-size:0.9rem;color:var(--ink-2);margin-bottom:1rem;" id="wlDoneSummary"></p>
-              <button class="btn btn--ghost btn--sm" id="wlResetBtn" type="button">Upravit registraci</button>
+            <div class="waitlist-done" id="waitlistDone" role="status" aria-live="polite">
+              <div class="waitlist-done__code" id="wlCode">REZERVACE #SKP-0000</div>
+              <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:0.4rem;">Jsi na seznamu první série.</h3>
+              <p style="font-size:0.88rem;color:var(--ink-2);margin-bottom:1.1rem;" id="wlDoneText"></p>
+              <button class="btn btn--ghost btn--sm" type="button" id="wlEditBtn">Upravit zápis</button>
             </div>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
+  <!-- ======================================================================
+       PATIČKA
+       ====================================================================== -->
   <footer class="foot">
     <div class="wrap foot__in">
-      <div style="display:flex;align-items:center;gap:0.8rem;">
-        <span class="brand__word" style="font-size:0.84rem;color:var(--ink);">SKAPLAR</span>
-        <span>· Modulární chytrý náramek bez displeje · 2026</span>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <span class="brand__word" style="font-size:0.86rem;color:var(--ink);">SKAPLAR</span>
+        <span>· skaplar.com · Modulární chytrý náramek bez displeje</span>
       </div>
 
       <div class="foot__links">
-        <a href="#filozofie">Filozofie</a>
-        <a href="#konstrukce">Konstrukce</a>
+        <a href="#koncept">Koncept</a>
+        <a href="#materialy">Materiály</a>
         <a href="#moduly">Moduly</a>
         <a href="#konfigurator">Konfigurátor</a>
         <a href="#edice">Edice</a>
@@ -606,5 +507,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

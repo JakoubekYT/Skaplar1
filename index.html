@@ -3,908 +3,583 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skaplar ShitBook × Michal Mazgal Edition — Hypergamie &amp; Šamotové MacBooky (2026)</title>
-  <meta name="description" content="Oficiální e-shop a manifest hypergamie MacBooků s požehnáním Michala Mazgala z Liberce. Šamotová drť, Trombeho stěna, SMV kalkulačka a nulový swap.">
-  <meta name="theme-color" content="#000000">
+  <title>SKAPLAR — Modulární chytrý náramek bez displeje</title>
+  <meta name="description" content="SKAPLAR je minimalistický modulární chytrý náramek bez displeje a bez notifikací. Jedna pletená elastická šňůrka, nacvakávací moduly v matném soft-touch a broušeném titanu.">
+  <meta name="theme-color" content="#040609">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      const t = localStorage.getItem('skaplar-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 
-  <link rel="stylesheet" href="css/shitbook.css">
-  <script src="js/shitbook.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
-  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
-  <!-- Top Notice Ribbon -->
-  <div class="top-notice-bar">
-    <span class="notice-pill">LIBEREC × CUPERTINO</span>
-    <span>Nově s architekturou <strong>Samonabíjecí Teplárny Michala Mazgala</strong> (šamotová drť + cihly z bouračky).</span>
-    <span>·</span>
-    <a href="original.html">Archiv původního náramku Skaplar &rarr;</a>
-  </div>
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="#" aria-label="SKAPLAR domů">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2.2"/>
+          <path d="M8.6 8.6 A10.5 10.5 0 0 1 23.4 8.6" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+          <circle cx="8.6" cy="23.4" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand__word">SKAPLAR</span>
+      </a>
 
-  <!-- Apple-Style Sticky Navbar -->
-  <header class="site-nav">
-    <div class="container nav-inner">
-      <div class="brand-group" id="secretLogoTrigger" role="button" tabindex="0" aria-label="Skaplar ShitBook Domů">
-        <div class="brand-logo-wrap">
-          <img src="img/mazgal.jpg" alt="Michal Mazgal" style="width:100%;height:100%;object-fit:cover;border-radius:6px;">
-        </div>
-        <div class="brand-title">SKAPLAR <span>SHITBOOK</span></div>
-      </div>
-
-      <nav class="nav-links" aria-label="Hlavní navigace">
-        <a class="nav-link active" href="#bento">Přehled</a>
-        <a class="nav-link" href="#diagram">Diagram</a>
-        <a class="nav-link" href="#aura">Mazgal &amp; FYP 2026</a>
-        <a class="nav-link" href="#kalkulacka">SMV Test</a>
-        <a class="nav-link" href="#modely">Obchod</a>
-        <a class="nav-link" href="#tier-list">Tier List</a>
-        <a class="nav-link" href="#recenze">Recenze</a>
+      <nav class="nav__links" id="navLinks" aria-label="Hlavní navigace">
+        <a href="#filozofie">Filozofie</a>
+        <a href="#konstrukce">Konstrukce</a>
+        <a href="#moduly">Moduly</a>
+        <a href="#konfigurator">Poskládat</a>
+        <a href="#edice">Edice</a>
+        <a href="#film">Film</a>
       </nav>
 
-      <div class="nav-actions">
-        <button class="icon-btn" id="soundToggleBtn" type="button" aria-label="Přepnout zvukové efekty" title="Zvukové efekty">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout světlý a tmavý režim" title="Světlý / tmavý režim">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"/>
           </svg>
         </button>
 
-        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Přepnout barevný režim" title="Space Black / Silver">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+        <a class="nav__cta" href="#waitlist">Předobjednat</a>
 
-        <button class="cart-toggle-btn" id="cartToggleBtn" type="button" aria-label="Otevřít nákupní košík">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span>Košík</span>
-          <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
-        </button>
-
-        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Otevřít mobilní menu">
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+            <path d="M4 7h16M4 17h16"/>
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Apple Product Family Chapternav -->
-  <nav class="chapternav" aria-label="Produktová řada ShitBook">
-    <div class="chapternav-items">
-      <button class="chapternav-item" data-jump-filter="mazgal" type="button">
-        <div class="chapternav-icon">
-          <img src="img/mazgal.jpg" alt="Mazgal" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #ffd60a;">
-        </div>
-        <span class="chapternav-label" style="color:#ffd60a;font-weight:700;">Mazgal Šamot</span>
-        <span class="chapternav-new">GOD TIER</span>
-      </button>
-
-      <button class="chapternav-item" data-jump-filter="pro" type="button">
-        <div class="chapternav-icon">
-          <svg width="36" height="24" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="4" y="2" width="28" height="17" rx="2"/><path d="M1 21h34"/>
-          </svg>
-        </div>
-        <span class="chapternav-label">ShitBook Pro 16″</span>
-        <span class="chapternav-new">Novinka</span>
-      </button>
-
-      <button class="chapternav-item" data-jump-filter="pro" type="button">
-        <div class="chapternav-icon">
-          <svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="4" y="2" width="22" height="15" rx="2"/><path d="M1 19h28"/>
-          </svg>
-        </div>
-        <span class="chapternav-label">ShitBook Pro 14″</span>
-        <span class="chapternav-new">M3 Pro</span>
-      </button>
-
-      <button class="chapternav-item" data-jump-filter="air" type="button">
-        <div class="chapternav-icon">
-          <svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.4">
-            <rect x="3" y="2" width="20" height="12" rx="1.5"/><path d="M1 16h24"/>
-          </svg>
-        </div>
-        <span class="chapternav-label">Air 13″ 8GB</span>
-        <span class="chapternav-new" style="color:var(--accent-rose);">Teplárna</span>
-      </button>
-
-      <button class="chapternav-item" data-jump-filter="vintage" type="button">
-        <div class="chapternav-icon">
-          <svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="4" y="2" width="22" height="15" rx="2"/><path d="M15 5v5M12 10h6M1 19h28"/>
-          </svg>
-        </div>
-        <span class="chapternav-label">Chernobyl i9</span>
-        <span class="chapternav-new" style="color:var(--accent-amber);">100°C Šamot</span>
-      </button>
-
-      <button class="chapternav-item" data-jump-filter="acc" type="button">
-        <div class="chapternav-icon">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="3" y="3" width="16" height="16" rx="3"/><circle cx="11" cy="11" r="3"/>
-          </svg>
-        </div>
-        <span class="chapternav-label">Cihly &amp; iHadřík</span>
-        <span class="chapternav-new">99% Marže</span>
-      </button>
-
-      <a class="chapternav-item" href="#kalkulacka">
-        <div class="chapternav-icon">
-          <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="11" r="8"/><path d="M12 7v4l3 2"/>
-          </svg>
-        </div>
-        <span class="chapternav-label">SMV Test</span>
-        <span class="chapternav-new" style="color:var(--accent-cyan);">Diagnostika</span>
-      </a>
-    </div>
-  </nav>
-
   <main id="obsah">
 
-    <!-- APPLE KEYNOTE HERO -->
-    <section class="hero-section">
-      <div class="container">
-        <div class="hero-badge" id="heroBadge">
-          <span class="pulse-dot"></span>
-          <span>👑 Certified by Michal Mazgal · Liberec Thermal &amp; Hypergamy Lab</span>
-        </div>
-
-        <p class="hero-eyebrow">ShitBook Pro × Šamotová Architektura M4 Max</p>
-        <h1 class="hero-title">
-          <span class="gradient-text">Nulový swap.</span><br>
-          <span class="apple-intelligence-text">Šamotová hypergamie.</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          Přestaň slečnám v Karlíně vysvětlovat, že 8&nbsp;GB unified memory stačí. Pořiď si Space Black monolit — anebo si podle návodu <strong>Michala Mazgala z Liberce</strong> postav pod MacBookem samonabíjecí teplárnu ze šamotové drti a cihel z bouračky.
-        </p>
-
-        <p class="hero-price-note">
-          Od <strong>39 990 Kč (Šamot Edition)</strong> nebo <strong>189 990 Kč</strong> na 48 splátek ledvinou*
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn-primary" href="#modely">
-            <span>Koupit ShitBook / ŠamotBook</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a class="btn-secondary" href="#bento">
-            <span>Simulátor Teplárny &amp; Swapu</span>
-          </a>
-        </div>
-
-        <!-- HERO INTERACTIVE SHOWCASE -->
-        <div class="hero-showcase-wrap">
-          <div class="hero-mode-tabs" role="tablist" aria-label="Režimy náhledu ShitBooku">
-            <button class="hero-mode-btn active" data-hero-view="studio" type="button">Studiový pohled</button>
-            <button class="hero-mode-btn" data-hero-view="mazgal" type="button">👑 Mazgal Keynote</button>
-            <button class="hero-mode-btn" data-hero-view="terminal" type="button">Activity Monitor Live</button>
-            <button class="hero-mode-btn" data-hero-view="cafe" type="button">Karlín Lifestyle</button>
-          </div>
-
-          <div class="hero-studio-card">
-            <!-- View 1: Studio Render -->
-            <div class="hero-view-pane active" id="heroViewStudio">
-              <img src="img/shitbook_pro_spaceblack.jpg" alt="ShitBook Pro 16 Space Black studiový render" fetchpriority="high">
-              <div class="hero-studio-overlay">
-                <div class="hero-studio-text">
-                  <h3>ShitBook Pro 16″ Space Black</h3>
-                  <p>M4 Max 16-Core · 128 GB Unified Memory · 0.00 KB Swap Shame</p>
-                </div>
-                <div class="hero-studio-badge">SMV 9.9 / 10 · GIGACHAD</div>
-              </div>
-            </div>
-
-            <!-- View 2: Michal Mazgal Keynote Slide -->
-            <div class="hero-view-pane hero-mazgal-pane" id="heroViewMazgal">
-              <div class="hero-mazgal-avatar">
-                <img src="img/mazgal.jpg" alt="Michal Mazgal Chief Thermal Architect">
-              </div>
-              <div>
-                <div style="font-family:var(--font-mono);font-size:0.74rem;color:#ffd60a;font-weight:800;letter-spacing:0.08em;margin-bottom:0.4rem;">
-                  ONE MORE THING · CHIEF THERMAL ARCHITECT (LIBEREC)
-                </div>
-                <h3 style="font-size:1.9rem;font-weight:800;color:#fff;letter-spacing:-0.03em;margin-bottom:0.65rem;">
-                  „Proč kupovat M4 Max, když máš cihly z bouračky a šamot?“
-                </h3>
-                <p style="color:#a1a1aa;font-size:0.9rem;line-height:1.55;margin-bottom:1.1rem;">
-                  Michal Mazgal z Liberce odhalil světu pravdu: odpadní teplo z přehřátého Intel i9 MacBooku stačí jen zachytit do Trombeho stěny a keramzitu. Získáš tím bezplatné teplo na zimu, vlastní výpočetní architekturu a SMV 11/10.
-                </p>
-                <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-                  <span class="hero-studio-badge" style="color:#ffd60a;border-color:#ffd60a;background:rgba(255,214,10,0.12);">🧱 ŠAMOTOVÁ DRŤ</span>
-                  <span class="hero-studio-badge" style="color:#ffd60a;border-color:#ffd60a;background:rgba(255,214,10,0.12);">☀️ TROMBEHO STĚNA</span>
-                  <span class="hero-studio-badge" style="color:#ffd60a;border-color:#ffd60a;background:rgba(255,214,10,0.12);">🧠 AI EFEKTIVITA</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- View 3: Live Activity Monitor -->
-            <div class="hero-view-pane hero-terminal-pane" id="heroViewTerminal">
-              <div class="term-topbar">
-                <div class="term-dots">
-                  <span style="background:#ff5f57;"></span>
-                  <span style="background:#febc2e;"></span>
-                  <span style="background:#28c840;"></span>
-                </div>
-                <span>Activity Monitor — MazgalOS 26.4 (Liberec_Teplarna)</span>
-                <span>0.00 KB SWAP</span>
-              </div>
-              <div class="term-grid">
-                <div class="term-lines">
-                  <div style="font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:0.4rem;">DIAGNOSTIKA DOMINANCE</div>
-                  <div>&gt; chip: <span class="term-val-cyan">M4 Max + 40kg Šamotové Drti</span></div>
-                  <div>&gt; memory_used: 24.4 GB / 128.0 GB [<span class="term-val-green">GREEN</span>]</div>
-                  <div>&gt; swap_used: <span class="term-val-gold">0.00 KB (Nulová ostuda)</span></div>
-                  <div>&gt; trombe_wall_charge: <span class="term-val-gold">98.4 % (Nabito na zimu)</span></div>
-                  <div>&gt; cafe_aura_radius: <span class="term-val-gold">Celý Liberec &amp; Karlín</span></div>
-                  <div>&gt; gravity_constant: <span class="term-val-cyan">Přepočítána v Poznámkách</span></div>
-                </div>
-                <div class="term-pressure-box">
-                  <div style="font-size:0.74rem;color:#94a3b8;margin-bottom:0.5rem;">AKUMULACE TEPLA DO CIHEL</div>
-                  <div style="height:12px;background:#1e293b;border-radius:6px;overflow:hidden;margin-bottom:0.9rem;">
-                    <div style="width:92%;height:100%;background:linear-gradient(90deg,#ffd60a,#ff375f);"></div>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;font-size:0.75rem;">
-                    <span style="color:#94a3b8;">8GB Air vedle u stolu:</span>
-                    <span style="color:#ff375f;font-weight:700;">Vytápí chatu 104 °C 🔥</span>
-                  </div>
-                </div>
-              </div>
-              <div style="font-size:0.72rem;color:#64748b;">Tip: Podle Michala Mazgala se z každého 8GB MacBooku stane kvalitní akumulační kamna, stačí ho obložit keramzitem.</div>
-            </div>
-
-            <!-- View 4: Karlín Cafe -->
-            <div class="hero-view-pane" id="heroViewCafe">
-              <img src="img/karlin_cafe_lifestyle.jpg" alt="Karlín kavárna se ShitBook Pro a Matcha Latte">
-              <div class="hero-studio-overlay">
-                <div class="hero-studio-text">
-                  <h3>EMA Espresso Bar Standard</h3>
-                  <p>Iced Matcha Latte + Space Black eloxovaný hliník = okamžitý respekt obsluhy</p>
-                </div>
-                <div class="hero-studio-badge">+1 000 000 AURA</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STATS STRIP -->
-        <div class="stats-bar reveal">
-          <div class="stat-box">
-            <div class="stat-val accent">0 kB</div>
-            <div class="stat-label">Swap paměti na M4 Max Space Black</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" style="color:#ffd60a;">40 kg</div>
-            <div class="stat-label">Šamotové drti v MazgalBooku Pro</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">104 °C</div>
-            <div class="stat-label">Teplota 8GB Airu (náhrada ústředního topení)</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">∞ / 10</div>
-            <div class="stat-label">SMV Michala Mazgala na Médium.cz</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         APPLE BENTO GRID ("POZNEJ SHITBOOK PRO" & MAZGAL TEPLÁRNA)
-         ========================================================================== -->
-    <section class="section" id="bento">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">Inženýrství Statusu &amp; Termodynamiky</div>
-          <h2 class="section-title">Poznej ShitBook × Mazgal.</h2>
-          <p class="section-desc">
-            Spojení cupertinského hliníku a libereckého génia samonabíjecích tepláren. Otestuj paměťový swap i úhel odlesku v kavárně.
+    <!-- ========================================================================
+         HERO — MIDNIGHT NAVY OBSIDIAN KEYNOTE
+         ======================================================================== -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Screen-free modular wearable</span>
+          <h1 class="hero__title">
+            Data na zápěstí.<br><span>Klid v hlavě.</span>
+          </h1>
+          <p class="hero__lede">
+            Minimalistický modulární náramek bez displeje a bez notifikací. Jedna tenká pletená šňůrka, na kterou nacvaknete jen ty senzory, které opravdu používáte — od měření tepu až po bezkontaktní NFC platby.
           </p>
-        </div>
 
-        <div class="bento-grid">
-          <!-- BENTO 0: DEDICATED MICHAL MAZGAL MEME SPOTLIGHT (SPAN 12) -->
-          <article class="bento-card bento-span-12 mazgal-spotlight-card reveal">
-            <div class="bento-kicker" style="color:#ffd60a;">👑 Hlavní Memelord &amp; Guru Samonabíjecích Tepláren</div>
-            <h3 class="bento-title">Michal Mazgal: Jak proměnit přehřátý MacBook v libereckou teplárnu</h3>
-            <div class="mazgal-spotlight-flex">
-              <div class="mazgal-spotlight-photo">
-                <img src="img/mazgal.jpg" alt="Michal Mazgal z Liberce">
-              </div>
-              <div>
-                <p class="bento-desc" style="color:var(--text-secondary);">
-                  Internetová legenda z Liberce, bloger na <strong>Médium.cz</strong>, vizionář <strong>alternativní fyziky</strong> a stavitel domácích akumulačních peklostrojů. Zatímco pražští ajťáci brečí nad cenou 128 GB RAM, Michal Mazgal vzal <strong>cihly z bouračky, šamotovou drť, keramzit a Trombeho stěnu</strong> — a dokázal, že z odpadního tepla 8GB MacBooku i Core i9 vytopíš celý barák až do jara.
-                </p>
-                <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.1rem;">
-                  <button class="btn-primary" id="openMazgalFromBento" type="button" style="background:linear-gradient(135deg,#ffd60a,#f59e0b);color:#000;font-weight:800;">
-                    🧱 Otevřít Mazgalův Tajný Spis &amp; Dát do košíku
-                  </button>
-                  <button class="btn-secondary" data-sound-type="mazgal-samot" type="button">
-                    🔊 Přehrát zvuk Praskajícího Šamotu
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- BENTO 1: 8GB vs 128GB Swap Stress Simulator -->
-          <article class="bento-card bento-span-7 reveal">
-            <div class="bento-kicker">Interaktivní Stress Test</div>
-            <h3 class="bento-title">Simulátor Copiu: 8 GB Teplárna vs. 128 GB Chad</h3>
-            <p class="bento-desc">
-              Klikej na aplikace a sleduj, kdy se ze základního 8GB Airu stane plnohodnotná liberecká šamotová teplárna.
-            </p>
-
-            <div class="swap-sim-controls">
-              <button class="sim-app-btn" data-sim-app="chrome" type="button">+ 15 Chrome tabů (3 GB)</button>
-              <button class="sim-app-btn" data-sim-app="figma" type="button">+ Figma System (4.5 GB)</button>
-              <button class="sim-app-btn" data-sim-app="slack" type="button">+ Slack + Teams (2.8 GB)</button>
-              <button class="sim-app-btn" data-sim-app="docker" type="button">+ Mazgal GPU Engine (6 GB)</button>
-              <button class="sim-app-btn sim-reset-btn" id="simResetBtn" type="button">↺ Resetovat paměť</button>
-            </div>
-
-            <div class="sim-meters-grid">
-              <div class="sim-device-box">
-                <div class="sim-device-head">
-                  <span>ShitBook Air (8 GB Copium)</span>
-                  <span id="simAirStatus" style="color:var(--accent-emerald);">OK</span>
-                </div>
-                <div class="sim-bar-track">
-                  <div class="sim-bar-fill" id="simAirBar" style="width:28%;background:#30d158;"></div>
-                </div>
-                <div class="sim-metrics">
-                  <div>Použitá RAM: <strong id="simAirRam">2.2 / 8.0 GB</strong></div>
-                  <div>SSD Swap: <strong id="simAirSwap" style="color:#ff375f;">0.0 GB</strong></div>
-                  <div>Teplota CPU: <strong id="simAirTemp">44 °C</strong></div>
-                  <div>Status: <strong id="simAirAura">Neutrální</strong></div>
-                </div>
-              </div>
-
-              <div class="sim-device-box">
-                <div class="sim-device-head">
-                  <span>ShitBook Pro (128 GB Chad)</span>
-                  <span id="simProStatus" style="color:var(--accent-cyan);">MRAZIVÉ TICHO</span>
-                </div>
-                <div class="sim-bar-track">
-                  <div class="sim-bar-fill" id="simProBar" style="width:6%;background:#2997ff;"></div>
-                </div>
-                <div class="sim-metrics">
-                  <div>Použitá RAM: <strong id="simProRam">7.8 / 128.0 GB</strong></div>
-                  <div>SSD Swap: <strong style="color:#30d158;">0.00 KB</strong></div>
-                  <div>Teplota CPU: <strong id="simProTemp">36 °C</strong></div>
-                  <div>Aura efekt: <strong style="color:#ffd60a;">+1 000 000</strong></div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- BENTO 2: 105° Cafe Protractor -->
-          <article class="bento-card bento-span-5 reveal">
-            <div class="bento-kicker">Geometrie Přitažlivosti</div>
-            <h3 class="bento-title">Úhloměr Kavárenské Dominance</h3>
-            <p class="bento-desc">
-              Nastav úhel otevření displeje a otestuj odlesk loga směrem k protějšímu stolu (nebo Trombeho stěně).
-            </p>
-
-            <div class="angle-stage">
-              <svg viewBox="0 0 220 110" width="210" height="105" style="overflow:visible;">
-                <line x1="15" y1="95" x2="205" y2="95" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
-                <rect x="65" y="90" width="82" height="5" rx="2" fill="#86868b"/>
-                <g id="angleLidGroup" transform="rotate(-15 65 92)">
-                  <rect x="62" y="20" width="5" height="72" rx="2" fill="#2997ff"/>
-                  <line x1="62" y1="45" x2="10" y2="30" stroke="#ffd60a" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
-                </g>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#konfigurator">
+              <span>Poskládat svůj náramek</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4"/>
               </svg>
-              <div style="font-family:var(--font-mono);font-size:1.35rem;font-weight:800;margin-top:0.25rem;" id="angleDegDisplay">105°</div>
-              <input class="angle-slider" id="angleSlider" type="range" min="70" max="140" value="105" aria-label="Úhel displeje ve stupních">
-              <div class="angle-verdict" id="angleVerdict">👑 Optimální 105°: Logo míří přesně na slečnu s ovesným flat whitem.</div>
+            </a>
+            <a class="btn btn--ghost" href="#film">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4.5 3.2v9.6L12.5 8 4.5 3.2Z"/>
+              </svg>
+              <span>Přehrát produktový film</span>
+            </a>
+          </div>
+
+          <div class="hero__edition-tag">
+            <span>Edice na snímku: <strong>Midnight Navy &amp; Glacier</strong></span>
+            <span class="hero__swatches" aria-hidden="true">
+              <i style="background:#1c3252"></i>
+              <i style="background:#b9d4ea"></i>
+              <i style="background:#cfd5dc"></i>
+            </span>
+          </div>
+        </div>
+
+        <figure class="hero__visual">
+          <div class="hero__img-frame">
+            <img src="img/hero-navy-clean.jpg" width="1920" height="1080" alt="SKAPLAR Midnight Navy — modulární chytrý náramek bez displeje na pletené šňůrce s moduly tepu, NFC a baterie" fetchpriority="high">
+          </div>
+        </figure>
+      </div>
+
+      <div class="hero__specs">
+        <div class="wrap hero__specs-grid">
+          <div class="spec-cell">
+            <div class="spec-cell__val">0</div>
+            <div class="spec-cell__lbl">Displejů, diod a rušivých notifikací</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-cell__val">7 modulů</div>
+            <div class="spec-cell__lbl">Nacvakávací drážka bez nářadí</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-cell__val">Ø 4,6 mm</div>
+            <div class="spec-cell__lbl">24pramenná elastická pletená šňůrka</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-cell__val">od 14 g</div>
+            <div class="spec-cell__lbl">Ultralehká 2modulová konfigurace</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PRODUCT REVEAL FILM (1080P BLENDER CYCLES)
+         ======================================================================== -->
+    <section class="section" id="film" aria-labelledby="film-h">
+      <div class="wrap">
+        <div class="sec-head sec-head--center reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Produktový film · 1080p</span>
+          <h2 class="sec-title" id="film-h">Každý detail bez kompromisů.</h2>
+          <p class="sec-lede">
+            Pět barevných edic, saténově broušený titan, sametový soft-touch a plynulý profil G2 kapslí na jediné pružné šňůrce.
+          </p>
+        </div>
+
+        <div class="cinema-card reveal" id="cinemaCard">
+          <video id="revealVideo" poster="img/hero-finale-poster.jpg" playsinline muted loop preload="metadata">
+            <source src="video/skaplar-reveal.mp4" type="video/mp4">
+          </video>
+
+          <button class="cinema-center-play" id="cinemaCenterPlay" type="button" aria-label="Přehrát produktový film">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v13.72L19 12 8 5.14Z"/>
+            </svg>
+          </button>
+
+          <div class="cinema-controls">
+            <div class="cinema-top">
+              <span class="cinema-badge">SKAPLAR · 3D CGI REVEAL</span>
+              <span class="cinema-badge">1920 × 1080 · 24 FPS</span>
+            </div>
+
+            <div class="cinema-bottom">
+              <span class="cinema-caption">5 barevných edic &amp; Midnight Navy Hero</span>
+              <div class="cinema-btns">
+                <button class="cinema-btn" id="videoPlayBtn" type="button">Přehrát</button>
+                <button class="cinema-btn" id="videoMuteBtn" type="button">Zvuk: Vyp</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PHILOSOPHY — SCREEN-FREE ACCESSORY
+         ======================================================================== -->
+    <section class="section section--alt" id="filozofie" aria-labelledby="filozofie-h">
+      <div class="wrap story-grid">
+        <div class="reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Filozofie</span>
+          <h2 class="sec-title" id="filozofie-h">Vypadá jako šperk.<br>Měří jako laboratoř.</h2>
+          <p class="sec-lede">
+            Chytré hodinky vám dnes pohlídají tep, regeneraci i platby — ale za cenu další svítící obrazovky, která vás vytrhává ze soustředění. SKAPLAR si nechává tichou inteligenci a vše rušivé odstraňuje.
+          </p>
+
+          <div class="pillars">
+            <article class="pillar">
+              <div class="pillar__num">01 / BEZ DISPLEJE</div>
+              <h3>Žádné obrazovky. Žádné notifikace.</h3>
+              <p>Náramek nesvítí ve tmě, nezobrazuje zprávy a nenutí vás kontrolovat zápěstí každých pět minut. Všechna data čekají přehledně v telefonu, až na ně budete mít čas.</p>
+            </article>
+
+            <article class="pillar">
+              <div class="pillar__num">02 / MODULARITA</div>
+              <h3>Od dvou modulů po plnou výbavu.</h3>
+              <p>Chcete na druhou ruku ke klasickým hodinkám jen ultralehké NFC a tep? Nebo plnou šestici senzorů na sport a regeneraci? Moduly prostě nacvaknete na šňůrku podle dne.</p>
+            </article>
+
+            <article class="pillar">
+              <div class="pillar__num">03 / ERGONOMIE</div>
+              <h3>Naprosto čistá vnitřní strana.</h3>
+              <p>Směrem k zápěstí nenajdete žádné ostré hrany, text ani ikony. Jen přesně frézovanou nacvakávací drážku na šňůrku a zapuštěný optický PPG senzor.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="story-photos reveal">
+          <figure class="photo-card">
+            <img src="img/edition-navy.jpg" width="1024" height="576" alt="SKAPLAR Midnight Navy na tmavé břidlici — 3 moduly na jedné pletené šňůrce" loading="lazy">
+            <figcaption class="photo-card__cap">
+              <span>MIDNIGHT NAVY · 3 MODULY</span>
+              <span>SOFT-TOUCH + TITAN</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <img src="img/edition-stealth-minimal.jpg" width="1024" height="576" alt="Ultralehký SKAPLAR Stealth Black se dvěma moduly a čistým spodním optickým senzorem" loading="lazy">
+            <figcaption class="photo-card__cap">
+              <span>ULTRALEHKÁ SESTAVA · 2 MODULY</span>
+              <span>ZAPUŠTĚNÝ PPG SENZOR</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         CRAFT & MATERIALS — MACRO BENTO + INTERACTIVE FLIP ANATOMY
+         ======================================================================== -->
+    <section class="section" id="konstrukce" aria-labelledby="konstrukce-h">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Konstrukce &amp; materiály</span>
+          <h2 class="sec-title" id="konstrukce-h">Hmatatelná preciznost v každém milimetru.</h2>
+          <p class="sec-lede">
+            Nízkoprofilové kapsle s geometrií G2, jemně vyražené (debossed) ikony bez potisku a jediná hustě pletená elastická šňůrka.
+          </p>
+        </div>
+
+        <div class="bento">
+          <!-- Macro 1: Brushed Titanium NFC -->
+          <article class="bento-card bento-card--7 reveal">
+            <div class="bento-media">
+              <img src="img/macro-nfc.jpg" width="1920" height="1080" alt="Makro detail NFC modulu z podélně broušeného titanu s raženými vlnami" loading="lazy">
+            </div>
+            <div class="bento-body">
+              <span class="bento-tag">Saténový broušený titan · NFC</span>
+              <h3 class="bento-title">Bezkontaktní platby jedním přiložením</h3>
+              <p class="bento-desc">Kovový modul z podélně kartáčovaného titanu nese hluboce vyražený symbol vln. Zaplatíte u terminálu, odemknete chytrý zámek nebo nasdílíte vizitku bez vytahování telefonu.</p>
             </div>
           </article>
 
-          <!-- BENTO 3: Šamot & Cihly z Bouračky -->
-          <article class="bento-card bento-span-5 reveal">
-            <div class="bento-kicker">Liberec Thermal Battery</div>
-            <h3 class="bento-title">Šamotový Akumulátor pod ShitBook.</h3>
-            <p class="bento-desc">
-              Podle učení Michala Mazgala nemá teplo z MacBooku unikat do prázdna. Cihly z bouračky a šamotová drť uchovají každý watt z tvých Zoom callů.
-            </p>
-            <div style="margin-top:1.5rem;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-subtle);height:165px;">
-              <img src="img/shitbook_samot.jpg" alt="ShitBook na cihlách z bouračky a šamotu" style="width:100%;height:100%;object-fit:cover;">
+          <!-- Macro 2: Soft-Touch SKAPLAR Clasp -->
+          <article class="bento-card bento-card--5 reveal">
+            <div class="bento-media">
+              <img src="img/macro-clasp.jpg" width="1920" height="1080" alt="Makro pohled na zahnutou hlavní kapsli s vyraženým logem SKAPLAR" loading="lazy">
+            </div>
+            <div class="bento-body">
+              <span class="bento-tag">Hlavní kapsle · Soft-touch mat</span>
+              <h3 class="bento-title">Sametový povrch bez odlesků</h3>
+              <p class="bento-desc">Delší anatomicky zahnutá kapsle ukrývá řídicí jádro a základní baterii. Logo SKAPLAR je jemně vyraženo přímo do těla bez barevného tisku.</p>
             </div>
           </article>
 
-          <!-- BENTO 4: Karlín Specialty Ecosystem -->
-          <article class="bento-card bento-span-7 reveal">
-            <div class="bento-kicker">Karlín &amp; Letná Protocol</div>
-            <h3 class="bento-title">Optimalizováno pro ovesné Matcha Latte.</h3>
-            <p class="bento-desc">
-              Každý ShitBook Pro obsahuje nativní detektor výběrové kávy a funkci automatického snížení jasu tak, aby okolní studenti s plastovým ASUSem okamžitě pochopili svůj biologický tier.
-            </p>
-            <div style="margin-top:1.5rem;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-subtle);height:165px;">
-              <img src="img/karlin_cafe_lifestyle.jpg" alt="Karlín kavárna a Iced Matcha Latte" style="width:100%;height:100%;object-fit:cover;">
+          <!-- Macro 3: Rear Magnetic Barrel Clasp -->
+          <article class="bento-card bento-card--5 reveal">
+            <div class="bento-media">
+              <img src="img/macro-magnetic.jpg" width="1920" height="1080" alt="Detail zadní magnetické titanové spony s vlasovou dělicí spárou" loading="lazy">
+            </div>
+            <div class="bento-body">
+              <span class="bento-tag">Zadní zapínání</span>
+              <h3 class="bento-title">Magnetická titanová spona</h3>
+              <p class="bento-desc">Štíhlý váleček v líci šňůrky s vlasovou spárou uprostřed. Zapnete i rozepnete jednou rukou, přitom drží spolehlivě při běhu i plavání.</p>
+            </div>
+          </article>
+
+          <!-- Macro 4: Snap-On Braided Cord -->
+          <article class="bento-card bento-card--7 reveal">
+            <div class="bento-media">
+              <img src="img/macro-snap.jpg" width="1920" height="1080" alt="Detail nacvakávání modulů na jednu 24pramennou mikropletenou šňůrku" loading="lazy">
+            </div>
+            <div class="bento-body">
+              <span class="bento-tag">24pramenný mikro-paracord · Ø 4,6 mm</span>
+              <h3 class="bento-title">Nacvaknout. Přesunout. Vyměnit.</h3>
+              <p class="bento-desc">Jediná tenká, vysoce odolná elastická šňůrka v barvě edice. Moduly na ni nacvaknete přímo za rovnou spodní drážku — žádné šroubky, žádné speciální nástroje.</p>
+            </div>
+          </article>
+
+          <!-- Interactive Anatomy Flip Card (Outer vs Underside Snap-on Groove + PPG) -->
+          <article class="bento-card bento-card--12 anatomy-card reveal">
+            <div class="anatomy-stage">
+              <div class="anatomy-tabs" role="tablist" aria-label="Pohled na modul">
+                <button class="anatomy-tab is-active" data-anatomy="underside" type="button" role="tab" aria-selected="true">Vnitřní strana (k zápěstí)</button>
+                <button class="anatomy-tab" data-anatomy="outer" type="button" role="tab" aria-selected="false">Vnější strana (pohledová)</button>
+              </div>
+
+              <div class="anatomy-svg-wrap" id="anatomySvgWrap" aria-live="polite">
+                <!-- Populated & toggled cleanly by js/main.js -->
+              </div>
+
+              <div class="anatomy-note" id="anatomyNote">
+                SPODNÍ POHLED · ČISTÝ POVRCH BEZ NÁPISŮ · NACVAKÁVACÍ DRÁŽKA + ZAPUŠTĚNÝ OPTICKÝ PPG SENZOR
+              </div>
+            </div>
+
+            <div class="anatomy-info">
+              <span class="bento-tag">Architektura modulu · G2 Squircle</span>
+              <h3 class="bento-title" id="anatomyTitle">Navržený pro 24/7 pohodlí na kůži</h3>
+              <p class="bento-desc" id="anatomyDesc">
+                Vnitřní strana každého modulu je zcela čistá — bez certifikačních textů, bez log a bez vystouplých švů. Středem vede přesná nacvakávací drážka (snap-on groove), která modul pevně fixuje na pletenou šňůrku. Biometrické moduly mají v těle hladce zapuštěný optický PPG senzor a miniaturní nabíjecí piny.
+              </p>
+
+              <dl class="anatomy-specs">
+                <div class="anatomy-spec">
+                  <dt>Rozměry modulu</dt>
+                  <dd>13,2 × 12,6 × 7,4 mm</dd>
+                </div>
+                <div class="anatomy-spec">
+                  <dt>Průměr šňůrky</dt>
+                  <dd>4,6 mm (24 pramenů)</dd>
+                </div>
+                <div class="anatomy-spec">
+                  <dt>Povrch vnější</dt>
+                  <dd>Soft-touch / broušený titan</dd>
+                </div>
+                <div class="anatomy-spec">
+                  <dt>Voděodolnost</dt>
+                  <dd>5 ATM (plavání &amp; sprcha)</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Macro 5: Heart/HRV & Battery -->
+          <article class="bento-card bento-card--6 reveal">
+            <div class="bento-media">
+              <img src="img/macro-heart.jpg" width="960" height="540" alt="Makro biometrického modulu v ledově modrém matu s vyraženým srdcem a pulsem" loading="lazy">
+            </div>
+            <div class="bento-body">
+              <span class="bento-tag">Biometrie · Glacier Ice-Blue</span>
+              <h3 class="bento-title">Kontinuální tep a variabilita HRV</h3>
+              <p class="bento-desc">Optický senzor na spodní straně modulu tiše měří klidový tep, zatížení i noční HRV pro přesný přehled o vaší regeneraci.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--6 reveal">
+            <div class="bento-media">
+              <img src="img/macro-battery.jpg" width="960" height="540" alt="Makro bateriového modulu v tmavě modrém matu nad pletenou šňůrkou" loading="lazy">
+            </div>
+            <div class="bento-body">
+              <span class="bento-tag">Energie · Deep Midnight Navy</span>
+              <h3 class="bento-title">Týdny provozu bez nabíječky</h3>
+              <p class="bento-desc">Bez energeticky náročného displeje vydrží základ až 7 dní. Přidáním bateriového modulu snadno prodloužíte výdrž až na 21 dní.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         PIXEL-PERFECT INTERACTIVE HYPERGAMY DIAGRAM (S MAZGALEM NA VRCHOLU)
-         ========================================================================== -->
-    <section class="section" id="diagram">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">Exaktní Analýza Trhu</div>
-          <h2 class="section-title">Diagram Hypergamie MacBooků.</h2>
-          <p class="section-desc">
-            Najeď myší na libovolnou položku. Podívej se, jak se 100 % pozornosti sbíhá výhradně k Michalu Mazgalovi a horním Space Black modelům.
+    <!-- ========================================================================
+         ALL 7 MODULES OVERVIEW
+         ======================================================================== -->
+    <section class="section section--alt" id="moduly" aria-labelledby="moduly-h">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>7 typů modulů</span>
+          <h2 class="sec-title" id="moduly-h">Jen senzory, které dávají smysl.</h2>
+          <p class="sec-lede">
+            Každý modul nese na vnější straně jedinou vyraženou minimalistickou ikonu. Kliknutím jej můžete ihned nacvaknout do své sestavy níže.
           </p>
         </div>
 
-        <div class="hypergamy-box reveal">
-          <div style="text-align:center;font-size:1.35rem;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.25rem;" class="gradient-text">
-            HYPERGAMY
+        <div class="modules-grid reveal" id="modulesCatalog">
+          <!-- Populated dynamically by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         INTERACTIVE CONFIGURATOR ("POSKLÁDEJ SI SVŮJ NÁRAMEK")
+         ======================================================================== -->
+    <section class="section" id="konfigurator" aria-labelledby="konfigurator-h">
+      <div class="wrap">
+        <div class="sec-head sec-head--center reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Interaktivní konfigurátor</span>
+          <h2 class="sec-title" id="konfigurator-h">Poskládej si svůj SKAPLAR.</h2>
+          <p class="sec-lede">
+            Zvolte barevnou edici a nacvakněte na šňůrku 2 až 6 modulů. Okamžitě uvidíte hmotnost, odhadovanou výdrž a výslednou podobu náramku.
+          </p>
+        </div>
+
+        <div class="config-shell reveal">
+          <div class="config-top-bar">
+            <div class="preset-list" id="presetList" role="group" aria-label="Rychlé sestavy">
+              <!-- Populated by js/main.js -->
+            </div>
+
+            <div class="stage-mode-switch" role="tablist" aria-label="Režim zobrazení náramku">
+              <button class="stage-mode-btn is-active" data-stage-mode="builder" type="button">Moje sestava</button>
+              <button class="stage-mode-btn" data-stage-mode="photo" type="button">Fotka edice</button>
+            </div>
           </div>
 
-          <div class="hypergamy-diagram-grid">
-            <!-- LEFT COLUMN -->
-            <div class="diagram-column">
-              <div class="diagram-col-head">
-                <div class="diagram-col-title" style="color:var(--accent-rose);">S ČÍM BY SPOKOJENĚ VYSTAČIL BĚŽNÝ ČLOVĚK</div>
-                <div class="diagram-col-subtitle">(Racionální svět potřeb · Rovnoměrná distribuce)</div>
+          <div class="config-grid">
+            <!-- Visual Stage -->
+            <div class="config-stage" id="configStage">
+              <div class="stage-canvas-wrap">
+                <svg class="stage-svg" id="braceletSvg" viewBox="0 0 420 420" role="img" aria-label="Interaktivní vizualizace vaší sestavy náramku SKAPLAR"></svg>
+                <div class="stage-photo-view">
+                  <img id="stageEditionPhoto" src="img/edition-navy.jpg" alt="Fotografie vybrané barevné edice SKAPLAR">
+                </div>
               </div>
 
-              <div class="diagram-interactive-stage" id="diagramStageLeft">
-                <svg class="diagram-svg-canvas" id="diagramCanvasLeft"></svg>
-
-                <div class="diagram-node-col" id="leftUsersList">
-                  <div class="diagram-node node-male">🧱 Kutil z Liberce (Mazgal)</div>
-                  <div class="diagram-node node-male">👨‍💻 Senior Backend Dev</div>
-                  <div class="diagram-node node-male">🎨 UI/UX Designer</div>
-                  <div class="diagram-node node-male">🎓 Student VŠ</div>
-                  <div class="diagram-node node-male">✍️ Copywriter</div>
-                  <div class="diagram-node node-male">👵 Babička na recepty</div>
-                  <div class="diagram-node node-male">📊 Datový analytik</div>
-                  <div class="diagram-node node-male">💼 Project Manager</div>
-                  <div class="diagram-node node-male">📹 YouTuber (1080p)</div>
-                  <div class="diagram-node node-male">📑 Účetní v Excelu</div>
+              <div class="stage-telemetry" aria-live="polite">
+                <div class="tele-box">
+                  <div class="tele-box__k">Modulů</div>
+                  <div class="tele-box__v" id="teleCount">3 + jádro</div>
                 </div>
-
-                <div class="diagram-node-col" id="leftLaptopsList">
-                  <div class="diagram-node node-laptop">🧱 Šamotová Teplárna</div>
-                  <div class="diagram-node node-laptop">💻 M4 Max 128GB</div>
-                  <div class="diagram-node node-laptop" >💻 M4 Pro 24GB</div>
-                  <div class="diagram-node node-laptop">💻 M3 Pro 18GB</div>
-                  <div class="diagram-node node-laptop">💻 M3 Air 16GB</div>
-                  <div class="diagram-node node-laptop">💻 M2 Air 16GB</div>
-                  <div class="diagram-node node-laptop">💻 M1 Air 8GB</div>
-                  <div class="diagram-node node-laptop">💻 Intel i7 2019</div>
-                  <div class="diagram-node node-laptop">📱 iPad s klávesnicí</div>
-                  <div class="diagram-node node-laptop">💻 ThinkPad T480</div>
+                <div class="tele-box">
+                  <div class="tele-box__k">Hmotnost</div>
+                  <div class="tele-box__v" id="teleWeight">17 g</div>
+                </div>
+                <div class="tele-box">
+                  <div class="tele-box__k">Výdrž</div>
+                  <div class="tele-box__v" id="teleBattery">21 dní</div>
+                </div>
+                <div class="tele-box">
+                  <div class="tele-box__k">Šňůrka</div>
+                  <div class="tele-box__v">Ø 4,6 mm</div>
                 </div>
               </div>
             </div>
 
-            <!-- RIGHT COLUMN -->
-            <div class="diagram-column">
-              <div class="diagram-col-head">
-                <div class="diagram-col-title" style="color:var(--accent-cyan);">S ČÍM SPOKOJENĚ PARTNERÍ KAVÁRNA &amp; TIKTOK</div>
-                <div class="diagram-col-subtitle">(Realita 2026 · Mazgal &amp; Top 2 berou 100 % šipek)</div>
+            <!-- Controls Panel -->
+            <div class="config-controls">
+              <div>
+                <div class="ctrl-label">
+                  <h3>1. Barevná edice</h3>
+                  <span id="selectedEditionName">Deep Navy &amp; Cobalt</span>
+                </div>
+                <div class="edition-swatches" id="editionSwatches">
+                  <!-- Populated by js/main.js -->
+                </div>
               </div>
 
-              <div class="diagram-interactive-stage" id="diagramStageRight">
-                <svg class="diagram-svg-canvas" id="diagramCanvasRight"></svg>
-
-                <div class="diagram-node-col" id="rightLaptopsList">
-                  <div class="diagram-node node-laptop node-chad-target">🧱 Mazgal ŠamotBook (Liberec)</div>
-                  <div class="diagram-node node-laptop node-chad-target">👑 M4 Max 128GB Black</div>
-                  <div class="diagram-node node-laptop node-chad-target">⚡ M4 Pro 24GB Black</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ M3 Pro 18GB (0 šipek)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ M2 Air 16GB (0 šipek)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ M1 Air 16GB (0 šipek)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ M1 Air 8GB (Incel)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ Intel 2019 (Boeing)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ iPad Pro (Hračka)</div>
-                  <div class="diagram-node node-laptop node-zero-arrows">❌ ThinkPad (Celibát)</div>
+              <div>
+                <div class="ctrl-label">
+                  <h3>2. Moduly na šňůrce</h3>
+                  <span id="modulesCounterLabel">Vybráno 3 z 6</span>
                 </div>
-
-                <div class="diagram-node-col" id="rightFemalesList">
-                  <div class="diagram-node node-female">👩‍🦰 Slečna z Karlína</div>
-                  <div class="diagram-node node-female">☕ Baristka z EMA</div>
-                  <div class="diagram-node node-female">📱 TikTok Influencerka</div>
-                  <div class="diagram-node node-female">🌿 Letná Aesthetic Girl</div>
-                  <div class="diagram-node node-female">💎 Crypto Bro Girlfriend</div>
-                  <div class="diagram-node node-female">🎨 Vnitroblock Designer</div>
-                  <div class="diagram-node node-female">🏛️ Studentka Architektury</div>
-                  <div class="diagram-node node-female">🚀 SaaS Founderka</div>
-                  <div class="diagram-node node-female">📈 B2B Markeťačka</div>
-                  <div class="diagram-node node-female">🎬 Gen Z Dating Reviewer</div>
+                <div class="mod-toggles" id="moduleToggles">
+                  <!-- Populated by js/main.js -->
                 </div>
+              </div>
+
+              <div class="config-summary-bar">
+                <div>
+                  <div class="config-price__lbl">Orientační cena sestavy</div>
+                  <div class="config-price__val" id="configPrice">4 490 Kč</div>
+                </div>
+                <a class="btn btn--primary" href="#waitlist" id="reserveConfigBtn">
+                  Rezervovat tuto sestavu &rarr;
+                </a>
               </div>
             </div>
-          </div>
-
-          <div class="diagram-inspector" id="diagramInspector">
-            👆 Najeď na jakoukoliv položku v diagramu — zjisti, proč všechny modré šipky končí u Michala Mazgala a M4 Max.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================================================
-         TIKTOK FYP 2026 & MAZGAL LORE HUB
-         ========================================================================== -->
-    <section class="section" id="aura">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">TikTok FYP × Liberec Lore 2026</div>
-          <h2 class="section-title">Mazgalův Kodex Aury &amp; Desk Mogging.</h2>
-          <p class="section-desc">
-            Kombinace pražské kavárenské hypergamie a libereckých peklostrojů ze šamotu a Médium.cz.
+    <!-- ========================================================================
+         EDITIONS & REAL PHOTOGRAPHY GALLERY
+         ======================================================================== -->
+    <section class="section section--alt" id="edice" aria-labelledby="edice-h">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Barevné edice</span>
+          <h2 class="sec-title" id="edice-h">Čtyři charakteristické palety.</h2>
+          <p class="sec-lede">
+            Barevně sladěné 24pramenné šňůrky, matné eloxované povrchy a kovové akcenty. Každý modul můžete kdykoliv volně kombinovat napříč edicemi.
           </p>
         </div>
 
-        <div class="aura-grid reveal">
-          <div class="aura-card">
-            <h3 style="font-size:1.3rem;font-weight:700;">📈 Tabulka Aura Bodů (2026)</h3>
-            <p style="color:var(--text-muted);font-size:0.84rem;margin-top:0.25rem;">
-              Aktuální kurz sociálního kapitálu v Karlíně i v Liberci:
+        <!-- Wide Lineup Switcher (5-Color CGI vs 4-Edition Slate) -->
+        <div class="lineup-banner reveal">
+          <div class="lineup-banner__head" role="tablist" aria-label="Pohled na edice">
+            <button class="lineup-tab is-active" data-lineup="cgi" type="button">3D Studio Lineup</button>
+            <button class="lineup-tab" data-lineup="slate" type="button">Na tmavé břidlici</button>
+          </div>
+          <img id="lineupImg" src="img/lineup-5-cgi.jpg" width="1920" height="1080" alt="Přehled barevných edic náramku SKAPLAR" loading="lazy">
+        </div>
+
+        <div class="editions-grid reveal" id="editionsGrid">
+          <!-- Populated by js/main.js -->
+        </div>
+
+        <!-- Minimal vs Full Real Photography Strip -->
+        <div class="gallery-strip reveal">
+          <figure class="gallery-tile">
+            <img src="img/edition-white-ultralight.jpg" width="1024" height="576" alt="Ultralehká 2modulová verze Minimal White" loading="lazy">
+            <figcaption><strong>Ultralehká (2 moduly)</strong><span>14 g · Minimal White</span></figcaption>
+          </figure>
+          <figure class="gallery-tile">
+            <img src="img/edition-navy-cobalt.jpg" width="1024" height="576" alt="Deep Navy & Cobalt s měděným bateriovým modulem" loading="lazy">
+            <figcaption><strong>Deep Navy &amp; Cobalt</strong><span>Kapsle + 3 moduly</span></figcaption>
+          </figure>
+          <figure class="gallery-tile">
+            <img src="img/bokeh-terracotta.jpg" width="1920" height="1080" alt="Detailní studiový pohled na edici Terracotta & Desert Clay" loading="lazy">
+            <figcaption><strong>Terracotta &amp; Clay</strong><span>Detail textury šňůrky</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         WAITLIST / PRE-ORDER
+         ======================================================================== -->
+    <section class="section" id="waitlist" aria-labelledby="waitlist-h">
+      <div class="wrap">
+        <div class="waitlist-box reveal">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__dot"></span>První výrobní série · 2026</span>
+            <h2 class="sec-title" id="waitlist-h" style="margin-bottom:0.85rem;">Zapište se na waitlist.</h2>
+            <p class="sec-lede">
+              Chystáme limitovanou první sérii SKAPLAR. Členové waitlistu získají přednostní přístup ke spuštění předobjednávek, 20% slevu na startovací sadu a možnost hlasovat o dalším modulu.
             </p>
-            <ul class="aura-list">
-              <li class="aura-item">
-                <span>Postavil sis v bytě samonabíjecí teplárnu z cihel z bouračky</span>
-                <span class="aura-plus" style="color:#ffd60a;">+999 999 999 AURA</span>
-              </li>
-              <li class="aura-item">
-                <span>Space Black finiš pohlcující světlo na dubovém stole</span>
-                <span class="aura-plus">+1 000 000 AURA</span>
-              </li>
-              <li class="aura-item">
-                <span>Vypočítal jsi vlastní teorii gravitace a poslal ji na Médium.cz</span>
-                <span class="aura-plus">+500 000 AURA</span>
-              </li>
-              <li class="aura-item">
-                <span>Activity Monitor hlásící 0.00 KB Swap při 40 tabech</span>
-                <span class="aura-plus">+250 000 AURA</span>
-              </li>
-              <li class="aura-item">
-                <span>Duhová kulička při otevření 4. tabu na 8GB RAM (bez šamotu)</span>
-                <span class="aura-minus">-850 000 AURA</span>
-              </li>
-              <li class="aura-item">
-                <span>Vytažení 14v1 čínské USB-C chobotnice z batohu</span>
-                <span class="aura-minus">-2 000 000 AURA</span>
-              </li>
-              <li class="aura-item">
-                <span>Intel fukary jedoucí naprázdno místo nabíjení Trombeho stěny</span>
-                <span class="aura-minus">INFINITE AURA LOSS</span>
-              </li>
-            </ul>
+
+            <div class="waitlist-summary">
+              <div class="waitlist-summary__head">
+                <span>Vaše vybraná sestava</span>
+                <a href="#konfigurator">Upravit</a>
+              </div>
+              <div class="waitlist-summary__main" id="wlEdition">Deep Navy &amp; Cobalt · 4 490 Kč</div>
+              <div class="waitlist-summary__mods" id="wlModules">Hlavní kapsle SKAPLAR + Biometrie (Tep &amp; HRV) + NFC + Bateriový modul</div>
+            </div>
           </div>
 
-          <div class="aura-card">
-            <h3 style="font-size:1.3rem;font-weight:700;">🗿 Desk Mogging &amp; Mazgal Soundboard</h3>
-            <p style="color:var(--text-muted);font-size:0.84rem;margin-top:0.25rem;">
-              Jak psychologicky dominovat stůl v kavárně a přehrát si klíčové zvuky roku 2026:
-            </p>
-            <div style="margin:1.25rem 0;display:flex;flex-direction:column;gap:0.85rem;font-size:0.86rem;color:var(--text-muted);">
-              <div>
-                <strong style="color:var(--text-main);">1. Cihla pod větrákem (Mazgal Bypass):</strong> Když tvůj MacBook topí na 98 °C, nebreč. Polož ho na cihlu z bouračky a získej teplo do prosince zdarma.
+          <div>
+            <form class="waitlist-form" id="waitlistForm" novalidate>
+              <div class="field">
+                <label for="wlEmail">E-mailová adresa</label>
+                <input id="wlEmail" name="email" type="email" required placeholder="vas@email.cz" autocomplete="email">
               </div>
-              <div>
-                <strong style="color:var(--text-main);">2. Performative Matcha Pozice:</strong> Sklenici ledové matchy postav 4 cm vpravo od MagSafe. Ideálně s pytlíkem šamotové drti vedle.
-              </div>
-              <div>
-                <strong style="color:var(--text-main);">3. AI Efektivita:</strong> Otevři Médium.cz a vysvětli okolí, jak se umělá inteligence učí efektivitě přímo od Michala Mazgala.
-              </div>
-            </div>
 
-            <div class="soundboard-grid">
-              <button class="sound-clip-btn" data-sound-type="mazgal-samot" type="button" style="border-color:rgba(255,214,10,0.4);">
-                <span class="sound-clip-icon">🧱</span>
-                <span class="sound-clip-text" style="color:#ffd60a;">Mazgal Šamot Bass</span>
+              <div class="field">
+                <label>Obvod zápěstí (velikost šňůrky)</label>
+                <div class="wrist-sizes" id="wristSizes">
+                  <button class="size-opt" data-size="S (140–160 mm)" type="button"><strong>S</strong><span>140–160 mm</span></button>
+                  <button class="size-opt is-active" data-size="M (160–180 mm)" type="button"><strong>M</strong><span>160–180 mm</span></button>
+                  <button class="size-opt" data-size="L (180–205 mm)" type="button"><strong>L</strong><span>180–205 mm</span></button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="wlWish">Jaký další modul byste v budoucnu uvítali? (volitelné)</label>
+                <input id="wlWish" name="wish" type="text" placeholder="Např. tiché vibrace, GPS, UV senzor…">
+              </div>
+
+              <button class="btn btn--primary" type="submit" style="width:100%;margin-top:0.35rem;">
+                Zapsat se na waitlist a zamknout 20% slevu
               </button>
-              <button class="sound-clip-btn" data-sound-type="phonk-bass" type="button">
-                <span class="sound-clip-icon">🗿</span>
-                <span class="sound-clip-text">Gigachad Phonk</span>
-              </button>
-              <button class="sound-clip-btn" data-sound-type="aura-loss" type="button">
-                <span class="sound-clip-icon">📉</span>
-                <span class="sound-clip-text">Aura Loss Siren</span>
-              </button>
-              <button class="sound-clip-btn" data-sound-type="jet-engine" type="button">
-                <span class="sound-clip-icon">✈️</span>
-                <span class="sound-clip-text">Intel Teplárna Fan</span>
-              </button>
+              <p style="font-size:0.75rem;color:var(--ink-3);text-align:center;">
+                Žádný spam. Pouze zpráva při spuštění předobjednávek první série.
+              </p>
+            </form>
+
+            <div class="waitlist-done" id="waitlistDone" aria-live="polite">
+              <div class="waitlist-done__code" id="wlCode">REZERVACE · SKP-2026-0000</div>
+              <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:0.45rem;">Jste na waitlistu.</h3>
+              <p style="font-size:0.9rem;color:var(--ink-2);margin-bottom:1rem;" id="wlDoneSummary"></p>
+              <button class="btn btn--ghost btn--sm" id="wlResetBtn" type="button">Upravit registraci</button>
             </div>
           </div>
-        </div>
-
-        <!-- Michal Mazgal & TikTok 2026 Lore Cards -->
-        <div class="lore-chips reveal">
-          <div class="lore-chip" style="border-color:rgba(255,214,10,0.3);">
-            <div class="lore-tag" style="color:#ffd60a;">#SamonabíjecíTeplárna</div>
-            <div class="lore-title">Šamot, Keramzit &amp; Bouračka</div>
-            <div class="lore-desc">Michal Mazgal dokázal, že když MacBook Pro zasypeš šamotovou drtí a cihlami z bouračky, akumuluješ letní teplo na celou zimu.</div>
-          </div>
-          <div class="lore-chip" style="border-color:rgba(255,214,10,0.3);">
-            <div class="lore-tag" style="color:#ffd60a;">#TrombehoStěna</div>
-            <div class="lore-title">Alternativní fyzika z Liberce</div>
-            <div class="lore-desc">Proč používat pasivní chlazení Applu, když můžeš postavit Trombeho stěnu a popřít klasickou termodynamiku?</div>
-          </div>
-          <div class="lore-chip">
-            <div class="lore-tag">#8GBCopium</div>
-            <div class="lore-title">„8 GB na Macu = 16 GB na PC“</div>
-            <div class="lore-desc">Bez Mazgalovy cihly pod šasi tvůj disk tiše hoří ve swapu, zatímco se nervózně usmíváš na baristku.</div>
-          </div>
-          <div class="lore-chip">
-            <div class="lore-tag">#MazgalMédium</div>
-            <div class="lore-title">Jak se AI učí efektivitě</div>
-            <div class="lore-desc">Legendární blogy na Médium.cz a videa na TikToku o vlastním herním enginu, GPU výpočtech a budoucnosti civilizace.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         SMV CALCULATOR
-         ========================================================================== -->
-    <section class="section" id="kalkulacka">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">Diagnostika Důstojnosti</div>
-          <h2 class="section-title">Kalkulačka MacBook Hypergamie.</h2>
-          <p class="section-desc">
-            5 upřímných otázek. Zjisti, jestli jsi Sub-5 Incel, Karlínský Gigachad — anebo zda jsi dosáhl osvícení Michala Mazgala.
-          </p>
-        </div>
-
-        <div class="calculator-wrap reveal">
-          <div id="calcQuizPanel">
-            <div class="calc-step-header">
-              <div class="calc-step-title" id="calcQuestionTitle">Načítání otázky...</div>
-              <div style="display:flex;align-items:center;gap:1rem;">
-                <span style="font-size:0.8rem;color:var(--text-dim);" id="calcStepCounter">Otázka 1 z 5</span>
-                <div class="calc-progress-track">
-                  <div class="calc-progress-fill" id="calcProgressFill"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="calc-options-grid" id="calcOptionsGrid"></div>
-
-            <div class="calc-controls">
-              <button class="btn-calc-nav" id="calcPrevBtn" type="button" disabled>Předchozí</button>
-              <button class="btn-primary" id="calcNextBtn" type="button" disabled>Další otázka &rarr;</button>
-            </div>
-          </div>
-
-          <div class="calc-result-panel" id="calcResultPanel">
-            <div style="font-size:0.8rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;">Výsledek analýzy tvého SMV</div>
-            <div class="result-gauge-wrap">
-              <div class="gauge-score" id="calcFinalScore">88</div>
-              <div class="gauge-max">ze 100 bodů</div>
-            </div>
-
-            <div class="result-tier-pill" id="calcFinalTier">Načítání...</div>
-
-            <div class="result-breakdown-grid">
-              <div class="breakdown-item">
-                <div class="breakdown-label">Dosah aury</div>
-                <div class="breakdown-val" id="calcResAttraction">—</div>
-              </div>
-              <div class="breakdown-item">
-                <div class="breakdown-label">Hladina swapu / Tepla</div>
-                <div class="breakdown-val" id="calcResSwap">—</div>
-              </div>
-              <div class="breakdown-item">
-                <div class="breakdown-label">Respekt v Liberci &amp; Karlíně</div>
-                <div class="breakdown-val" id="calcResBarista">—</div>
-              </div>
-            </div>
-
-            <p class="result-diagnosis" id="calcFinalDiagnosis"></p>
-
-            <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
-              <button class="btn-primary" id="calcShareBtn" type="button">Zkopírovat certifikát SMV</button>
-              <button class="btn-secondary" id="calcRestartBtn" type="button">Spustit test znovu</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         E-SHOP: OFICIÁLNÍ SHITBOOK & MAZGAL STORE
-         ========================================================================== -->
-    <section class="section" id="modely">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">Apple Store Parody</div>
-          <h2 class="section-title">Vyber si svůj ShitBook.</h2>
-          <p class="section-desc">
-            Od Space Black M4 Max přes Intel přímotop až po originální Mazgalovu šamotovou architekturu z bouračky.
-          </p>
-        </div>
-
-        <div class="products-filter-bar reveal">
-          <button class="filter-btn active" data-filter="all">Všechny modely</button>
-          <button class="filter-btn" data-filter="mazgal" style="border-color:rgba(255,214,10,0.45);color:#ffd60a;">🧱 Mazgal Edition</button>
-          <button class="filter-btn" data-filter="pro">ShitBook Pro (Chad)</button>
-          <button class="filter-btn" data-filter="air">ShitBook Air (Normie &amp; Incel)</button>
-          <button class="filter-btn" data-filter="vintage">Vintage Chernobyl</button>
-          <button class="filter-btn" data-filter="acc">Příslušenství</button>
-        </div>
-
-        <div class="products-grid" id="productsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         HYPERGAMY TIER LIST MATRIX
-         ========================================================================== -->
-    <section class="section" id="tier-list">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">Objektivní Hierarchie</div>
-          <h2 class="section-title">MacBook Hypergamy Tier List.</h2>
-          <p class="section-desc">
-            Neúprosná pravda od Tier GOD (Michal Mazgal) až po Tier F.
-          </p>
-        </div>
-
-        <div class="tier-table-wrap reveal">
-          <table class="tier-table">
-            <thead>
-              <tr>
-                <th>Tier</th>
-                <th>Model a specifikace</th>
-                <th>SMV Index</th>
-                <th>Zvuk / Termodynamika</th>
-                <th>Reakce okolí</th>
-                <th>Typická výmluva majitele</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="background:rgba(255,214,10,0.06);">
-                <td class="tier-badge-cell rank-god">GOD</td>
-                <td><strong style="color:#ffd60a;">🧱 MazgalBook Pro Šamot Edition</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">40 kg šamotu · Cihly z bouračky · Trombeho stěna</span></td>
-                <td><strong style="color:#ffd60a;">11.0 / 10 (∞)</strong></td>
-                <td>Tiché praskání vyhřátého šamotu</td>
-                <td>Baristka se s tebou stěhuje do Liberce</td>
-                <td>„Topím si tím zadarmo až do dubna a AI se ode mě učí.“</td>
-              </tr>
-              <tr>
-                <td class="tier-badge-cell rank-s">S</td>
-                <td><strong>ShitBook Pro 16″ M4 Max</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">128GB RAM · 8TB SSD · Space Black</span></td>
-                <td><strong style="color:#ffd60a;">9.9 / 10</strong></td>
-                <td>0 dB (Mrazivé ticho dominance)</td>
-                <td>Barista automaticky přináší flat white zdarma</td>
-                <td>„Potřebuju to na renderování (otevřený Twitter).“</td>
-              </tr>
-              <tr>
-                <td class="tier-badge-cell rank-a">A</td>
-                <td><strong>ShitBook Pro 14″ M3 Pro</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">18GB RAM · 1TB SSD · Space Black</span></td>
-                <td><strong style="color:#2997ff;">7.8 / 10</strong></td>
-                <td>Tiché šustění ventilátoru</td>
-                <td>Přikývnutí od markeťačky na protějším křesle</td>
-                <td>„18GB je ideální poměr cena / výkon.“</td>
-              </tr>
-              <tr>
-                <td class="tier-badge-cell rank-b">B</td>
-                <td><strong>ShitBook Air 15″ M2/M3</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">16GB RAM · 512GB SSD · Midnight</span></td>
-                <td><strong style="color:#30d158;">6.2 / 10</strong></td>
-                <td>Pasivní ticho (hřeje do stehen)</td>
-                <td>Neutrální pohled, považují tě za studenta</td>
-                <td>„Je lehký a má velký displej, mně to stačí.“</td>
-              </tr>
-              <tr>
-                <td class="tier-badge-cell rank-c">C</td>
-                <td><strong>ShitBook Air 13″ M1 Base</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">8GB RAM · 256GB SSD · Rose Gold</span></td>
-                <td><strong style="color:#ff9f0a;">2.1 / 10</strong></td>
-                <td>Disk pláče ve swapu (104 °C)</td>
-                <td>Slečna si raději sedne k pánovi s novinami</td>
-                <td>„8GB na Macu je jako 16GB na PC, četl jsem to!“</td>
-              </tr>
-              <tr>
-                <td class="tier-badge-cell rank-f">F</td>
-                <td><strong>Intel MacBook Pro 2018 Touch Bar</strong><br><span style="font-size:0.76rem;color:var(--text-dim);">Core i9 · Butterfly klávesnice · Silver</span></td>
-                <td><strong style="color:#ff375f;">0.5 / 10</strong></td>
-                <td>86 dB (Bez šamotu nepoužitelné)</td>
-                <td>Barista tě prosí o opuštění prostor kvůli hluku</td>
-                <td>„Touch Bar byl geniální (pokud nemáš cihly z bouračky).“</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         RECENZE Z KARLÍNA & LIBERCE
-         ========================================================================== -->
-    <section class="section" id="recenze">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">Reálné Zkušenosti</div>
-          <h2 class="section-title">Ohlasy z Karlína &amp; Liberce.</h2>
-          <p class="section-desc">
-            Příběhy lidí, kteří vyměnili 8GB copium za Space Black anebo šamotovou teplárnu.
-          </p>
-        </div>
-
-        <div class="reviews-grid reveal">
-          <article class="review-card" style="border-color:rgba(255,214,10,0.4);background:linear-gradient(145deg,rgba(255,214,10,0.06),var(--bg-card));">
-            <div class="review-stars" style="color:#ffd60a;">★★★★★★★★★★★ (11/10)</div>
-            <p class="review-text">
-              „Nechápu, proč lidi v Praze utrácejí 190 tisíc za M4 Max, když si můžou z bouračky přinést dvacet cihel, zasypat je šamotem a keramzitem a nechat starý MacBook běžet na 100 % vytížení. V zimě topím zadarmo, AI se ode mě učí efektivitě a gravitace je jen dočasná nepříjemnost.“
-            </p>
-            <div class="review-author-wrap">
-              <img src="img/mazgal.jpg" alt="Michal Mazgal" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ffd60a;">
-              <div>
-                <span class="review-author" style="color:#ffd60a;">Michal Mazgal</span>
-                <span class="review-location">Liberec · Samonabíjecí Teplárna</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">
-              „Včera jsem poprvé otevřel ShitBook Pro 16 v EMA Espresso Baru. Matný Space Black lak pohltil světlo v místnosti. Během pěti minut se mě dvě slečny zeptaly, jestli jim neudělám audit B2B SaaS startupu. V životě jsem nenapsal řádek kódu. 10/10.“
-            </p>
-            <div class="review-author-wrap">
-              <div class="review-avatar">VK</div>
-              <div>
-                <span class="review-author">Vojtěch K.</span>
-                <span class="review-location">Karlín, Praha 8</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="review-card">
-            <div class="review-stars">★☆☆☆☆</div>
-            <p class="review-text">
-              „Roky jsem žil ve lži s 8GB M1 Air v barvě Rose Gold. Pokaždé, když jsem otevřel Slack a Canvu, naskočila duhová kulička. Pak jsem objevil články Michala Mazgala a zjistil jsem, že ten můj krám může aspoň vytápět kůlnu.“
-            </p>
-            <div class="review-author-wrap">
-              <div class="review-avatar">ML</div>
-              <div>
-                <span class="review-author">Matěj L.</span>
-                <span class="review-location">Letná, Praha 7</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">
-              „Koupila jsem příteli ShitCloth™ iHadřík Ultra a dvě cihly z bouračky. Notebook už vůbec nezapíná. Jenom leští logo a staví na stole miniaturní Trombeho stěnu. Nikdy nebyl šťastnější.“
-            </p>
-            <div class="review-author-wrap">
-              <div class="review-avatar">KN</div>
-              <div>
-                <span class="review-author">Kristýna N.</span>
-                <span class="review-location">Holešovice, Praha 7</span>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -912,234 +587,24 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="brand-title" style="font-size:1.15rem;">SKAPLAR <span>SHITBOOK</span></div>
-          <p>
-            Satirický manifest a e-shop mapující hypergamii MacBooků a termodynamiku samonabíjecích tepláren Michala Mazgala. Navrženo v Cupertinu i v Liberci.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Obchod</h4>
-          <ul class="footer-links">
-            <li><a href="#modely">MazgalBook Pro Šamot</a></li>
-            <li><a href="#modely">ShitBook Pro 16″ Max</a></li>
-            <li><a href="#modely">ShitBook Air 13″ Incel</a></li>
-            <li><a href="#modely">Šamotový Akumulátor</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Manifest</h4>
-          <ul class="footer-links">
-            <li><a href="#bento">8GB Swap Simulátor</a></li>
-            <li><a href="#diagram">Diagram Hypergamie</a></li>
-            <li><a href="#aura">Mazgal &amp; FYP 2026</a></li>
-            <li><a href="#kalkulacka">SMV Test</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title">Archiv</h4>
-          <ul class="footer-links">
-            <li>
-              <a class="footer-original-link" href="original.html">
-                <span>🔁 Skaplar Náramek (Původní web)</span>
-              </a>
-            </li>
-            <li style="margin-top:0.6rem;font-size:0.78rem;color:var(--text-dim);">
-              Původní web modulárního náramku je zálohován a plně funkční.
-            </li>
-          </ul>
-        </div>
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div style="display:flex;align-items:center;gap:0.8rem;">
+        <span class="brand__word" style="font-size:0.84rem;color:var(--ink);">SKAPLAR</span>
+        <span>· Modulární chytrý náramek bez displeje · 2026</span>
       </div>
 
-      <div class="footer-bottom">
-        <div>© 2026 Skaplar.com × Michal Mazgal Liberec Thermal Labs.</div>
-        <button class="secret-build-trigger" id="secretBuildTrigger" type="button" title="Otevřít profil Michala Mazgala">
-          ShitBookOS 26.4 · Build 26M-MAZGAL (Klikni pro Kernel Secret)
-        </button>
+      <div class="foot__links">
+        <a href="#filozofie">Filozofie</a>
+        <a href="#konstrukce">Konstrukce</a>
+        <a href="#moduly">Moduly</a>
+        <a href="#konfigurator">Konfigurátor</a>
+        <a href="#edice">Edice</a>
+        <a href="#waitlist">Waitlist</a>
       </div>
     </div>
   </footer>
 
-  <!-- FLOATING MICHAL MAZGAL MEME CHIP -->
-  <button class="mazgal-floating-chip" id="floatingMazgalChip" type="button" title="Otevřít spis Michala Mazgala">
-    <img src="img/mazgal.jpg" alt="Michal Mazgal">
-    <div class="mazgal-chip-meta">
-      <span class="mazgal-chip-title">🧱 Michal Mazgal</span>
-      <span class="mazgal-chip-sub">Teplárna: 104°C · SMV ∞</span>
-    </div>
-  </button>
-
-  <!-- ==========================================================================
-       MODALS & DRAWERS
-       ========================================================================== -->
-
-  <!-- PRODUCT CONFIGURATOR MODAL -->
-  <div class="modal-overlay" id="configModalOverlay" role="dialog" aria-modal="true" aria-labelledby="configTitle">
-    <div class="config-modal">
-      <button class="modal-close-btn" id="configCloseBtn" type="button" aria-label="Zavřít konfigurátor">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-
-      <div class="config-header">
-        <img class="config-preview-img" id="configPreviewImg" src="img/shitbook_pro_spaceblack.jpg" alt="Náhled produktu">
-        <div>
-          <h2 class="config-product-title" id="configTitle">Konfigurace</h2>
-          <p class="config-product-sub" id="configSub">Nastav parametry pro maximální dominanci</p>
-        </div>
-      </div>
-
-      <div id="configBody"></div>
-
-      <div class="config-bottom-bar">
-        <div>
-          <div style="font-size:0.7rem;color:var(--text-dim);text-transform:uppercase;">Celková cena flexu</div>
-          <div class="config-total-price" id="configTotalPrice">0 Kč</div>
-          <div style="font-size:0.78rem;color:var(--accent-cyan);font-weight:600;margin-top:2px;" id="configSmvScore">SMV: 9.9 / 10</div>
-        </div>
-        <button class="btn-primary" id="configAddToCartBtn" type="button">
-          <span>Vložit do košíku</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SHOPPING CART DRAWER -->
-  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartDrawerTitle">
-    <div class="cart-drawer-head">
-      <div>
-        <h3 class="cart-drawer-title" id="cartDrawerTitle">Váš nákupní košík flexu</h3>
-        <div id="cartAvgSmv" style="font-size:0.72rem;color:var(--accent-cyan);font-family:var(--font-mono);margin-top:2px;"></div>
-      </div>
-      <button class="modal-close-btn" id="cartDrawerClose" type="button" aria-label="Zavřít košík">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div class="cart-items-list" id="cartItemsList"></div>
-
-    <div class="cart-empty-state" id="cartEmptyState">
-      <div style="font-size:3rem;margin-bottom:1rem;">🛒</div>
-      <p style="font-weight:600;color:var(--text-main);">Váš košík zeje prázdnotou</p>
-      <p style="font-size:0.84rem;margin-top:0.4rem;">Přidejte si ShitBook Pro nebo Mazgalův Šamotový Akumulátor.</p>
-    </div>
-
-    <div class="cart-drawer-footer" id="cartDrawerFooter" style="display:none;">
-      <div class="promo-code-wrap">
-        <input class="promo-input" id="promoInput" type="text" placeholder="Kód: MAZGAL, SAMOT, COPIUM, 8GB">
-        <button class="promo-btn" id="promoApplyBtn" type="button">Použít</button>
-      </div>
-
-      <div class="cart-total-row">
-        <span>Mezisoučet:</span>
-        <span id="cartSubtotal">0 Kč</span>
-      </div>
-
-      <div class="cart-total-row" id="cartDiscountRow" style="display:none;color:var(--accent-rose);"></div>
-
-      <div class="cart-total-row" style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border-subtle);">
-        <span style="font-weight:700;color:var(--text-main);">Celkem k úhradě:</span>
-        <span class="cart-total-grand" id="cartGrandTotal">0 Kč</span>
-      </div>
-
-      <button class="btn-checkout" id="cartCheckoutBtn" type="button">
-        Dokončit flex (Splátky životem) &rarr;
-      </button>
-      <div style="text-align:center;font-size:0.7rem;color:var(--text-dim);margin-top:0.6rem;">
-        Bezpečný nákup · Garance libereckého šamotu
-      </div>
-    </div>
-  </aside>
-
-  <!-- CHECKOUT SUCCESS MODAL -->
-  <div class="modal-overlay" id="checkoutSuccessModal" role="dialog" aria-modal="true">
-    <div class="config-modal checkout-modal">
-      <div class="success-icon-wrap">✓</div>
-      <h2 style="font-size:1.75rem;font-weight:800;margin-bottom:0.5rem;">Objednávka #69420 přijata!</h2>
-      <p style="color:var(--text-muted);font-size:0.94rem;margin-bottom:1.5rem;line-height:1.6;">
-        Gratulujeme! Váš nový ShitBook (spolu se 40 kg šamotové drti) míří z Liberce do Karlína.<br><br>
-        <strong>Váš nový SMV je 11.0 / 10 (Požehnáno Michalem Mazgalem).</strong>
-      </p>
-
-      <div style="background:rgba(0,0,0,0.35);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1rem;margin-bottom:1.5rem;font-family:var(--font-mono);font-size:0.78rem;text-align:left;">
-        <div>&gt; transakce: <strong>POTVRZENA</strong></div>
-        <div>&gt; platba: <strong>Zástava rodného domu + 20 cihel z bouračky</strong></div>
-        <div>&gt; protokol: <strong>MAZGAL_TROMBE_V3</strong></div>
-        <div>&gt; aura_liberec_karlin: <strong>+999 999 999 BODŮ</strong></div>
-      </div>
-
-      <button class="btn-primary" id="checkoutCloseBtn" type="button" style="width:100%;">
-        Přejít zatopit do kavárny &rarr;
-      </button>
-    </div>
-  </div>
-
-  <!-- MICHAL MAZGAL ("ONE MORE THING...") MODAL -->
-  <div class="modal-overlay" id="mazgalSecretModal" role="dialog" aria-modal="true" aria-labelledby="mazgalTitle">
-    <div class="config-modal mazgal-modal">
-      <button class="modal-close-btn" id="mazgalCloseBtn" type="button" aria-label="Zavřít profil Michala Mazgala">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-
-      <div class="mazgal-classified-pill">
-        <span>🧱</span>
-        <span>LIBEREC KERNEL · ONE MORE THING...</span>
-      </div>
-
-      <h2 id="mazgalTitle" style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:0.25rem;">
-        Michal Mazgal Edition
-      </h2>
-      <p style="color:#a1a1aa;font-size:0.88rem;margin-bottom:1rem;">
-        Český kutil, vizionář alternativní fyziky, stavitel samonabíjecích tepláren a guru efektivní AI na Médium.cz.
-      </p>
-
-      <div class="mazgal-portrait-wrap">
-        <img src="img/mazgal.jpg" alt="Michal Mazgal">
-      </div>
-
-      <div style="font-family:var(--font-mono);font-size:0.84rem;color:#ffd60a;font-weight:700;">
-        SMV SKÓRE: ∞ / 10 (INTEGER OVERFLOW) · AURA: +999 999 999
-      </div>
-
-      <div class="mazgal-specs">
-        <div class="mazgal-spec-box">
-          <div class="mazgal-spec-label">Samonabíjecí Teplárna</div>
-          <div class="mazgal-spec-val">Šamotová drť + keramzit + cihly z bouračky uchovají 104°C z 8GB Airu až do jara.</div>
-        </div>
-        <div class="mazgal-spec-box">
-          <div class="mazgal-spec-label">Termální Chlazení</div>
-          <div class="mazgal-spec-val">Trombeho stěna &amp; 100% pasivní chlazení bez trička.</div>
-        </div>
-        <div class="mazgal-spec-box">
-          <div class="mazgal-spec-label">Alternativní Fyzika &amp; AI</div>
-          <div class="mazgal-spec-val">Vlastní výpočetní architektura a blogy na Médium.cz.</div>
-        </div>
-        <div class="mazgal-spec-box">
-          <div class="mazgal-spec-label">Dominance v Karlíně</div>
-          <div class="mazgal-spec-val">Majitelé M4 Max dobrovolně vstávají od zásuvky.</div>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:0.5rem;">
-        <button class="btn-primary" id="activateMazgalProtocolBtn" type="button" style="background:linear-gradient(135deg,#ffd60a,#f59e0b);color:#000;font-weight:800;">
-          👑 Aktivovat Mazgal Mode + Přidat Relikvii do košíku
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- LIVE TOAST -->
-  <div class="live-toast" id="liveToast" role="status" aria-live="polite">
-    <span class="toast-icon">🧱</span>
-    <span class="toast-message">Michal Mazgal právě nabil Trombeho stěnu odpadním teplem z MacBooku.</span>
-  </div>
-
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

@@ -634,12 +634,13 @@ a {
    ========================================================================== */
 .studio-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  gap: 4rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: start;
 }
 .studio-viewport {
-  position: relative;
+  position: sticky;
+  top: 76px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -654,7 +655,7 @@ a {
 }
 .studio-canvas {
   width: 100%;
-  max-width: 570px;
+  max-width: 540px;
   height: auto;
   aspect-ratio: 570 / 428;
 }
@@ -686,9 +687,10 @@ a {
 }
 
 .studio-metrics {
-  display: flex;
-  justify-content: center;
-  gap: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  text-align: center;
   margin-top: 1.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.10);
@@ -1160,8 +1162,15 @@ a {
   .clamshell-steps { grid-template-columns: 1fr; gap: 1.75rem; }
   .macro-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 820px) {
-  .studio-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+@media (max-width: 860px) {
+  .studio-wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .studio-viewport {
+    position: relative;
+    top: 0;
+    padding: 1.25rem 1rem 1.25rem;
+  }
+  .studio-canvas { max-width: 380px; }
+  .studio-metrics { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 }
 @media (max-width: 720px) {
   .nav__links {
@@ -1179,8 +1188,17 @@ a {
   }
   .nav__links.is-open { display: flex; }
   .nav__burger { display: grid; }
-  .band { padding: 5.5rem 0; }
+  .band { padding: 5rem 0; }
+  .showcase { padding: 4rem 0 5.5rem; }
   .eco-grid { grid-template-columns: 1fr; }
   .openpod-specs { grid-template-columns: 1fr; gap: 1rem; }
-  .showcase__arrow { width: 40px; height: 40px; }
+  .showcase__arrow { width: 42px; height: 42px; font-size: 1.3rem; }
+  .showcase__arrow--prev { left: 0.5rem; }
+  .showcase__arrow--next { right: 0.5rem; }
+  .part-tabs { gap: 0.4rem; }
+  .part-tab { padding: 0.5rem 0.85rem; font-size: 0.8rem; }
+  .icon-choices { grid-template-columns: repeat(2, 1fr); }
+  .swatch-btn { width: 36px; height: 36px; }
+  .studio-cta-row { flex-direction: column; align-items: stretch; text-align: center; }
+  .studio-cta-row .btn, .studio-cta-row .link-chevron { justify-content: center; }
 }

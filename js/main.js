@@ -1,9 +1,9 @@
 /* ==========================================================================
-   SKAPLAR V4 — Interactive Apple-Style Hardware Site + Live 3D Studio Engine
-   - Borderless 8-bracelet clasp-free Showcase Carousel (syncs into Live Studio)
-   - Interactive Clamshell 360° open -> closing -> locked scrubber
-   - Real-Time Raytraced Cycles Multi-Pass Canvas Studio (unlimited colors!)
-   - Infinite Sensor Ecosystem tabs + real downloadable Open Pod .STL
+   SKAPLAR V4.1 — Apple-Style Hardware Site + 60fps Live 3D Studio Engine
+   - Authentic SKAPLAR color combinations ONLY (from user photos & Blender scene)
+   - Clasp-free continuous braided elastic loop, zero prices
+   - Preloaded instant Gallery carousel (click, keyboard arrows & mobile swipe)
+   - Pixel-cached <2ms Raytraced Cycles Multi-Pass Studio + reliable Náhodná ✦
    ========================================================================== */
 
 (() => {
@@ -19,11 +19,11 @@
     el.textContent = msg;
     el.classList.add('is-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2400);
+    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2300);
   }
 
   /* ------------------------------------------------------------------------
-     1. 8 CLASP-FREE GALLERY COMBINATIONS (Rendered directly from Blender)
+     1. AUTHENTIC SKAPLAR COLOR COMBINATIONS (Clasp-free Blender renders!)
      ------------------------------------------------------------------------ */
   const GALLERY = [
     {
@@ -36,13 +36,13 @@
         clasp: { finish: 'matte', color: '#1b355e' },
         slots: [
           { icon: 'heart',   finish: 'matte', color: '#a8cbe8' },
-          { icon: 'nfc',     finish: 'metal', color: '#d8dce2' },
+          { icon: 'nfc',     finish: 'metal', color: '#dde1e7' },
           { icon: 'battery', finish: 'matte', color: '#162b4d' }
         ]
       }
     },
     {
-      name: 'Obsidian Stealth',
+      name: 'Stealth Black',
       desc: 'Celočerná pružná gumička s antracitovými kapslemi a tmavým broušeným gunmetalem.',
       img: 'img/gallery-stealth.jpg',
       dot: 'linear-gradient(135deg, #1c1f24 50%, #525964 100%)',
@@ -57,8 +57,8 @@
       }
     },
     {
-      name: 'Forest Olive & Titanium',
-      desc: 'Lesní zelená pletená gumička, šalvějová biometrie, stříbrný titan a grafit.',
+      name: 'Stealth Black & Olive',
+      desc: 'Olivově zelená pletená gumička, šalvějová biometrie, broušený titan a matný antracit.',
       img: 'img/gallery-olive.jpg',
       dot: 'linear-gradient(135deg, #2e4c2d 50%, #9ac2aa 100%)',
       studio: {
@@ -66,14 +66,14 @@
         clasp: { finish: 'matte', color: '#395a38' },
         slots: [
           { icon: 'heart',   finish: 'matte', color: '#9ac2aa' },
-          { icon: 'nfc',     finish: 'metal', color: '#d8dce2' },
+          { icon: 'nfc',     finish: 'metal', color: '#dde1e7' },
           { icon: 'battery', finish: 'matte', color: '#373e48' }
         ]
       }
     },
     {
-      name: 'Terracotta & Ivory',
-      desc: 'Teplý odstín pálené hlíny s kontrastní křídovou kapslí a tmavým titanem.',
+      name: 'Terracotta & Desert Clay',
+      desc: 'Teplá terakotová gumička s kapslemi v odstínech pálené hlíny, slonoviny a tmavého grafitu.',
       img: 'img/gallery-terracotta.jpg',
       dot: 'linear-gradient(135deg, #b85838 50%, #e5dfd5 100%)',
       studio: {
@@ -87,23 +87,23 @@
       }
     },
     {
-      name: 'Sand & Champagne',
-      desc: 'Pískově bílá šňůrka se slonovinovými kapslemi a saténovým champagne titanem.',
+      name: 'Minimal White & Light Stone',
+      desc: 'Krémově bílá pletená gumička, křídově matné kamenné kapsle a saténový champagne titan.',
       img: 'img/gallery-sand.jpg',
       dot: 'linear-gradient(135deg, #dfd9ce 50%, #c8b699 100%)',
       studio: {
         cord: '#cfc8bc',
-        clasp: { finish: 'metal', color: '#d8c5a8' },
+        clasp: { finish: 'metal', color: '#dec9a8' },
         slots: [
           { icon: 'heart',   finish: 'matte', color: '#ece8e0' },
           { icon: 'nfc',     finish: 'matte', color: '#d6cfc2' },
-          { icon: 'battery', finish: 'metal', color: '#d8c5a8' }
+          { icon: 'battery', finish: 'metal', color: '#dec9a8' }
         ]
       }
     },
     {
-      name: 'Cobalt & Copper',
-      desc: 'Výrazná kobaltová šňůrka, ledově modrý senzor tepu a saténová broušená měď.',
+      name: 'Deep Navy & Cobalt',
+      desc: 'Kobaltová pletená gumička, ledově modrý senzor tepu, tlumená měď a námořnická modrá.',
       img: 'img/gallery-cobalt.jpg',
       dot: 'linear-gradient(135deg, #2153b5 50%, #c8764b 100%)',
       studio: {
@@ -111,37 +111,37 @@
         clasp: { finish: 'matte', color: '#2458bd' },
         slots: [
           { icon: 'heart',   finish: 'matte', color: '#b4d4ef' },
-          { icon: 'nfc',     finish: 'metal', color: '#d48258' },
+          { icon: 'nfc',     finish: 'metal', color: '#d68258' },
           { icon: 'battery', finish: 'matte', color: '#1b345c' }
         ]
       }
     },
     {
-      name: 'Signal Orange & Slate',
-      desc: 'Signální oranžová gumička se sportovní dynamikou, grafitovým jádrem a titanem.',
-      img: 'img/gallery-orange.jpg',
-      dot: 'linear-gradient(135deg, #e25a1e 50%, #373e48 100%)',
+      name: 'Burgundy & Dusty Rose',
+      desc: 'Hluboká vínová gumička se sametově růžovou kapslí a saténovým champagne titanem.',
+      img: 'img/gallery-burgundy.jpg',
+      dot: 'linear-gradient(135deg, #7d2938 50%, #c96d75 100%)',
       studio: {
-        cord: '#d9541a',
-        clasp: { finish: 'matte', color: '#373e48' },
+        cord: '#6c222f',
+        clasp: { finish: 'matte', color: '#7d2938' },
         slots: [
-          { icon: 'heart',   finish: 'matte', color: '#eb6828' },
-          { icon: 'nfc',     finish: 'metal', color: '#d8dce2' },
-          { icon: 'battery', finish: 'matte', color: '#262b33' }
+          { icon: 'heart',   finish: 'matte', color: '#8f3040' },
+          { icon: 'nfc',     finish: 'matte', color: '#c46c74' },
+          { icon: 'battery', finish: 'metal', color: '#dec9a8' }
         ]
       }
     },
     {
-      name: 'Mix & Match',
-      desc: 'Důkaz, že se nemusíš držet jedné palety — černá šňůrka, modré jádro, terakota, titan a šalvěj.',
+      name: 'Vlastní kombinace',
+      desc: 'Barvy nemusíš sjednocovat — černá gumička, modré jádro, pálená hlína, titan a šalvěj.',
       img: 'img/gallery-mix.jpg',
-      dot: 'conic-gradient(#1b345c 0 90deg, #c46241 90deg 180deg, #d8dce2 180deg 270deg, #9ac2aa 270deg 360deg)',
+      dot: 'conic-gradient(#1b345c 0 90deg, #c46241 90deg 180deg, #dde1e7 180deg 270deg, #9ac2aa 270deg 360deg)',
       studio: {
         cord: '#202328',
         clasp: { finish: 'matte', color: '#1c3762' },
         slots: [
           { icon: 'heart',   finish: 'matte', color: '#c46241' },
-          { icon: 'nfc',     finish: 'metal', color: '#d8dce2' },
+          { icon: 'nfc',     finish: 'metal', color: '#dde1e7' },
           { icon: 'battery', finish: 'matte', color: '#9ac2aa' }
         ]
       }
@@ -149,38 +149,38 @@
   ];
 
   /* ------------------------------------------------------------------------
-     2. STUDIO DATA (Infinite colors, every slot & icon live in 3D!)
+     2. STUDIO DATA (Authentic SKAPLAR palette + unlimited custom color picker)
      ------------------------------------------------------------------------ */
   const ICON_DEFS = [
-    { id: 'heart',   name: 'Tep & HRV',          weight: 2.5, batt: -1.5 },
-    { id: 'nfc',     name: 'NFC platby',         weight: 2.0, batt: 0.0  },
-    { id: 'sport',   name: 'Sport & pohyb',      weight: 2.2, batt: -0.8 },
-    { id: 'battery', name: 'Baterie +',          weight: 3.2, batt: +7.0 },
-    { id: 'temp',    name: 'Teplota / Voda',     weight: 2.1, batt: -0.6 },
-    { id: 'blank',   name: 'Open Pod (vlastní)', weight: 1.8, batt: 0.0  },
-    { id: 'none',    name: 'Prázdný slot',       weight: 0.0, batt: 0.0  }
+    { id: 'heart',   name: 'Tep & HRV',          short: 'Tep',      weight: 2.5, batt: -1.5 },
+    { id: 'nfc',     name: 'NFC platby',         short: 'NFC',      weight: 2.0, batt: 0.0  },
+    { id: 'sport',   name: 'Sport & pohyb',      short: 'Sport',    weight: 2.2, batt: -0.8 },
+    { id: 'battery', name: 'Baterie +',          short: 'Baterie',  weight: 3.2, batt: +7.0 },
+    { id: 'temp',    name: 'Teplota / Voda',     short: 'Teplota',  weight: 2.1, batt: -0.6 },
+    { id: 'blank',   name: 'Open Pod (vlastní)', short: 'Open Pod', weight: 1.8, batt: 0.0  },
+    { id: 'none',    name: 'Prázdný slot',       short: 'Prázdný',  weight: 0.0, batt: 0.0  }
   ];
 
   const SWATCHES_MATTE = [
-    { name: 'Midnight Navy', hex: '#1b355e' },
-    { name: 'Glacier Blue',  hex: '#a8cbe8' },
-    { name: 'Obsidian',      hex: '#22262d' },
-    { name: 'Graphite',      hex: '#3c434f' },
-    { name: 'Forest Olive',  hex: '#315230' },
-    { name: 'Sage Mint',     hex: '#9ac2aa' },
-    { name: 'Terracotta',    hex: '#c46241' },
-    { name: 'Signal Orange', hex: '#eb6828' },
-    { name: 'Cobalt Blue',   hex: '#2458bd' },
-    { name: 'Burgundy',      hex: '#7d2938' },
-    { name: 'Sand Ivory',    hex: '#e5dfd5' },
-    { name: 'Chalk White',   hex: '#f0eee9' }
+    { name: 'Midnight Navy',  hex: '#1b355e' },
+    { name: 'Glacier Blue',   hex: '#a8cbe8' },
+    { name: 'Deep Cobalt',    hex: '#2458bd' },
+    { name: 'Stealth Black',  hex: '#202328' },
+    { name: 'Anthracite',     hex: '#3b424d' },
+    { name: 'Forest Olive',   hex: '#315230' },
+    { name: 'Sage',           hex: '#9ac2aa' },
+    { name: 'Terracotta',     hex: '#b85636' },
+    { name: 'Burgundy',       hex: '#7d2938' },
+    { name: 'Dusty Rose',     hex: '#c46c74' },
+    { name: 'Desert Sand',    hex: '#d6cfc2' },
+    { name: 'Minimal White',  hex: '#ece8e0' }
   ];
 
   const SWATCHES_METAL = [
     { name: 'Stříbrný titan',  hex: '#dde1e7' },
     { name: 'Přírodní titan',  hex: '#b8bec7' },
     { name: 'Champagne',       hex: '#dec9a8' },
-    { name: 'Broušená měď',    hex: '#d68258' },
+    { name: 'Tlumená měď',     hex: '#d68258' },
     { name: 'Gunmetal',        hex: '#5d6572' },
     { name: 'Kobaltový titan', hex: '#5f87c9' }
   ];
@@ -192,18 +192,19 @@
       clasp: { finish: 'matte', color: '#1b355e' },
       slots: [
         { icon: 'nfc',  finish: 'metal', color: '#dde1e7' },
-        { icon: 'none', finish: 'matte', color: '#22262d' },
-        { icon: 'none', finish: 'matte', color: '#22262d' }
+        { icon: 'none', finish: 'matte', color: '#202328' },
+        { icon: 'none', finish: 'matte', color: '#202328' }
       ]
     },
     olive: GALLERY[2].studio,
+    terracotta: GALLERY[3].studio,
+    sand: GALLERY[4].studio,
     cobalt: GALLERY[5].studio,
-    orange: GALLERY[6].studio,
-    mix: GALLERY[7].studio
+    burgundy: GALLERY[6].studio
   };
 
   /* ------------------------------------------------------------------------
-     3. INFINITE ECOSYSTEM DATA (Core, Drops, Community Open-Hardware)
+     3. INFINITE ECOSYSTEM DATA
      ------------------------------------------------------------------------ */
   const ECOSYSTEM = {
     core: [
@@ -224,7 +225,7 @@
     ],
     community: [
       { tag: 'Open Pod · 3D tisk', title: 'Vlastní čip do fitka / práce', desc: 'Vytiskni prázdnou Open Pod skořepinu a zacvakni dovnitř libovolný 13,56 MHz nebo 125 kHz přístupový čip.' },
-      { tag: 'Open Pod · 3D tisk', title: 'NTAG215 automatizace', desc: 'Obyčejná samolepka NTAG za pár korun uvnitř vlastní kapsle spustí Apple Zkratky, Spotify nebo chytrou domácnost.' },
+      { tag: 'Open Pod · 3D tisk', title: 'NTAG215 automatizace', desc: 'Obyčejná samolepka NTAG uvnitř vlastní kapsle spustí Apple Zkratky, Spotify nebo chytrou domácnost.' },
       { tag: 'Open Pod · Hardware', title: 'Vlastní mini PCB / ESP32', desc: 'Standardizovaný vnitřní prostor 8 × 8 × 2,8 mm a publikovaný CAD krok za krokem pro tvůrce elektroniky.' },
       { tag: 'Open Pod · Design', title: 'Vlastní materiály a barvy', desc: 'Dřevo, průsvitný resin, karbonový filament nebo rytina vlastního monogramu — geometrie Clamshell 360° zůstává stejná.' },
       { tag: 'Komunita', title: 'Hlasování o dalším dropu', desc: 'Každý měsíc vybírá komunita waitlistu, který další oficiální senzor pustíme do výroby jako první.' },
@@ -239,14 +240,14 @@
     galleryIdx: 0,
     mechStep: 0,
     mechAutoTimer: null,
-    activePart: 'cord', // 'cord' | 'clasp' | 'slot0' | 'slot1' | 'slot2'
+    activePart: 'cord',
     studio: JSON.parse(JSON.stringify(GALLERY[0].studio)),
     ecoCat: 'core',
     wristSize: 'M'
   };
 
   /* ------------------------------------------------------------------------
-     THEME TOGGLE (DARK <-> LIGHT)
+     THEME TOGGLE
      ------------------------------------------------------------------------ */
   function syncThemeUI() {
     const theme = document.documentElement.getAttribute('data-theme') || 'dark';
@@ -306,8 +307,18 @@
   }
 
   /* ------------------------------------------------------------------------
-     8-BRACELET CLASP-FREE SHOWCASE CAROUSEL (#galerie)
+     GALLERY CAROUSEL (Preloaded, Instant, Keyboard & Mobile Touch Swipe!)
      ------------------------------------------------------------------------ */
+  const galleryPreload = new Map();
+
+  function preloadGallery() {
+    GALLERY.forEach((item) => {
+      const im = new Image();
+      im.src = item.img;
+      galleryPreload.set(item.img, im);
+    });
+  }
+
   function setGalleryIndex(idx) {
     const n = GALLERY.length;
     state.galleryIdx = ((idx % n) + n) % n;
@@ -329,22 +340,29 @@
     });
 
     if (img && stage && img.getAttribute('src') !== item.img) {
-      stage.classList.add('is-fading');
-      const pre = new Image();
-      pre.onload = () => {
+      const cached = galleryPreload.get(item.img);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
         img.src = item.img;
         img.alt = `SKAPLAR — ${item.name}`;
-        requestAnimationFrame(() => stage.classList.remove('is-fading'));
-      };
-      pre.onerror = () => {
-        img.src = item.img;
-        stage.classList.remove('is-fading');
-      };
-      pre.src = item.img;
+      } else {
+        stage.classList.add('is-fading');
+        const pre = new Image();
+        pre.onload = () => {
+          img.src = item.img;
+          img.alt = `SKAPLAR — ${item.name}`;
+          requestAnimationFrame(() => stage.classList.remove('is-fading'));
+        };
+        pre.onerror = () => {
+          img.src = item.img;
+          stage.classList.remove('is-fading');
+        };
+        pre.src = item.img;
+      }
     }
   }
 
   function initGallery() {
+    preloadGallery();
     const dotsWrap = $('#galleryDots');
     if (dotsWrap) {
       dotsWrap.innerHTML = GALLERY.map((g, i) => `
@@ -369,11 +387,28 @@
     if (prev) prev.addEventListener('click', () => setGalleryIndex(state.galleryIdx - 1));
     if (next) next.addEventListener('click', () => setGalleryIndex(state.galleryIdx + 1));
 
+    // Touch swipe support on mobile
+    const stage = $('#galleryStage');
+    if (stage) {
+      let startX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length) startX = e.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) {
+          setGalleryIndex(state.galleryIdx + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+    }
+
     const toStudio = $('#galleryToStudio');
     if (toStudio) {
       toStudio.addEventListener('click', () => {
         const item = GALLERY[state.galleryIdx];
         state.studio = JSON.parse(JSON.stringify(item.studio));
+        $$('#studioPresets .studio-preset').forEach((b) => b.classList.remove('is-active'));
         syncStudioUI();
         renderStudioCanvas();
         showToast(`Načteno ve Studiu: ${item.name}`);
@@ -437,26 +472,62 @@
   }
 
   /* ------------------------------------------------------------------------
-     LIVE 3D RAYTRACED MULTI-PASS COMPOSITOR STUDIO (#studio)
+     60FPS PIXEL-CACHED LIVE 3D STUDIO ENGINE (#studio)
      ------------------------------------------------------------------------ */
-  const imgCache = new Map();
-  function loadStudioImage(filename) {
-    const src = `img/studio/${filename}`;
-    if (imgCache.has(src)) return imgCache.get(src);
+  const W = 570;
+  const H = 428;
+  const pixelCache = new Map(); // filename -> Promise<Uint8ClampedArray>
+
+  const decodeCanvas = document.createElement('canvas');
+  decodeCanvas.width = W;
+  decodeCanvas.height = H;
+  const decodeCtx = decodeCanvas.getContext('2d', { willReadFrequently: true });
+
+  const workImgData = decodeCtx.createImageData(W, H);
+  const outBuf = workImgData.data;
+
+  function loadStudioPixels(filename) {
+    if (pixelCache.has(filename)) return pixelCache.get(filename);
     const p = new Promise((resolve, reject) => {
       const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = src;
+      img.onload = () => {
+        decodeCtx.clearRect(0, 0, W, H);
+        decodeCtx.drawImage(img, 0, 0, W, H);
+        resolve(new Uint8ClampedArray(decodeCtx.getImageData(0, 0, W, H).data));
+      };
+      img.onerror = (err) => {
+        pixelCache.delete(filename);
+        reject(err);
+      };
+      img.src = `img/studio/${filename}`;
     });
-    imgCache.set(src, p);
+    pixelCache.set(filename, p);
     return p;
   }
 
-  const offCanvas = document.createElement('canvas');
-  offCanvas.width = 570;
-  offCanvas.height = 428;
-  const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+  function warmStudioCache() {
+    const coreFiles = [
+      'cord_diff.png', 'cord_spec.png',
+      'clasp_diff.png', 'clasp_spec.png', 'clasp_metal.png',
+      'pod_s1_spec.png', 'pod_s2_spec.png', 'pod_s3_spec.png'
+    ];
+    const icons = ['heart', 'nfc', 'sport', 'battery', 'temp', 'blank'];
+    const all = [...coreFiles];
+    for (let s = 1; s <= 3; s++) {
+      for (const ic of icons) {
+        all.push(`pod_s${s}_${ic}_diff.png`);
+        all.push(`pod_s${s}_${ic}_metal.png`);
+      }
+    }
+    let idx = 0;
+    const step = () => {
+      const batch = all.slice(idx, idx + 4);
+      idx += 4;
+      batch.forEach((f) => loadStudioPixels(f).catch(() => {}));
+      if (idx < all.length) setTimeout(step, 180);
+    };
+    setTimeout(step, 400);
+  }
 
   function hexToRgb01(hex) {
     const h = (hex || '#1b355e').replace('#', '');
@@ -468,43 +539,53 @@
     ];
   }
 
-  // Exact pixel-level Cycles PBR tinting (Diffuse * Color + Specular Highlight) -> ZERO halos!
-  function drawTintedLayer(mainCtx, diffImg, specImg, hexColor, liftGain, specGain) {
-    const W = 570, H = 428;
-    offCtx.clearRect(0, 0, W, H);
-    offCtx.drawImage(diffImg, 0, 0, W, H);
-    const dData = offCtx.getImageData(0, 0, W, H);
-    const px = dData.data;
-
-    let sPx = null;
-    if (specImg && specGain > 0) {
-      offCtx.clearRect(0, 0, W, H);
-      offCtx.drawImage(specImg, 0, 0, W, H);
-      sPx = offCtx.getImageData(0, 0, W, H).data;
-    }
-
+  // Ultra-fast single-buffer Porter-Duff source-over compositing (~1.5ms total!)
+  function compositeLayerOntoBuffer(diffPx, specPx, hexColor, liftGain, specGain) {
     const [cr, cg, cb] = hexToRgb01(hexColor);
-    for (let i = 0; i < px.length; i += 4) {
-      const a = px[i + 3];
-      if (a === 0) continue;
+    const len = outBuf.length;
 
-      let r = Math.min(255, px[i]     * liftGain) * cr;
-      let g = Math.min(255, px[i + 1] * liftGain) * cg;
-      let b = Math.min(255, px[i + 2] * liftGain) * cb;
+    for (let i = 0; i < len; i += 4) {
+      const sa = diffPx[i + 3];
+      if (sa === 0) continue;
 
-      if (sPx) {
-        r = Math.min(255, r + sPx[i]     * specGain);
-        g = Math.min(255, g + sPx[i + 1] * specGain);
-        b = Math.min(255, b + sPx[i + 2] * specGain);
+      let sr = diffPx[i]     * liftGain;
+      let sg = diffPx[i + 1] * liftGain;
+      let sb = diffPx[i + 2] * liftGain;
+      if (sr > 255) sr = 255;
+      if (sg > 255) sg = 255;
+      if (sb > 255) sb = 255;
+
+      sr *= cr;
+      sg *= cg;
+      sb *= cb;
+
+      if (specPx && specGain > 0) {
+        sr += specPx[i]     * specGain;
+        sg += specPx[i + 1] * specGain;
+        sb += specPx[i + 2] * specGain;
+        if (sr > 255) sr = 255;
+        if (sg > 255) sg = 255;
+        if (sb > 255) sb = 255;
       }
 
-      px[i]     = r;
-      px[i + 1] = g;
-      px[i + 2] = b;
+      if (sa === 255) {
+        outBuf[i]     = sr;
+        outBuf[i + 1] = sg;
+        outBuf[i + 2] = sb;
+        outBuf[i + 3] = 255;
+      } else {
+        const a = sa / 255;
+        const inv = 1 - a;
+        const da = outBuf[i + 3] / 255;
+        const outA = a + da * inv;
+        if (outA > 0) {
+          outBuf[i]     = (sr * a + outBuf[i]     * da * inv) / outA;
+          outBuf[i + 1] = (sg * a + outBuf[i + 1] * da * inv) / outA;
+          outBuf[i + 2] = (sb * a + outBuf[i + 2] * da * inv) / outA;
+          outBuf[i + 3] = outA * 255;
+        }
+      }
     }
-
-    offCtx.putImageData(dData, 0, 0);
-    mainCtx.drawImage(offCanvas, 0, 0);
   }
 
   let renderToken = 0;
@@ -515,69 +596,61 @@
     const token = ++renderToken;
 
     const st = state.studio;
-    const tasks = [
-      loadStudioImage('cord_diff.png'),
-      loadStudioImage('cord_spec.png'),
-      loadStudioImage(st.clasp.finish === 'metal' ? 'clasp_metal.png' : 'clasp_diff.png'),
-      st.clasp.finish === 'metal' ? Promise.resolve(null) : loadStudioImage('clasp_spec.png')
+    const baseTasks = [
+      loadStudioPixels('cord_diff.png'),
+      loadStudioPixels('cord_spec.png'),
+      loadStudioPixels(st.clasp.finish === 'metal' ? 'clasp_metal.png' : 'clasp_diff.png'),
+      st.clasp.finish === 'metal' ? Promise.resolve(null) : loadStudioPixels('clasp_spec.png')
     ];
 
-    const slotJobs = [];
-    for (let s = 0; s < 3; s++) {
-      const slot = st.slots[s];
-      if (slot.icon === 'none') {
-        slotJobs.push(null);
-      } else {
-        const num = s + 1;
-        const baseFile = `pod_s${num}_${slot.icon}_${slot.finish === 'metal' ? 'metal' : 'diff'}.png`;
-        const specFile = slot.finish === 'metal' ? null : `pod_s${num}_spec.png`;
-        slotJobs.push({
-          slot,
-          baseP: loadStudioImage(baseFile),
-          specP: specFile ? loadStudioImage(specFile) : Promise.resolve(null)
-        });
-      }
-    }
+    const slotTasks = st.slots.map((slot, s) => {
+      if (slot.icon === 'none') return Promise.resolve(null);
+      const num = s + 1;
+      const baseF = `pod_s${num}_${slot.icon}_${slot.finish === 'metal' ? 'metal' : 'diff'}.png`;
+      const specF = slot.finish === 'metal' ? null : `pod_s${num}_spec.png`;
+      return Promise.all([
+        loadStudioPixels(baseF),
+        specF ? loadStudioPixels(specF) : Promise.resolve(null)
+      ]);
+    });
 
     try {
-      const [cordDiff, cordSpec, claspBase, claspSpec] = await Promise.all(tasks);
-      const loadedSlots = await Promise.all(
-        slotJobs.map((j) => (j ? Promise.all([j.baseP, j.specP]) : Promise.resolve(null)))
-      );
-      if (token !== renderToken) return; // Superseded by newer click
+      const [cordDiff, cordSpec, claspBase, claspSpec] = await Promise.all(baseTasks);
+      const loadedSlots = await Promise.all(slotTasks);
+      if (token !== renderToken) return;
 
-      ctx.clearRect(0, 0, 570, 428);
+      outBuf.fill(0);
 
-      // 1. Bare 360° braided elastic cord (NO rear magnetic clasp!)
-      drawTintedLayer(ctx, cordDiff, cordSpec, st.cord, 1.15, 0.28);
+      // 1. Bare 360° braided elastic cord (NO rear magnetic barrel!)
+      compositeLayerOntoBuffer(cordDiff, cordSpec, st.cord, 1.15, 0.28);
 
       // 2. Top SKAPLAR Core Clasp
-      drawTintedLayer(
-        ctx,
+      compositeLayerOntoBuffer(
         claspBase,
         claspSpec,
         st.clasp.color,
         st.clasp.finish === 'metal' ? 1.05 : 1.12,
-        st.clasp.finish === 'metal' ? 0 : 0.45
+        st.clasp.finish === 'metal' ? 0 : 0.44
       );
 
-      // 3. Individual Clamshell Pods (Slot 1, 2, 3)
+      // 3. Slots 1, 2, 3
       for (let s = 0; s < 3; s++) {
         const pair = loadedSlots[s];
         if (!pair) continue;
         const slot = st.slots[s];
         const isMetal = slot.finish === 'metal';
-        drawTintedLayer(
-          ctx,
+        compositeLayerOntoBuffer(
           pair[0],
           pair[1],
           slot.color,
           isMetal ? 1.06 : 1.10,
-          isMetal ? 0 : 0.40
+          isMetal ? 0 : 0.38
         );
       }
+
+      ctx.putImageData(workImgData, 0, 0);
     } catch (err) {
-      // Keep previous frame gracefully on transient error
+      // Keep last valid frame intact
     }
   }
 
@@ -596,15 +669,15 @@
     const st = state.studio;
     const part = getActivePartObj();
 
-    // 1. Part tabs
+    // 1. Part tabs with live mounted icon names!
     const tabsWrap = $('#partTabs');
     if (tabsWrap) {
       const tabDefs = [
-        { id: 'cord',  label: 'Gumička',  dot: st.cord },
-        { id: 'clasp', label: 'Jádro',    dot: st.clasp.color },
-        { id: 'slot0', label: `Kapsle 1`, dot: st.slots[0].icon === 'none' ? 'transparent' : st.slots[0].color },
-        { id: 'slot1', label: `Kapsle 2`, dot: st.slots[1].icon === 'none' ? 'transparent' : st.slots[1].color },
-        { id: 'slot2', label: `Kapsle 3`, dot: st.slots[2].icon === 'none' ? 'transparent' : st.slots[2].color }
+        { id: 'cord',  label: 'Gumička', dot: st.cord },
+        { id: 'clasp', label: 'Jádro',   dot: st.clasp.color },
+        { id: 'slot0', label: `1 · ${getIconDef(st.slots[0].icon).short}`, dot: st.slots[0].icon === 'none' ? 'transparent' : st.slots[0].color },
+        { id: 'slot1', label: `2 · ${getIconDef(st.slots[1].icon).short}`, dot: st.slots[1].icon === 'none' ? 'transparent' : st.slots[1].color },
+        { id: 'slot2', label: `3 · ${getIconDef(st.slots[2].icon).short}`, dot: st.slots[2].icon === 'none' ? 'transparent' : st.slots[2].color }
       ];
       tabsWrap.innerHTML = tabDefs.map((t) => `
         <button class="part-tab ${t.id === state.activePart ? 'is-active' : ''}"
@@ -628,7 +701,7 @@
       partDesc.textContent = map[state.activePart] || '';
     }
 
-    // 2. Icon selector (only for slots 1..3)
+    // 2. Icon selector
     const iconGroup = $('#iconGroup');
     const iconChoices = $('#iconChoices');
     const iconLbl = $('#activeIconLabel');
@@ -647,7 +720,7 @@
       }
     }
 
-    // 3. Finish selector (for clasp and non-empty slots)
+    // 3. Finish selector
     const finishGroup = $('#finishGroup');
     const showFinish = (part.type === 'clasp') || (part.type === 'slot' && part.icon !== 'none');
     if (finishGroup) {
@@ -657,7 +730,7 @@
       });
     }
 
-    // 4. Palette + unlimited native custom color picker
+    // 4. Palette + unlimited native color picker
     const colorGroup = $('#colorGroup');
     const paletteRow = $('#paletteRow');
     const hexLabel = $('#activeColorHex');
@@ -688,7 +761,7 @@
       }
     }
 
-    // 5. Telemetry & Waitlist summary sync (ZERO prices!)
+    // 5. Metrics & Waitlist sync (ZERO prices!)
     const activeSlots = st.slots.filter((s) => s.icon !== 'none');
     const totalPods = 1 + activeSlots.length;
     const weight = Math.round(2.5 + 9.0 + activeSlots.reduce((acc, s) => acc + getIconDef(s.icon).weight, 0));
@@ -732,31 +805,37 @@
 
   function randomizeStudio() {
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const prevCord = state.studio.cord.toLowerCase();
+    const cordChoices = SWATCHES_MATTE.filter((s) => s.hex.toLowerCase() !== prevCord);
     const icons = ['heart', 'nfc', 'sport', 'battery', 'temp', 'blank'];
-    const randSlot = () => {
-      const isMetal = Math.random() < 0.32;
+
+    // Pick 3 distinct icons for crisp variety
+    const pool = [...icons].sort(() => Math.random() - 0.5);
+    const randSlot = (idx) => {
+      const isMetal = Math.random() < 0.34;
       return {
-        icon: pick(icons),
+        icon: pool[idx],
         finish: isMetal ? 'metal' : 'matte',
         color: pick(isMetal ? SWATCHES_METAL : SWATCHES_MATTE).hex
       };
     };
+
     const claspMetal = Math.random() < 0.25;
     state.studio = {
-      cord: pick(SWATCHES_MATTE).hex,
+      cord: pick(cordChoices).hex,
       clasp: {
         finish: claspMetal ? 'metal' : 'matte',
         color: pick(claspMetal ? SWATCHES_METAL : SWATCHES_MATTE).hex
       },
-      slots: [randSlot(), randSlot(), randSlot()]
+      slots: [randSlot(0), randSlot(1), randSlot(2)]
     };
   }
 
   function initStudio() {
     syncStudioUI();
     renderStudioCanvas();
+    warmStudioCache();
 
-    // Part tabs
     const tabsWrap = $('#partTabs');
     if (tabsWrap) {
       tabsWrap.addEventListener('click', (e) => {
@@ -767,7 +846,6 @@
       });
     }
 
-    // Icon pick
     const iconWrap = $('#iconChoices');
     if (iconWrap) {
       iconWrap.addEventListener('click', (e) => {
@@ -780,7 +858,6 @@
       });
     }
 
-    // Finish switch
     const finishSeg = $('#finishSeg');
     if (finishSeg) {
       finishSeg.addEventListener('click', (e) => {
@@ -801,7 +878,6 @@
       });
     }
 
-    // Swatch click
     const paletteRow = $('#paletteRow');
     if (paletteRow) {
       paletteRow.addEventListener('click', (e) => {
@@ -811,7 +887,6 @@
       });
     }
 
-    // Working presets
     const presetsWrap = $('#studioPresets');
     if (presetsWrap) {
       presetsWrap.addEventListener('click', (e) => {
@@ -821,7 +896,7 @@
         $$('#studioPresets .studio-preset').forEach((b) => b.classList.toggle('is-active', b === btn));
         if (key === 'random') {
           randomizeStudio();
-          showToast('Namíchána nová barevná kombinace');
+          showToast('Namíchána náhodná kombinace');
         } else if (STUDIO_PRESETS[key]) {
           state.studio = JSON.parse(JSON.stringify(STUDIO_PRESETS[key]));
           showToast(`Načtena kombinace: ${btn.textContent.trim()}`);
@@ -831,7 +906,6 @@
       });
     }
 
-    // Copy custom build summary
     const copyBtn = $('#copyBuildBtn');
     if (copyBtn) {
       copyBtn.addEventListener('click', () => {

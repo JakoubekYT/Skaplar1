@@ -1,0 +1,21 @@
+{
+  "name": "skaplar",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "skaplar.com", "custom_domain": true },
+    { "pattern": "www.skaplar.com", "custom_domain": true }
+  ],
+  "build": {
+    "command": "rm -rf dist && mkdir -p dist && cp -R index.html favicon.svg _headers css js img video dist/"
+  },
+  "assets": {
+    "directory": "./dist"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

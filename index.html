@@ -18,6 +18,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('skaplar-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#ffffff' : '#000000');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -38,6 +51,17 @@
       </nav>
 
       <div class="nav__right">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout světlý a tmavý režim" aria-pressed="false">
+          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="theme-toggle__txt" id="themeTxt">Světlý</span>
+        </button>
+
         <a class="nav__cta" href="#waitlist">Waitlist</a>
 
         <button class="nav__burger" id="navBurger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
@@ -63,6 +87,10 @@
         playsinline
         preload="auto"
         poster="img/gallery-navy.jpg"
+        data-src-dark="video/skaplar-hero-bg.mp4"
+        data-src-light="video/skaplar-hero-bg-light.mp4"
+        data-poster-dark="img/gallery-navy.jpg"
+        data-poster-light="img/hero-light-poster.jpg"
       >
         <source src="video/skaplar-hero-bg.mp4" type="video/mp4">
       </video>
@@ -88,8 +116,8 @@
       <div class="wrap">
         <div class="center-head reveal">
           <div class="kicker">Nekonečno barevných kombinací</div>
-          <h2 class="headline" style="color:#f5f5f7;">Žádné pevné edice. <br>Barvy si mícháš sám.</h2>
-          <p class="subhead" style="color:#a1a1a6;">
+          <h2 class="headline">Žádné pevné edice. <br>Barvy si mícháš sám.</h2>
+          <p class="subhead">
             Jedna pružná 4,6mm pletená gumička bez kovové spony. Kombinuj libovolnou barvu šňůrky s matnými i titanovými kapslemi podle nálady.
           </p>
         </div>
@@ -131,9 +159,9 @@
         </div>
 
         <div class="clamshell-stage reveal" id="mechStage">
-          <img src="img/clamshell-1-open.jpg" data-mech-img="0" class="is-active" alt="Otevřená kapsle SKAPLAR kolem pletené šňůrky" width="1440" height="960">
-          <img src="img/clamshell-2-closing.jpg" data-mech-img="1" alt="Přiložení kapsle na šňůrku" width="1440" height="960">
-          <img src="img/clamshell-3-locked.jpg" data-mech-img="2" alt="Plně zaklapnutá kapsle SKAPLAR" width="1440" height="960">
+          <img src="img/clamshell-1-open.jpg" data-src-dark="img/clamshell-1-open.jpg" data-src-light="img/clamshell-1-open-light.jpg" data-mech-img="0" class="is-active" alt="Otevřená kapsle SKAPLAR kolem pletené šňůrky" width="1440" height="960">
+          <img src="img/clamshell-2-closing.jpg" data-src-dark="img/clamshell-2-closing.jpg" data-src-light="img/clamshell-2-closing-light.jpg" data-mech-img="1" alt="Přiložení kapsle na šňůrku" width="1440" height="960">
+          <img src="img/clamshell-3-locked.jpg" data-src-dark="img/clamshell-3-locked.jpg" data-src-light="img/clamshell-3-locked-light.jpg" data-mech-img="2" alt="Plně zaklapnutá kapsle SKAPLAR" width="1440" height="960">
         </div>
 
         <div class="clamshell-controls reveal">
@@ -304,25 +332,25 @@
 
         <div class="macro-grid">
           <article class="macro-item reveal">
-            <img src="img/macro-nfc.jpg" alt="Broušený titanový NFC modul SKAPLAR" loading="lazy" width="1920" height="1080">
+            <img src="img/macro-nfc.jpg" data-src-dark="img/macro-nfc.jpg" data-src-light="img/macro-nfc-light.jpg" alt="Broušený titanový NFC modul SKAPLAR" loading="lazy" width="1920" height="1080">
             <h3>Saténový broušený titan</h3>
             <p>Podélný jemný brus tlumí ostré odlesky. Pasivní NFC kapsle funguje pro platby, dveřní čipy i vizitku bez baterie.</p>
           </article>
 
           <article class="macro-item reveal">
-            <img src="img/macro-clasp.jpg" alt="Hlavní kapsle SKAPLAR v hloubkové ražbě" loading="lazy" width="1920" height="1080">
+            <img src="img/macro-clasp.jpg" data-src-dark="img/macro-clasp.jpg" data-src-light="img/macro-clasp-light.jpg" alt="Hlavní kapsle SKAPLAR v hloubkové ražbě" loading="lazy" width="1920" height="1080">
             <h3>Hlavní jádro SKAPLAR</h3>
             <p>Prodloužená zahnutá kapsle kopíruje zápěstí, nese decentní ražbu loga a tiše synchronizuje data do aplikace.</p>
           </article>
 
           <article class="macro-item reveal">
-            <img src="img/macro-heart.jpg" alt="Sametově matná biometrická kapsle tepu" loading="lazy" width="1600" height="900">
+            <img src="img/macro-heart.jpg" data-src-dark="img/macro-heart.jpg" data-src-light="img/macro-heart-light.jpg" alt="Sametově matná biometrická kapsle tepu" loading="lazy" width="1600" height="900">
             <h3>Sametový soft-touch mat</h3>
             <p>Odolný proti otiskům, jemně ztmavený uvnitř ražby ikony. Ze spodní strany čistá hladká plocha pro PPG optiku.</p>
           </article>
 
           <article class="macro-item reveal">
-            <img src="img/macro-battery.jpg" alt="Přídavná bateriová kapsle na 24pramenné šňůrce" loading="lazy" width="1600" height="900">
+            <img src="img/macro-battery.jpg" data-src-dark="img/macro-battery.jpg" data-src-light="img/macro-battery-light.jpg" alt="Přídavná bateriová kapsle na 24pramenné šňůrce" loading="lazy" width="1600" height="900">
             <h3>24pramenná pružná gumička</h3>
             <p>Souvislý pletený okruh bez jediné tvrdé spony. Přetáhneš ho přes ruku během vteřiny a rychle schne po plavání.</p>
           </article>

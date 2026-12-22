@@ -30,6 +30,7 @@
       name: 'Midnight Navy & Glacier',
       desc: 'Tmavě modrá pletená gumička, ledově modrý tep, broušený titan NFC a hluboká modrá baterie.',
       img: 'img/gallery-navy.jpg',
+      imgLight: 'img/gallery-navy-light.jpg',
       dot: 'linear-gradient(135deg, #1b345c 50%, #a9cce8 100%)',
       studio: {
         cord: '#1c345a',
@@ -45,6 +46,7 @@
       name: 'Stealth Black',
       desc: 'Celočerná pružná gumička s antracitovými kapslemi a tmavým broušeným gunmetalem.',
       img: 'img/gallery-stealth.jpg',
+      imgLight: 'img/gallery-stealth-light.jpg',
       dot: 'linear-gradient(135deg, #1c1f24 50%, #525964 100%)',
       studio: {
         cord: '#202328',
@@ -60,6 +62,7 @@
       name: 'Stealth Black & Olive',
       desc: 'Olivově zelená pletená gumička, šalvějová biometrie, broušený titan a matný antracit.',
       img: 'img/gallery-olive.jpg',
+      imgLight: 'img/gallery-olive-light.jpg',
       dot: 'linear-gradient(135deg, #2e4c2d 50%, #9ac2aa 100%)',
       studio: {
         cord: '#315230',
@@ -75,6 +78,7 @@
       name: 'Terracotta & Desert Clay',
       desc: 'Teplá terakotová gumička s kapslemi v odstínech pálené hlíny, slonoviny a tmavého grafitu.',
       img: 'img/gallery-terracotta.jpg',
+      imgLight: 'img/gallery-terracotta-light.jpg',
       dot: 'linear-gradient(135deg, #b85838 50%, #e5dfd5 100%)',
       studio: {
         cord: '#9c462b',
@@ -90,6 +94,7 @@
       name: 'Minimal White & Light Stone',
       desc: 'Krémově bílá pletená gumička, křídově matné kamenné kapsle a saténový champagne titan.',
       img: 'img/gallery-sand.jpg',
+      imgLight: 'img/gallery-sand-light.jpg',
       dot: 'linear-gradient(135deg, #dfd9ce 50%, #c8b699 100%)',
       studio: {
         cord: '#cfc8bc',
@@ -105,6 +110,7 @@
       name: 'Deep Navy & Cobalt',
       desc: 'Kobaltová pletená gumička, ledově modrý senzor tepu, tlumená měď a námořnická modrá.',
       img: 'img/gallery-cobalt.jpg',
+      imgLight: 'img/gallery-cobalt-light.jpg',
       dot: 'linear-gradient(135deg, #2153b5 50%, #c8764b 100%)',
       studio: {
         cord: '#1f4ea8',
@@ -120,6 +126,7 @@
       name: 'Burgundy & Dusty Rose',
       desc: 'Hluboká vínová gumička se sametově růžovou kapslí a saténovým champagne titanem.',
       img: 'img/gallery-burgundy.jpg',
+      imgLight: 'img/gallery-burgundy-light.jpg',
       dot: 'linear-gradient(135deg, #7d2938 50%, #c96d75 100%)',
       studio: {
         cord: '#6c222f',
@@ -135,6 +142,7 @@
       name: 'Vlastní kombinace',
       desc: 'Barvy nemusíš sjednocovat — černá gumička, modré jádro, pálená hlína, titan a šalvěj.',
       img: 'img/gallery-mix.jpg',
+      imgLight: 'img/gallery-mix-light.jpg',
       dot: 'conic-gradient(#1b345c 0 90deg, #c46241 90deg 180deg, #dde1e7 180deg 270deg, #9ac2aa 270deg 360deg)',
       studio: {
         cord: '#202328',
@@ -236,6 +244,106 @@
   };
 
   /* ------------------------------------------------------------------------
+     THEME TOGGLE (DARK <-> APPLE LIGHT MODE + SEAMLESS HERO VIDEO SWITCH)
+     ------------------------------------------------------------------------ */
+  function syncHeroVideoForTheme(theme) {
+    const video = $('#heroVideo');
+    if (!video) return;
+    const isLight = theme === 'light';
+    const nextSrc = isLight ? video.dataset.srcLight : video.dataset.srcDark;
+    const nextPoster = isLight ? video.dataset.posterLight : video.dataset.posterDark;
+    if (!nextSrc) return;
+
+    if (nextPoster) video.setAttribute('poster', nextPoster);
+
+    const sourceEl = video.querySelector('source');
+    const curSrc = (sourceEl && sourceEl.getAttribute('src')) || video.getAttribute('src') || '';
+    if (curSrc === nextSrc) return;
+
+    const prevTime = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+    const wasPaused = video.paused;
+
+    if (sourceEl) {
+      sourceEl.setAttribute('src', nextSrc);
+    } else {
+      video.setAttribute('src', nextSrc);
+    }
+
+    const restorePlayback = () => {
+      if (prevTime > 0 && Number.isFinite(video.duration) && video.duration > 0) {
+        try {
+          video.currentTime = prevTime % video.duration;
+        } catch (e) {}
+      }
+      if (!wasPaused) {
+        video.play().catch(() => {});
+      }
+    };
+
+    video.addEventListener('loadedmetadata', restorePlayback, { once: true });
+    video.load();
+    if (!wasPaused) {
+      video.play().catch(() => {});
+    }
+  }
+
+  function isLightTheme() {
+    return (document.documentElement.getAttribute('data-theme') || 'dark') === 'light';
+  }
+
+  function getGallerySrc(item) {
+    return isLightTheme() && item.imgLight ? item.imgLight : item.img;
+  }
+
+  function syncThemedImages(theme) {
+    const isLight = theme === 'light';
+    $$('img[data-src-dark][data-src-light]').forEach((img) => {
+      const target = isLight ? img.dataset.srcLight : img.dataset.srcDark;
+      if (target && img.getAttribute('src') !== target) {
+        img.setAttribute('src', target);
+      }
+    });
+
+    const galImg = $('#galleryImg');
+    const item = GALLERY[state.galleryIdx];
+    if (galImg && item) {
+      const target = getGallerySrc(item);
+      if (galImg.getAttribute('src') !== target) {
+        galImg.setAttribute('src', target);
+      }
+    }
+  }
+
+  function syncThemeUI() {
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const isLight = theme === 'light';
+    const txt = $('#themeTxt');
+    const btn = $('#themeToggle');
+    const meta = $('meta[name="theme-color"]');
+
+    if (txt) txt.textContent = isLight ? 'Tmavý' : 'Světlý';
+    if (btn) btn.setAttribute('aria-pressed', String(isLight));
+    if (meta) meta.setAttribute('content', isLight ? '#ffffff' : '#000000');
+
+    syncHeroVideoForTheme(theme);
+    syncThemedImages(theme);
+  }
+
+  function initTheme() {
+    syncThemeUI();
+    const btn = $('#themeToggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('skaplar-theme', next); } catch (e) {}
+      syncThemeUI();
+      showToast(next === 'light' ? 'Přepnuto na světlý režim' : 'Přepnuto na tmavý režim');
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      NAV MOBILE BURGER & ACTIVE SECTION SPY
      ------------------------------------------------------------------------ */
   function initNav() {
@@ -277,10 +385,16 @@
   const galleryPreload = new Map();
 
   function preloadGallery() {
+    const activeFirst = isLightTheme();
     GALLERY.forEach((item) => {
-      const im = new Image();
-      im.src = item.img;
-      galleryPreload.set(item.img, im);
+      const primary = activeFirst ? item.imgLight : item.img;
+      const secondary = activeFirst ? item.img : item.imgLight;
+      [primary, secondary].forEach((src) => {
+        if (!src || galleryPreload.has(src)) return;
+        const im = new Image();
+        im.src = src;
+        galleryPreload.set(src, im);
+      });
     });
   }
 
@@ -288,6 +402,7 @@
     const n = GALLERY.length;
     state.galleryIdx = ((idx % n) + n) % n;
     const item = GALLERY[state.galleryIdx];
+    const targetSrc = getGallerySrc(item);
 
     const stage = $('#galleryStage');
     const img = $('#galleryImg');
@@ -304,24 +419,24 @@
       d.setAttribute('aria-selected', String(i === state.galleryIdx));
     });
 
-    if (img && stage && img.getAttribute('src') !== item.img) {
-      const cached = galleryPreload.get(item.img);
+    if (img && stage && img.getAttribute('src') !== targetSrc) {
+      const cached = galleryPreload.get(targetSrc);
       if (cached && cached.complete && cached.naturalWidth > 0) {
-        img.src = item.img;
+        img.src = targetSrc;
         img.alt = `SKAPLAR — ${item.name}`;
       } else {
         stage.classList.add('is-fading');
         const pre = new Image();
         pre.onload = () => {
-          img.src = item.img;
+          img.src = targetSrc;
           img.alt = `SKAPLAR — ${item.name}`;
           requestAnimationFrame(() => stage.classList.remove('is-fading'));
         };
         pre.onerror = () => {
-          img.src = item.img;
+          img.src = targetSrc;
           stage.classList.remove('is-fading');
         };
-        pre.src = item.img;
+        pre.src = targetSrc;
       }
     }
   }
@@ -1015,6 +1130,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     initNav();
     initGallery();
     initClamshell();
